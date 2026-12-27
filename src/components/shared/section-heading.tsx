@@ -1,0 +1,52 @@
+import type { ReactNode } from "react";
+
+import { cn } from "@/lib/utils";
+
+type SectionHeadingProps = {
+  eyebrow?: string;
+  title: ReactNode;
+  description?: ReactNode;
+  align?: "left" | "center";
+  tone?: "light" | "dark";
+  as?: "h1" | "h2" | "h3";
+  className?: string;
+  id?: string;
+};
+
+/** Consistent section heading: overline eyebrow, display title, supporting copy. */
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  tone = "light",
+  as: Heading = "h2",
+  className,
+  id,
+}: SectionHeadingProps) {
+  const isDark = tone === "dark";
+
+  return (
+    <div
+      className={cn(
+        "flex max-w-2xl flex-col gap-4",
+        align === "center" && "mx-auto items-center text-center",
+        className,
+      )}
+    >
+      {eyebrow ? (
+        <p className={cn("text-overline uppercase", isDark ? "text-gold" : "text-gold-deep")}>
+          {eyebrow}
+        </p>
+      ) : null}
+      <Heading id={id} className={cn("text-title", isDark ? "text-cream" : "text-forest")}>
+        {title}
+      </Heading>
+      {description ? (
+        <p className={cn("text-base leading-relaxed sm:text-lg", isDark ? "text-cream/80" : "text-muted")}>
+          {description}
+        </p>
+      ) : null}
+    </div>
+  );
+}
