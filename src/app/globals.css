@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * NityoBazar design tokens — Tailwind CSS v4 CSS-first theme.
+ * Brand anchors: Forest #174B32 · Fresh #69A96B · Gold #F2B84B · Cream #F4F5EB
+ * Every component consumes these semantic tokens; never hardcode raw hexes.
+ * ------------------------------------------------------------------------- */
+@theme {
+  /* Surfaces */
+  --color-cream: #f4f5eb;
+  --color-cream-deep: #e8eadb;
+  --color-paper: #fdfdf9;
+
+  /* Brand greens */
+  --color-forest: #174b32;
+  --color-forest-dark: #113826;
+  --color-forest-deep: #0b261a;
+  --color-forest-soft: #e4ede4;
+  --color-leaf: #69a96b;
+  --color-leaf-deep: #357041;
+  --color-leaf-soft: #e7f2e4;
+
+  /* Brand gold */
+  --color-gold: #f2b84b;
+  --color-gold-deep: #855607;
+  --color-gold-soft: #fcf0d8;
+
+  /* Text & lines */
+  --color-ink: #13231b;
+  --color-muted: #4e5f54;
+  --color-line: #d9dec9;
+  --color-line-strong: #c3cab3;
+
+  /* Status */
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-success: #1b7a4b;
+  --color-success-soft: #e4f4eb;
+  --color-warning: #8a5a0a;
+  --color-warning-soft: #fdf3dd;
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: clamp(2.6rem, 6.1vw, 4.85rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 800;
+
+  --text-title: clamp(2rem, 4vw, 3.15rem);
+  --text-title--line-height: 1.07;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 800;
+
+  --text-heading: clamp(1.4rem, 2.2vw, 1.85rem);
+  --text-heading--line-height: 1.16;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 700;
+
+  --text-overline: 0.75rem;
+  --text-overline--line-height: 1;
+  --text-overline--letter-spacing: 0.16em;
+  --text-overline--font-weight: 700;
+
+  /* Layout */
+  --container-content: 76rem;
+
+  /* Elevation — soft, green-tinted */
+  --shadow-soft: 0 1px 2px rgba(19, 35, 27, 0.04), 0 16px 36px -22px rgba(23, 75, 50, 0.28);
+  --shadow-lift: 0 2px 6px rgba(19, 35, 27, 0.05), 0 28px 56px -26px rgba(23, 75, 50, 0.38);
+
+  /* Motion */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-delayed: float 8s ease-in-out 1.2s infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-forest-deep);
+  }
+
+  /* Visible keyboard focus everywhere. Components may layer ring utilities. */
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:h-11 focus:items-center focus:rounded-xl focus:bg-forest focus:px-5 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lift focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream;
+  }
+
+  /* Subtle dotted texture for editorial brand surfaces (not a gradient wash). */
+  .surface-dots {
+    background-image: radial-gradient(rgba(23, 75, 50, 0.16) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
+
+  .surface-dots-light {
+    background-image: radial-gradient(rgba(244, 245, 235, 0.14) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Radix state animations (reduced-motion override lives at the end of file)
+ * ------------------------------------------------------------------------- */
+@keyframes nb-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nb-sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes nb-sheet-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nb-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nb-overlay[data-state="open"] {
+  animation: nb-overlay-in 220ms ease-out both;
+}
+
+.nb-sheet[data-state="open"] {
+  animation: nb-sheet-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nb-sheet[data-state="closed"] {
+  animation: nb-sheet-out 220ms ease-in both;
+}
+
+.nb-popover[data-state="open"] {
+  animation: nb-pop-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sonner toasts inherit brand typography and rounded surfaces */
+[data-sonner-toaster] {
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Reveal elements render their inline entrance state on the server. Never let
+     that state hide content from visitors who opt out of motion. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
