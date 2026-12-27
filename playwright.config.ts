@@ -9,12 +9,18 @@ const repoRoot = path.resolve(clientDir, "..");
 const CLIENT_PORT = 3000;
 const API_PORT = 4000;
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${CLIENT_PORT}`;
+const clientOrigin = new URL(baseURL).origin;
 const reuseExistingServer = !process.env.CI;
 
 /**
  * E2E suite runs against production builds (`next start` + compiled Express).
  * System Chrome is used (`channel: "chrome"`) so no Playwright browser download
  * is required on this machine or in CI images that ship Chrome.
+ *
+ * Build both workspaces before running (`npm run build`). The API webServer is
+ * `server/scripts/e2e-server.mjs`, which boots the compiled Express app against
+ * a disposable in-memory MongoDB — no local MongoDB service or cloud
+ * credentials are required for E2E, and the database starts empty on every run.
  */
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -43,16 +49,19 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: "npm run start -w @nityobazar/server",
+      command: "node server/scripts/e2e-server.mjs",
       url: `http://localhost:${API_PORT}/api/health`,
       cwd: repoRoot,
       reuseExistingServer,
-      timeout: 60_000,
+      timeout: 120_000,
       env: {
         ...process.env,
         NODE_ENV: "production",
         PORT: String(API_PORT),
-        CLIENT_ORIGIN: `http://localhost:${CLIENT_PORT}`,
+        CLIENT_ORIGIN: clientOrigin,
+        API_PUBLIC_URL: `http://localhost:${API_PORT}`,
+        // The E2E API runs on plain HTTP localhost, so cookies must not be Secure.
+        COOKIE_SECURE: "false",
       },
     },
     {
