@@ -18,7 +18,8 @@ test.describe("Navigation", () => {
     await primaryNav.getByRole("link", { name: "Shop" }).click();
 
     await expect(page).toHaveURL(/\/shop$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The shelves are being stocked.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop groceries");
+    await expect(page.getByText("Showing 1–12 of 40 products")).toBeVisible();
     await expect(primaryNav.getByRole("link", { name: "Shop" })).toHaveAttribute("aria-current", "page");
     await expect(primaryNav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
 
@@ -83,13 +84,14 @@ test.describe("Navigation", () => {
     await expect(dialog).toBeHidden();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
-    // Re-open and navigate to the shop placeholder; the drawer closes on navigation.
+    // Re-open and navigate to the shop; the drawer closes on navigation.
     await trigger.click();
     await expect(dialog).toBeVisible();
     await mobileNav.getByRole("link", { name: "Shop" }).click();
     await expect(page).toHaveURL(/\/shop$/);
     await expect(dialog).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The shelves are being stocked.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop groceries");
+    await expect(page.getByText("Showing 1–12 of 40 products")).toBeVisible();
     await expectNoHorizontalOverflow(page);
     expect(errors).toEqual([]);
   });
@@ -108,13 +110,6 @@ test.describe("Navigation", () => {
 
 test.describe("Placeholder routes and honest states", () => {
   const placeholders = [
-    {
-      path: "/shop",
-      heading: "The shelves are being stocked.",
-      eyebrow: "Opening soon",
-      primary: { label: "Back to home", target: "/" },
-      authLayout: false,
-    },
     {
       path: "/cart",
       heading: "Your basket is waiting for its first item.",
@@ -236,6 +231,7 @@ test.describe("Placeholder routes and honest states", () => {
 
     await shop.click();
     await expect(page).toHaveURL(/\/shop$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The shelves are being stocked.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop groceries");
+    await expect(page.getByText("Showing 1–12 of 40 products")).toBeVisible();
   });
 });

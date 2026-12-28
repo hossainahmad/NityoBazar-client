@@ -1,13 +1,32 @@
 import { describe, expect, it } from "vitest";
 
 import { isNavItemActive, mainNav } from "@/lib/navigation";
-import { buildLoginHref, getDashboardPath, getSafeRedirectPath, ROUTES } from "@/lib/routes";
+import {
+  buildLoginHref,
+  getDashboardPath,
+  getProductPath,
+  getSafeRedirectPath,
+  getStorePath,
+  ROUTES,
+} from "@/lib/routes";
 
 describe("getDashboardPath", () => {
   it("maps each role to its own dashboard", () => {
     expect(getDashboardPath("customer")).toBe("/dashboard");
     expect(getDashboardPath("manager")).toBe("/manager");
     expect(getDashboardPath("admin")).toBe("/admin");
+  });
+});
+
+describe("catalogue path helpers", () => {
+  it("builds product and store paths from slugs", () => {
+    expect(getProductPath("fresh-tomatoes")).toBe("/products/fresh-tomatoes");
+    expect(getStorePath("shonali-bazar")).toBe("/stores/shonali-bazar");
+  });
+
+  it("encodes unexpected slug characters safely", () => {
+    expect(getProductPath("a/b c")).toBe("/products/a%2Fb%20c");
+    expect(getStorePath("store?x=1")).toBe("/stores/store%3Fx%3D1");
   });
 });
 

@@ -49,8 +49,9 @@ export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 }
 
 /**
- * Scrolls through the whole page so viewport-triggered reveals fire, then
- * returns to the top. Used before full-page screenshots.
+ * Scrolls through the whole page so viewport-triggered reveals fire and lazy
+ * images start loading, waits briefly for images, then returns to the top.
+ * Used before full-page screenshots and accessibility scans.
  */
 export async function settlePage(page: Page): Promise<void> {
   await page.evaluate(async () => {
@@ -60,9 +61,65 @@ export async function settlePage(page: Page): Promise<void> {
       window.scrollTo({ top: y, behavior: "instant" });
       await new Promise((resolve) => setTimeout(resolve, 90));
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
   });
+  await page
+    .waitForFunction(() => Array.from(document.images).every((image) => image.complete), undefined, {
+      timeout: 10_000,
+    })
+    .catch(() => undefined);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(900);
+}
+
+/** Base URL mirroring playwright.config.ts (used for API helpers on the page context). */
+export const E2E_BASE_URL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
+
+/**
+ * Registers a fresh customer through the public API so the browser context
+ * receives the real httpOnly session cookies (shared with page.request).
+ */
+export async function registerCustomer(
+  page: Page,
+  prefix = "e2e.customer",
+): Promise<{ email: string; password: string }> {
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const email = `${prefix}.${suffix}@example.com`;
+  const password = "Password1";
+  const response = await page.request.post(new URL("/api/auth/register", E2E_BASE_URL).toString(), {
+    data: { name: "E2E Shopper", email, password },
+  });
+  expect(response.status(), await response.text()).toBe(201);
+  return { email, password };
+}
+
+/**
+ * Waits until every streamed homepage catalogue section has replaced its
+ * skeleton with the seeded demo data (8 featured, 4 offers, 8 categories, 5 stores).
+ */
+export async function waitForHomeCatalogue(page: Page): Promise<void> {
+  await expect(
+    page.locator('section[aria-labelledby="featured-heading"] [data-product-card]'),
+  ).toHaveCount(8);
+  await expect(
+    page.locator('section[aria-labelledby="special-offers-heading"] [data-product-card]'),
+  ).toHaveCount(4);
+  await expect(
+    page.locator('section[aria-labelledby="categories-heading"] ul[role="list"] > li'),
+  ).toHaveCount(8);
+  await expect(
+    page.locator('section[aria-labelledby="stores-heading"] [data-store-card]'),
+  ).toHaveCount(5);
+}
+
+/**
+ * Reads the visible product slugs rendered in a container, in DOM order.
+ * `:visible` skips cached route trees Next keeps hidden in the DOM after a
+ * client-side navigation (e.g. home -> shop).
+ */
+export async function productSlugsIn(container: ReturnType<Page["locator"]>): Promise<string[]> {
+  return container
+    .locator("[data-product-card]:visible")
+    .evaluateAll((cards) => cards.map((card) => card.getAttribute("data-product-card") ?? ""));
 }
 
 /** Saves a full-page screenshot under test-results/screenshots for visual QA. */

@@ -24,6 +24,7 @@ describe("SiteFooter", () => {
     const expected = [
       ["Home", "/"],
       ["Shop", "/shop"],
+      ["Special offers", "/shop?discounted=1"],
       ["My cart", "/cart"],
       ["Log in", "/login"],
       ["Create account", "/register"],

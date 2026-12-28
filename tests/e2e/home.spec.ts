@@ -7,6 +7,7 @@ import {
   hasHiddenMotionAncestor,
   saveScreenshot,
   settlePage,
+  waitForHomeCatalogue,
 } from "./helpers";
 
 test.describe("Home page", () => {
@@ -17,6 +18,7 @@ test.describe("Home page", () => {
     const errors = collectPageErrors(page);
 
     await page.goto("/");
+    await waitForHomeCatalogue(page);
     await expect(page).toHaveTitle("NityoBazar — Your Everyday Bazar.");
 
     const heading = page.getByRole("heading", { level: 1 });
@@ -61,15 +63,19 @@ test.describe("Home page", () => {
   });
 
   test("passes automated accessibility checks", async ({ page }) => {
+    const errors = collectPageErrors(page);
     await page.goto("/");
+    await waitForHomeCatalogue(page);
     await settlePage(page);
     await expectNoSeriousAxeViolations(page, "home");
+    expect(errors).toEqual([]);
   });
 
   test("captures a full-page visual QA screenshot without horizontal overflow", async ({
     page,
   }, testInfo) => {
     await page.goto("/");
+    await waitForHomeCatalogue(page);
     await expectNoHorizontalOverflow(page);
     await settlePage(page);
     await saveScreenshot(page, testInfo, "home");
@@ -79,6 +85,7 @@ test.describe("Home page", () => {
     page,
   }) => {
     await page.goto("/");
+    await waitForHomeCatalogue(page);
 
     // Default motion: the benefit cards start hidden until scrolled into view.
     expect(await hasHiddenMotionAncestor(page, "#why-nityobazar-heading")).toBe(true);
@@ -90,6 +97,7 @@ test.describe("Home page", () => {
     // Reduced motion: after hydration the content is statically visible, even below the fold.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await waitForHomeCatalogue(page);
     await expect
       .poll(async () => hasHiddenMotionAncestor(page, "#why-nityobazar-heading"), { timeout: 5000 })
       .toBe(false);
