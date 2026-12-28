@@ -13,6 +13,7 @@ import { siteConfig } from "@/lib/site-config";
 const exploreLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
+  { label: "Special offers", href: "/shop?discounted=1" },
   { label: "My cart", href: "/cart" },
   { label: "Log in", href: "/login" },
   { label: "Create account", href: "/register" },

@@ -9,6 +9,16 @@ export const ROUTES = {
   designSystem: "/design-system",
 } as const;
 
+/** Public product detail route. */
+export function getProductPath(slug: string): string {
+  return `/products/${encodeURIComponent(slug)}`;
+}
+
+/** Public store profile route. */
+export function getStorePath(slug: string): string {
+  return `/stores/${encodeURIComponent(slug)}`;
+}
+
 /** Role-specific landing page after login. */
 export function getDashboardPath(role: UserRole): string {
   switch (role) {
