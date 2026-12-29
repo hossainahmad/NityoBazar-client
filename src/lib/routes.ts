@@ -4,10 +4,29 @@ export const ROUTES = {
   home: "/",
   shop: "/shop",
   cart: "/cart",
+  checkout: "/checkout",
   login: "/login",
   register: "/register",
+  forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
+  dashboard: "/dashboard",
+  orders: "/dashboard/orders",
+  profile: "/dashboard/profile",
   designSystem: "/design-system",
 } as const;
+
+export type PaymentOutcome = "success" | "fail" | "cancel";
+
+/** Order detail route inside the customer dashboard. */
+export function getOrderPath(orderId: string): string {
+  return `/dashboard/orders/${encodeURIComponent(orderId)}`;
+}
+
+/** Client payment-result route reached from SSLCommerz callbacks. */
+export function getPaymentResultPath(outcome: PaymentOutcome, paymentNumber?: string | null): string {
+  const base = `/checkout/payment/${outcome}`;
+  return paymentNumber ? `${base}?payment=${encodeURIComponent(paymentNumber)}` : base;
+}
 
 /** Public product detail route. */
 export function getProductPath(slug: string): string {
@@ -58,4 +77,10 @@ export function getSafeRedirectPath(value: string | null | undefined): string | 
 export function buildLoginHref(nextPath?: string | null): string {
   const safeNext = getSafeRedirectPath(nextPath);
   return safeNext ? `${ROUTES.login}?next=${encodeURIComponent(safeNext)}` : ROUTES.login;
+}
+
+/** Builds a registration URL that preserves a safe intended route. */
+export function buildRegisterHref(nextPath?: string | null): string {
+  const safeNext = getSafeRedirectPath(nextPath);
+  return safeNext ? `${ROUTES.register}?next=${encodeURIComponent(safeNext)}` : ROUTES.register;
 }

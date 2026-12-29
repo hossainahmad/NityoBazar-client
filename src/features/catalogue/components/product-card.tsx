@@ -1,13 +1,19 @@
+"use client";
+
 import { ImageOff, ShoppingCart, Store } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useAddToCart } from "@/features/cart/use-cart";
+import { apiErrorMessage } from "@/lib/auth-errors";
 import type { ProductSummary } from "@/lib/catalogue";
 import { formatBDT } from "@/lib/format";
-import { getProductPath } from "@/lib/routes";
+import { buildLoginHref, getProductPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/auth-provider";
 
 type ProductCardProps = {
   product: ProductSummary;
@@ -22,15 +28,36 @@ function stockLabel(product: ProductSummary): string {
 
 /**
  * Catalogue product card used on the homepage, shop listing, store profile and
- * related products. The whole card is clickable via a stretched title link
- * (auth-gated product details); the "Add to cart" call-to-action stays on top
- * as its own focusable link to the same detail page until the cart lands.
+ * related products. The whole card is clickable via a stretched title link;
+ * the "Add to cart" call-to-action sits above it and adds the product through
+ * the server cart (guests are sent to login with this product preserved).
  */
 export function ProductCard({ product, className }: ProductCardProps) {
+  const { user, status } = useAuth();
+  const addToCart = useAddToCart();
   const image = product.images[0];
   const hasDiscount = product.discountPercent > 0 && product.discountedPrice !== null;
   const productPath = getProductPath(product.slug);
   const available = product.inStock;
+  const isCustomer = status === "authenticated" && user?.role === "customer";
+
+  async function handleAddToCart() {
+    if (!user) return;
+
+    if (user.role !== "customer") {
+      toast.error("Only customer accounts can add items to a cart.");
+      return;
+    }
+
+    try {
+      await addToCart.mutateAsync({ productId: product.id, quantity: 1 });
+      toast.success(`${product.name} added to cart`, {
+        description: "Open your cart to adjust quantities before checkout.",
+      });
+    } catch (error) {
+      toast.error(apiErrorMessage(error));
+    }
+  }
 
   return (
     <article
@@ -122,17 +149,38 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </div>
 
         <div className="mt-auto pt-3">
-          {available ? (
+          {!available ? (
+            <Button variant="secondary" size="sm" className="relative z-10 h-10 w-full" disabled>
+              <ShoppingCart aria-hidden="true" />
+              Out of stock
+            </Button>
+          ) : status === "loading" ? (
+            <Button
+              size="sm"
+              className="relative z-10 h-10 w-full"
+              disabled
+              aria-label={`Add to cart: ${product.name}`}
+            >
+              <ShoppingCart aria-hidden="true" />
+              Add to cart
+            </Button>
+          ) : !user ? (
             <Button asChild size="sm" className="relative z-10 h-10 w-full">
-              <Link href={productPath} aria-label={`Add to cart: ${product.name}`}>
+              <Link href={buildLoginHref(productPath)} aria-label={`Add to cart: ${product.name}`}>
                 <ShoppingCart aria-hidden="true" />
                 Add to cart
               </Link>
             </Button>
           ) : (
-            <Button variant="secondary" size="sm" className="relative z-10 h-10 w-full" disabled>
-              <ShoppingCart aria-hidden="true" />
-              Out of stock
+            <Button
+              size="sm"
+              className="relative z-10 h-10 w-full"
+              loading={isCustomer && addToCart.isPending}
+              aria-label={`Add to cart: ${product.name}`}
+              onClick={handleAddToCart}
+            >
+              {isCustomer && addToCart.isPending ? null : <ShoppingCart aria-hidden="true" />}
+              Add to cart
             </Button>
           )}
         </div>

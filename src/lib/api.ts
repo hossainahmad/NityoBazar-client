@@ -11,6 +11,8 @@ const REQUEST_TIMEOUT_MS = 10_000;
 const UNAVAILABLE_MESSAGE =
   "We couldn't reach the NityoBazar catalogue right now. Please try again in a moment.";
 const INVALID_RESPONSE_MESSAGE = "The NityoBazar catalogue returned an unexpected response.";
+const BROWSER_UNAVAILABLE_MESSAGE =
+  "We couldn't reach NityoBazar right now. Please check your connection and try again.";
 
 /** Typed API failure carrying the HTTP status and stable error code. */
 export class ApiError extends Error {
@@ -143,4 +145,131 @@ export async function apiGetWithMeta<T>(
 ): Promise<{ data: T; meta: ApiMeta | undefined }> {
   const { data, meta } = await requestEnvelope<T>(path, options);
   return { data, meta: isRecord(meta) ? meta : undefined };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Browser API client (same-origin `/api/*` Next.js rewrite)                  */
+/* -------------------------------------------------------------------------- */
+
+export type BrowserRequestOptions = {
+  method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+  /** JSON-serialisable body, or a FormData instance for uploads. */
+  body?: unknown;
+  signal?: AbortSignal;
+  headers?: Record<string, string>;
+};
+
+/**
+ * Calls the API through the same-origin `/api/*` rewrite with httpOnly session
+ * cookies. Browser code never talks to the Express origin directly, so auth
+ * cookies stay first-party and CSRF origin checks pass via the Next proxy.
+ */
+async function browserRequestEnvelope<T>(
+  path: string,
+  options: BrowserRequestOptions = {},
+): Promise<{ data: T; meta: unknown }> {
+  const method = options.method ?? "GET";
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...(options.headers ?? {}),
+  };
+
+  let body: BodyInit | undefined;
+  if (options.body instanceof FormData) {
+    body = options.body;
+  } else if (options.body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    body = JSON.stringify(options.body);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      method,
+      headers,
+      body,
+      credentials: "include",
+      cache: "no-store",
+      signal: buildSignal(options.signal),
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw error;
+    }
+    throw new ApiError(
+      503,
+      "API_UNAVAILABLE",
+      BROWSER_UNAVAILABLE_MESSAGE,
+      error instanceof Error ? error.message : undefined,
+    );
+  }
+
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    if (!response.ok) {
+      throw new ApiError(
+        response.status,
+        "API_ERROR",
+        `The request failed with status ${response.status}.`,
+      );
+    }
+    throw new ApiError(502, "INVALID_API_RESPONSE", INVALID_RESPONSE_MESSAGE);
+  }
+
+  if (!response.ok) {
+    throw failureFromEnvelope(payload, response.status);
+  }
+
+  if (!isRecord(payload) || payload.success !== true || !("data" in payload)) {
+    throw new ApiError(502, "INVALID_API_RESPONSE", INVALID_RESPONSE_MESSAGE);
+  }
+
+  const envelope = payload as ApiSuccessEnvelope<T>;
+  return { data: envelope.data, meta: envelope.meta };
+}
+
+/** Browser GET returning the envelope `data` payload. */
+export async function browserGet<T>(
+  path: string,
+  options: Omit<BrowserRequestOptions, "method" | "body"> = {},
+): Promise<T> {
+  const { data } = await browserRequestEnvelope<T>(path, { ...options, method: "GET" });
+  return data;
+}
+
+/** Browser GET returning both `data` and object `meta`. */
+export async function browserGetWithMeta<T>(
+  path: string,
+  options: Omit<BrowserRequestOptions, "method" | "body"> = {},
+): Promise<{ data: T; meta: ApiMeta | undefined }> {
+  const { data, meta } = await browserRequestEnvelope<T>(path, { ...options, method: "GET" });
+  return { data, meta: isRecord(meta) ? meta : undefined };
+}
+
+/** Browser mutation (POST/PATCH/PUT/DELETE) returning the envelope `data` payload. */
+export async function browserSend<T>(
+  path: string,
+  options: Omit<BrowserRequestOptions, "method"> & {
+    method: "POST" | "PATCH" | "PUT" | "DELETE";
+  },
+): Promise<T> {
+  const { data } = await browserRequestEnvelope<T>(path, options);
+  return data;
+}
+
+/** Uploads a single image file to Cloudinary through the API upload endpoint. */
+export async function browserUploadImage(
+  file: File,
+  folder: "avatars" | "products" | "stores" = "avatars",
+): Promise<{ url: string; publicId: string }> {
+  const formData = new FormData();
+  formData.set("folder", folder);
+  formData.set("image", file);
+  const { data } = await browserRequestEnvelope<{ image: { url: string; publicId: string } }>(
+    "/api/uploads/image",
+    { method: "POST", body: formData },
+  );
+  return data.image;
 }

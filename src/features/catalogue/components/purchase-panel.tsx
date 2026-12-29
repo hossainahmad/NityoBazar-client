@@ -1,35 +1,138 @@
 "use client";
 
 import { Info, Minus, Plus, ShoppingCart } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
 
+import { FormAlert } from "@/components/shared/form-alert";
 import { Button } from "@/components/ui/button";
+import { useAddToCart } from "@/features/cart/use-cart";
+import { apiErrorMessage, isApiErrorCode } from "@/lib/auth-errors";
+import { buildLoginHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/auth-provider";
+
+const MAX_QUANTITY = 99;
 
 type PurchasePanelProps = {
+  productId: string;
   name: string;
   unit: string;
   stock: number;
   inStock: boolean;
+  /** Current product path used to preserve the intended route through login. */
+  returnTo: string;
   className?: string;
 };
 
 /**
- * Product page purchase controls. Quantity selection is real and clamped to
- * available stock, while "Add to cart" stays disabled with a visible note until
- * the cart and checkout phase ships.
+ * Product page purchase controls. Quantity is clamped to available stock (and
+ * the server's 99-unit cart limit); "Add to cart" writes to the persistent
+ * server cart for customer accounts.
  */
-export function PurchasePanel({ name, unit, stock, inStock, className }: PurchasePanelProps) {
+export function PurchasePanel({
+  productId,
+  name,
+  unit,
+  stock,
+  inStock,
+  returnTo,
+  className,
+}: PurchasePanelProps) {
+  const { user, status } = useAuth();
+  const addToCart = useAddToCart();
   const [quantity, setQuantity] = useState(1);
-  const maxQuantity = Math.max(1, inStock ? Math.floor(stock) : 1);
+  const [error, setError] = useState<string | null>(null);
+
+  const maxQuantity = inStock ? Math.min(MAX_QUANTITY, Math.max(1, Math.floor(stock))) : 1;
   const current = Math.min(Math.max(1, quantity), maxQuantity);
   const controlsDisabled = !inStock;
-  const note = inStock
-    ? "Cart and checkout aren't live yet — ordering opens in the next release."
-    : "This item is out of stock. Cart and checkout will open in an upcoming release.";
+  const isCustomer = status === "authenticated" && user?.role === "customer";
+  const isNonCustomer = status === "authenticated" && Boolean(user) && user?.role !== "customer";
+
+  const note = !inStock
+    ? "This item is out of stock right now. Check back soon."
+    : status === "loading"
+      ? "Checking your account…"
+      : !user
+        ? "Sign in with a customer account to add this item to your cart."
+        : isNonCustomer
+          ? "Only customer accounts can add items to a cart."
+          : "Items are saved to your cart. Final totals are confirmed at checkout.";
 
   const decrease = () => setQuantity((value) => Math.max(1, Math.min(value, maxQuantity) - 1));
-  const increase = () => setQuantity((value) => Math.min(maxQuantity, Math.max(1, value) + 1));
+  const increase = () =>
+    setQuantity((value) => Math.min(maxQuantity, Math.max(1, value) + 1));
+
+  async function handleAddToCart() {
+    setError(null);
+
+    if (!user) return;
+    if (user.role !== "customer") {
+      const message = "Only customer accounts can add items to a cart.";
+      setError(message);
+      toast.error(message);
+      return;
+    }
+
+    try {
+      await addToCart.mutateAsync({ productId, quantity: current });
+      toast.success(`Added ${current} × ${name} to your cart`, {
+        description: "Open your cart to review items and checkout.",
+      });
+    } catch (caught) {
+      const message = apiErrorMessage(caught);
+      setError(message);
+      toast.error(message);
+      if (isApiErrorCode(caught, "UNAUTHENTICATED", "INVALID_ACCESS_TOKEN")) {
+        window.location.assign(buildLoginHref(returnTo));
+      }
+    }
+  }
+
+  const addButton = !inStock ? (
+    <Button
+      type="button"
+      size="lg"
+      className="mt-5 h-12 w-full"
+      disabled
+      aria-describedby="purchase-note"
+    >
+      <ShoppingCart aria-hidden="true" />
+      Out of stock
+    </Button>
+  ) : status === "loading" ? (
+    <Button
+      type="button"
+      size="lg"
+      className="mt-5 h-12 w-full"
+      loading
+      disabled
+      aria-describedby="purchase-note"
+    >
+      Add to cart
+    </Button>
+  ) : !user ? (
+    <Button asChild size="lg" className="mt-5 h-12 w-full">
+      <Link href={buildLoginHref(returnTo)} aria-describedby="purchase-note">
+        <ShoppingCart aria-hidden="true" />
+        Add to cart
+      </Link>
+    </Button>
+  ) : (
+    <Button
+      type="button"
+      size="lg"
+      className="mt-5 h-12 w-full"
+      loading={isCustomer && addToCart.isPending}
+      aria-describedby="purchase-note"
+      onClick={handleAddToCart}
+    >
+      {isCustomer && addToCart.isPending ? null : <ShoppingCart aria-hidden="true" />}
+      Add to cart
+    </Button>
+  );
 
   return (
     <div
@@ -88,16 +191,13 @@ export function PurchasePanel({ name, unit, stock, inStock, className }: Purchas
         </p>
       </div>
 
-      <Button
-        type="button"
-        size="lg"
-        className="mt-5 h-12 w-full"
-        disabled
-        aria-describedby="purchase-note"
-      >
-        <ShoppingCart aria-hidden="true" />
-        Add to cart
-      </Button>
+      {addButton}
+
+      {error ? (
+        <FormAlert tone="error" className="mt-3">
+          {error}
+        </FormAlert>
+      ) : null}
 
       <p id="purchase-note" className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted">
         <Info className="mt-0.5 size-4 shrink-0 text-gold-deep" aria-hidden="true" />

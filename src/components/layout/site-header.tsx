@@ -10,6 +10,7 @@ import { CartButton } from "@/components/layout/cart-button";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ProfileMenu } from "@/components/layout/profile-menu";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatBDT } from "@/lib/format";
 import { isNavItemActive, mainNav, type NavItem } from "@/lib/navigation";
 import { getDashboardPath } from "@/lib/routes";
@@ -24,7 +25,7 @@ import { useAuth } from "@/providers/auth-provider";
  */
 export function SiteHeader() {
   const pathname = usePathname();
-  const { user } = useAuth();
+  const { user, status } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const items: NavItem[] = user
@@ -88,7 +89,12 @@ export function SiteHeader() {
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             <CartButton />
 
-            {user ? (
+            {status === "loading" ? (
+              <div className="hidden items-center gap-2 md:flex" aria-hidden="true">
+                <Skeleton className="h-10 w-20 rounded-xl" />
+                <Skeleton className="h-10 w-32 rounded-xl" />
+              </div>
+            ) : user ? (
               <div className="hidden md:block">
                 <ProfileMenu user={user} />
               </div>

@@ -45,3 +45,17 @@ export function formatDate(value: string | number | Date): string {
     year: "numeric",
   }).format(date);
 }
+
+/** Formats a date with local time for order timelines and payment records. */
+export function formatDateTime(value: string | number | Date): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}

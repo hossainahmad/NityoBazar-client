@@ -43,9 +43,9 @@ export function MobileNav({ open, onOpenChange, pathname }: MobileNavProps) {
     ? [...mainNav, { label: "Dashboard", href: getDashboardPath(user.role) }]
     : [...mainNav];
 
-  function handleSignOut() {
+  async function handleSignOut() {
     close();
-    signOut();
+    await signOut();
     toast.success("You have been signed out.");
     router.push("/");
     router.refresh();

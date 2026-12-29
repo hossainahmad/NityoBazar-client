@@ -1,14 +1,27 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+
+import { fetchCart } from "@/features/cart/cart-api";
+import { queryKeys } from "@/lib/query-keys";
+import { useAuth } from "@/providers/auth-provider";
+
 /**
- * Returns the number of items in the signed-in customer's cart for the navbar
- * badge.
- *
- * Phase 2 foundation: the cart API arrives in Phase 5. This hook is the single
- * integration point consumed by the header; Phase 5 replaces the body with a
- * TanStack Query subscription to the server cart summary (same query key that
- * cart mutations invalidate) so the badge updates dynamically everywhere.
+ * Returns the total quantity in the signed-in customer's server cart for the
+ * header badge. Uses the same query key as every cart mutation so the count
+ * updates everywhere after add/update/remove/clear/checkout.
  */
 export function useCartCount(): number {
-  return 0;
+  const { user, status } = useAuth();
+  const enabled = status === "authenticated" && user?.role === "customer";
+
+  const query = useQuery({
+    queryKey: queryKeys.cart,
+    queryFn: ({ signal }) => fetchCart(signal),
+    enabled,
+    staleTime: 30_000,
+    retry: false,
+  });
+
+  return enabled ? (query.data?.summary.itemCount ?? 0) : 0;
 }

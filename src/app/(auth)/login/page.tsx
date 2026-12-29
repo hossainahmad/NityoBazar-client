@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
-import { LogIn } from "lucide-react";
+import { Suspense } from "react";
 
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { AuthFormSkeleton } from "@/features/auth/components/auth-card";
+import { LoginForm } from "@/features/auth/components/login-form";
 
 export const metadata: Metadata = {
   title: "Log in",
   description: "Sign in to your NityoBazar account to shop, track orders and manage deliveries.",
 };
 
-/** Phase 2 placeholder — replaced by the real login form with intended-route redirect in Phase 5. */
+/** Login page: email/password and Google sign-in with intended-route preservation. */
 export default function LoginPage() {
   return (
-    <ComingSoon
-      icon={LogIn}
-      eyebrow="Accounts opening soon"
-      title="Welcome back is almost ready."
-      description="Sign in with your email or Google account to fill your basket, check out faster and follow every delivery. New here? You can already create an account."
-      primaryAction={{ label: "Create an account", href: "/register" }}
-      secondaryAction={{ label: "Back to home", href: "/" }}
-      className="w-full py-4 sm:py-8"
-    />
+    <Suspense fallback={<AuthFormSkeleton />}>
+      <LoginForm />
+    </Suspense>
   );
 }

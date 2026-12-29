@@ -35,8 +35,8 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
   const router = useRouter();
   const dashboardPath = getDashboardPath(user.role);
 
-  function handleSignOut() {
-    signOut();
+  async function handleSignOut() {
+    await signOut();
     toast.success("You have been signed out.");
     router.push("/");
     router.refresh();
@@ -47,13 +47,13 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={`Open account menu for ${user.name}`}
+          aria-label={`${getInitials(user.name)} ${user.name}, open account menu`}
           className="inline-flex h-11 items-center gap-2 rounded-xl border border-transparent px-1.5 text-forest transition-colors hover:border-line hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream data-[state=open]:border-line data-[state=open]:bg-paper"
         >
           <Avatar className="size-8">
             {user.photoUrl ? <AvatarImage src={user.photoUrl} alt="" /> : null}
             <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-          </Avatar>
+          </Avatar>{" "}
           <span className="hidden max-w-28 truncate text-sm font-semibold lg:inline">
             {user.name.split(" ")[0]}
           </span>

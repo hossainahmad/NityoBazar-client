@@ -145,10 +145,12 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             <p className="mt-6 text-base leading-relaxed text-muted">{product.description}</p>
 
             <PurchasePanel
+              productId={product.id}
               name={product.name}
               unit={product.unit}
               stock={product.stock}
               inStock={product.inStock}
+              returnTo={getProductPath(product.slug)}
               className="mt-8"
             />
           </div>

@@ -1,21 +1,52 @@
 import type { Metadata } from "next";
-import { ShoppingBasket } from "lucide-react";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { DataError } from "@/features/catalogue/components/data-error";
+import { CartSkeleton } from "@/features/cart/components/cart-skeleton";
+import { CartView } from "@/features/cart/components/cart-view";
+import { getServerSession } from "@/lib/catalogue";
+import { buildLoginHref, getDashboardPath } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "My Cart",
   description: "Review the items in your NityoBazar shopping cart before checkout.",
+  robots: { index: false, follow: false },
 };
 
-/** Phase 2 placeholder — replaced by the persistent server-backed cart in Phase 5. */
+/** Server gate for the persistent cart; only active customers have a cart. */
 export default function CartPage() {
   return (
-    <ComingSoon
-      icon={ShoppingBasket}
-      eyebrow="Opening soon"
-      title="Your basket is waiting for its first item."
-      description="Shopping bags and secure checkout are on their way. Once the marketplace opens, everything you add will be saved here across visits."
-    />
+    <Suspense fallback={<CartSkeleton />}>
+      <CartGate />
+    </Suspense>
   );
+}
+
+async function CartGate() {
+  let session;
+  try {
+    session = await getServerSession();
+  } catch {
+    return (
+      <div className="container-page py-16 sm:py-20">
+        <DataError
+          titleAs="h1"
+          title="We couldn't load your cart right now."
+          description="The cart service is temporarily unavailable. Check your connection and try again."
+          className="mx-auto max-w-2xl"
+        />
+      </div>
+    );
+  }
+
+  if (!session) {
+    redirect(buildLoginHref("/cart"));
+  }
+
+  if (session.role !== "customer") {
+    redirect(getDashboardPath(session.role));
+  }
+
+  return <CartView />;
 }
