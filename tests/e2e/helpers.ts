@@ -184,6 +184,15 @@ export async function expectNoSeriousAxeViolations(
   context?: string,
   options: { include?: string } = {},
 ): Promise<void> {
+  // Sonner fades toasts in/out with opacity transitions; audit only once any
+  // visible toast has finished entering (removed toasts are ignored once gone).
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll<HTMLElement>("[data-sonner-toast]")).every((toast) => {
+      if (toast.dataset.removed === "true") return false;
+      return Number.parseFloat(getComputedStyle(toast).opacity) >= 0.99;
+    }),
+  );
+
   let builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
   if (options.include) builder = builder.include(options.include);
   const results = await builder.analyze();

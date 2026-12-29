@@ -33,6 +33,24 @@ describe("apiErrorMessage", () => {
     );
   });
 
+  it("maps store manager workspace error codes", () => {
+    expect(apiErrorMessage(new ApiError(404, "MANAGER_STORE_NOT_FOUND", "raw"))).toContain(
+      "No store is assigned to your manager account yet",
+    );
+    expect(apiErrorMessage(new ApiError(404, "CATEGORY_NOT_FOUND", "raw"))).toBe(
+      "Selected category was not found.",
+    );
+    expect(apiErrorMessage(new ApiError(422, "CATEGORY_INACTIVE", "raw"))).toBe(
+      "Selected category is no longer available.",
+    );
+    expect(apiErrorMessage(new ApiError(409, "INVALID_ORDER_STATUS_TRANSITION", "raw"))).toBe(
+      "This order status change isn't allowed. Refresh the page to see the latest status.",
+    );
+    expect(apiErrorMessage(new ApiError(409, "ORDER_STATUS_CHANGED", "raw"))).toBe(
+      "The order status changed while you were updating it. Refresh and try again.",
+    );
+  });
+
   it("falls back to the API message for unmapped codes", () => {
     expect(apiErrorMessage(new ApiError(400, "VALIDATION_ERROR", "Name is too short."))).toBe(
       "Name is too short.",

@@ -5,6 +5,8 @@ import {
   buildLoginHref,
   buildRegisterHref,
   getDashboardPath,
+  getManagerOrderPath,
+  getManagerProductEditPath,
   getOrderPath,
   getPaymentResultPath,
   getProductPath,
@@ -55,6 +57,29 @@ describe("Phase 5 route helpers", () => {
       dashboard: "/dashboard",
       orders: "/dashboard/orders",
       profile: "/dashboard/profile",
+    });
+  });
+});
+
+describe("Phase 6 route helpers", () => {
+  it("builds encoded manager product edit and order paths", () => {
+    expect(getManagerProductEditPath("product-1")).toBe(
+      "/manager/products/product-1/edit",
+    );
+    expect(getManagerProductEditPath("product/a b")).toBe(
+      "/manager/products/product%2Fa%20b/edit",
+    );
+    expect(getManagerOrderPath("order-1")).toBe("/manager/orders/order-1");
+    expect(getManagerOrderPath("order/a b")).toBe("/manager/orders/order%2Fa%20b");
+  });
+
+  it("exposes the Phase 6 manager route constants", () => {
+    expect(ROUTES).toMatchObject({
+      manager: "/manager",
+      managerStore: "/manager/store",
+      managerProductNew: "/manager/products/new",
+      managerOrders: "/manager/orders",
+      managerProfile: "/manager/profile",
     });
   });
 });

@@ -129,6 +129,38 @@ describe("SiteHeader", () => {
     expect(screen.queryByRole("link", { name: "Log in" })).not.toBeInTheDocument();
   });
 
+  it("links managers to the manager workspace and manager profile from the account menu and drawer", async () => {
+    const user = userEvent.setup();
+    const manager = { ...customer, role: "manager" as const, name: "Karim Manager" };
+    renderHeader(manager);
+
+    await user.click(
+      screen.getByRole("button", { name: `KM ${manager.name}, open account menu` }),
+    );
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/manager",
+    );
+    expect(within(menu).getByRole("menuitem", { name: "My profile" })).toHaveAttribute(
+      "href",
+      "/manager/profile",
+    );
+
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Open navigation menu" }));
+    const dialog = await screen.findByRole("dialog", { name: "NityoBazar navigation menu" });
+    expect(within(dialog).getByRole("link", { name: "My profile" })).toHaveAttribute(
+      "href",
+      "/manager/profile",
+    );
+    const mobileNav = within(dialog).getByRole("navigation", { name: "Mobile primary" });
+    expect(within(mobileNav).getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/manager",
+    );
+  });
+
   it("opens the account menu and signs the user out from it", async () => {
     const user = userEvent.setup();
     renderHeader({ ...customer, role: "admin" });
