@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatBDT, formatDate, getDiscountPercent } from "@/lib/format";
+import { formatBDT, formatDate, formatDateTime, getDiscountPercent } from "@/lib/format";
 
 describe("formatBDT", () => {
   it("formats whole taka amounts without decimals", () => {
@@ -50,5 +50,18 @@ describe("formatDate", () => {
   it("returns an em dash for invalid dates", () => {
     expect(formatDate("not-a-date")).toBe("—");
     expect(formatDate(Number.NaN)).toBe("—");
+  });
+});
+
+describe("formatDateTime", () => {
+  it("formats dates with a 24-hour time component", () => {
+    expect(formatDateTime(new Date(2026, 11, 27, 15, 5))).toBe("27 Dec 2026, 15:05");
+    expect(formatDateTime(new Date(2026, 0, 5, 9, 0))).toBe("5 Jan 2026, 09:00");
+    expect(formatDateTime("2026-12-27T12:00:00")).toMatch(/^27 Dec 2026, \d{2}:\d{2}$/);
+  });
+
+  it("returns an em dash for invalid dates", () => {
+    expect(formatDateTime("not-a-date")).toBe("—");
+    expect(formatDateTime(Number.NaN)).toBe("—");
   });
 });

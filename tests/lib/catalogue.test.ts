@@ -228,6 +228,10 @@ describe("getServerSession", () => {
     email: "ayesha@example.com",
     role: "customer",
     status: "active",
+    provider: "local",
+    photoUrl: null,
+    phone: null,
+    createdAt: "2026-01-10T08:00:00.000Z",
   };
 
   it("returns null without calling the API when no cookies are present", async () => {

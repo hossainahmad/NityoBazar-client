@@ -156,9 +156,7 @@ test.describe("Homepage catalogue", () => {
       .click();
     await expect(page).toHaveURL(/\/login\?next=/);
     expect(new URL(page.url()).searchParams.get("next")).toBe("/products/herbal-bath-soap");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Welcome back is almost ready.",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to NityoBazar");
   });
 
   test("hero slider exposes slide controls, wraps around and navigates to filtered offers", async ({

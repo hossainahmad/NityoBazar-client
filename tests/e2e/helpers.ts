@@ -2,14 +2,51 @@ import fs from "node:fs";
 import path from "node:path";
 
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, type TestInfo } from "@playwright/test";
+import { expect, type ConsoleMessage, type Page, type TestInfo } from "@playwright/test";
+
+type CollectPageErrorsOptions = {
+  /**
+   * Chromium logs every non-2xx `fetch` as a console resource error. Tests that
+   * intentionally exercise a documented API failure can list it here so the
+   * expected response does not fail the "no unexpected page errors" assertion.
+   */
+  ignoredFailedRequests?: Array<{ path: string; status: number }>;
+};
+
+function isExpectedFailedRequest(
+  message: ConsoleMessage,
+  ignored: Array<{ path: string; status: number }>,
+): boolean {
+  const location = message.location().url;
+  if (!location) return false;
+
+  let pathname = location;
+  try {
+    pathname = new URL(location).pathname;
+  } catch {
+    // Keep the raw location for non-URL console entries.
+  }
+
+  const text = message.text();
+  return ignored.some(
+    ({ path, status }) => pathname === path && new RegExp(`\\b${status}\\b`).test(text),
+  );
+}
 
 /** Records console errors and uncaught page errors emitted while a test runs. */
-export function collectPageErrors(page: Page): string[] {
+export function collectPageErrors(page: Page, options: CollectPageErrorsOptions = {}): string[] {
   const errors: string[] = [];
+  const ignoredFailedRequests = [
+    // The global AuthProvider probes `/api/auth/me` on first load; a 401 for a
+    // guest is the expected "not signed in" response, not a page failure.
+    { path: "/api/auth/me", status: 401 },
+    ...(options.ignoredFailedRequests ?? []),
+  ];
 
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(`console: ${message.text()}`);
+    if (message.type() !== "error") return;
+    if (isExpectedFailedRequest(message, ignoredFailedRequests)) return;
+    errors.push(`console: ${message.text()}`);
   });
   page.on("pageerror", (error) => {
     errors.push(`pageerror: ${error.message}`);
@@ -178,6 +215,26 @@ export async function expectNoSeriousAxeViolations(
       `[axe:${context ?? page.url()}] non-blocking (${moderate.map((v) => `${v.id}:${v.impact}`).join(", ")})`,
     );
   }
+}
+
+/**
+ * Reads a definition list rendered as repeated `dt` + `dd` pairs (cart, checkout,
+ * order, payment and profile summaries) into a label → value map.
+ */
+export async function readDefinitionList(
+  list: ReturnType<Page["locator"]>,
+): Promise<Record<string, string>> {
+  return list.evaluate((element) =>
+    Object.fromEntries(
+      Array.from(element.querySelectorAll("dt")).map((term) => {
+        const value = term.nextElementSibling;
+        return [
+          (term.textContent ?? "").trim(),
+          value?.tagName === "DD" ? (value.textContent ?? "").trim() : "",
+        ];
+      }),
+    ),
+  );
 }
 
 /** True when the heading or any ancestor carries a reduced / zero opacity or transform. */

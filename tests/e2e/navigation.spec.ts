@@ -40,10 +40,10 @@ test.describe("Navigation", () => {
     const header = page.getByRole("banner");
     await header.getByRole("link", { name: "Log in" }).click();
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back is almost ready.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to NityoBazar");
     await page.getByRole("link", { name: "Create an account" }).click();
     await expect(page).toHaveURL(/\/register$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your NityoBazar account starts here.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your account");
   });
 
   test("mobile drawer opens, traps focus, closes with Escape and navigates", async ({
@@ -108,62 +108,41 @@ test.describe("Navigation", () => {
   });
 });
 
-test.describe("Placeholder routes and honest states", () => {
-  const placeholders = [
-    {
-      path: "/cart",
-      heading: "Your basket is waiting for its first item.",
-      eyebrow: "Opening soon",
-      primary: { label: "Back to home", target: "/" },
-      authLayout: false,
-    },
+test.describe("Authentication entry points and protected routes", () => {
+  const authPages = [
     {
       path: "/login",
-      heading: "Welcome back is almost ready.",
-      eyebrow: "Accounts opening soon",
+      heading: "Log in to NityoBazar",
+      eyebrow: "Welcome back",
       primary: { label: "Create an account", target: "/register" },
-      authLayout: true,
     },
     {
       path: "/register",
-      heading: "Your NityoBazar account starts here.",
-      eyebrow: "Accounts opening soon",
-      primary: { label: "Go to login", target: "/login" },
-      authLayout: true,
+      heading: "Create your account",
+      eyebrow: "Join NityoBazar",
+      primary: { label: "Log in", target: "/login" },
     },
   ] as const;
 
-  for (const placeholder of placeholders) {
-    test(`${placeholder.path} clearly explains that the feature is opening soon and only links to real routes`, async ({
+  for (const authPage of authPages) {
+    test(`${authPage.path} renders the real auth screen in the focused shell and links only to real routes`, async ({
       page,
-      isMobile,
     }) => {
       const errors = collectPageErrors(page);
-      const response = await page.goto(placeholder.path);
+      const response = await page.goto(authPage.path);
       expect(response?.status()).toBe(200);
 
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(placeholder.heading);
-      await expect(page.getByText(placeholder.eyebrow, { exact: true })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(authPage.heading);
+      await expect(page.getByText(authPage.eyebrow, { exact: true })).toBeVisible();
 
-      const primary = page.getByRole("link", { name: placeholder.primary.label });
-      await expect(primary).toHaveAttribute("href", placeholder.primary.target);
+      const primary = page.getByRole("link", { name: authPage.primary.label, exact: true });
+      await expect(primary).toHaveAttribute("href", authPage.primary.target);
       await expect(primary).toBeVisible();
 
-      if (placeholder.authLayout) {
-        // Auth pages use the focused shell: no storefront nav, just a way back home.
-        await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
-        await expect(page.getByRole("button", { name: "Open navigation menu" })).toHaveCount(0);
-        await expect(page.getByRole("link", { name: "Back to home" }).first()).toBeVisible();
-      } else {
-        // Public pages use the storefront shell: inline nav on desktop, drawer trigger on mobile.
-        if (isMobile) {
-          await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
-          await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
-        } else {
-          await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
-        }
-        await expect(page.getByRole("contentinfo")).toBeAttached();
-      }
+      // Auth pages use the focused shell: no storefront nav, just a way back home.
+      await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Open navigation menu" })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "Back to home" }).first()).toBeVisible();
 
       // No dead links: every anchor has a real target (internal, mailto/tel, social or the skip link).
       const hrefs = await page
@@ -189,21 +168,32 @@ test.describe("Placeholder routes and honest states", () => {
       expect(unnamedButtons).toBe(0);
 
       await expectNoHorizontalOverflow(page);
-      await expectNoSeriousAxeViolations(page, placeholder.path);
+      await expectNoSeriousAxeViolations(page, authPage.path);
       expect(errors).toEqual([]);
 
       // The primary action is a real navigation, not a dead end.
       await primary.click();
-      await expect(page).toHaveURL(new RegExp(`${placeholder.primary.target.replace(/\/$/, "") || "/"}$`));
+      await expect(page).toHaveURL(new RegExp(`${authPage.primary.target.replace(/\/$/, "") || "/"}$`));
     });
   }
+
+  test("guests opening protected routes are sent to login with the intended route preserved", async ({
+    page,
+  }) => {
+    for (const path of ["/cart", "/checkout", "/dashboard", "/dashboard/orders", "/dashboard/profile"]) {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/login\?next=/);
+      expect(new URL(page.url()).searchParams.get("next")).toBe(path);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to NityoBazar");
+    }
+  });
 
   test("auth pages can switch between login and register and return home", async ({ page }) => {
     await page.goto("/login");
     await page.getByRole("link", { name: "Create an account" }).click();
     await expect(page).toHaveURL(/\/register$/);
 
-    await page.getByRole("link", { name: "Go to login" }).click();
+    await page.getByRole("link", { name: "Log in", exact: true }).click();
     await expect(page).toHaveURL(/\/login$/);
 
     await page.getByRole("link", { name: "Back to home" }).first().click();
@@ -217,7 +207,7 @@ test.describe("Placeholder routes and honest states", () => {
 
     await expect(page).toHaveTitle("Page not found | NityoBazar");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("This aisle doesn't exist.");
-    await expect(page.getByText("Error 404")).toBeVisible();
+    await expect(page.getByRole("main").getByText("Error 404")).toBeVisible();
     await expect(page.getByRole("banner")).toBeVisible();
     await expect(page.getByRole("contentinfo")).toBeVisible();
 
@@ -232,6 +222,8 @@ test.describe("Placeholder routes and honest states", () => {
     await shop.click();
     await expect(page).toHaveURL(/\/shop$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop groceries");
-    await expect(page.getByText("Showing 1–12 of 40 products")).toBeVisible();
+    await expect(
+      page.locator("#main-content").getByText("Showing 1–12 of 40 products"),
+    ).toBeVisible();
   });
 });

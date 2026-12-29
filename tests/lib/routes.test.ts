@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import { isNavItemActive, mainNav } from "@/lib/navigation";
 import {
   buildLoginHref,
+  buildRegisterHref,
   getDashboardPath,
+  getOrderPath,
+  getPaymentResultPath,
   getProductPath,
   getSafeRedirectPath,
   getStorePath,
@@ -27,6 +30,32 @@ describe("catalogue path helpers", () => {
   it("encodes unexpected slug characters safely", () => {
     expect(getProductPath("a/b c")).toBe("/products/a%2Fb%20c");
     expect(getStorePath("store?x=1")).toBe("/stores/store%3Fx%3D1");
+  });
+});
+
+describe("Phase 5 route helpers", () => {
+  it("builds encoded order and payment result paths", () => {
+    expect(getOrderPath("order-1")).toBe("/dashboard/orders/order-1");
+    expect(getOrderPath("order/a b")).toBe("/dashboard/orders/order%2Fa%20b");
+    expect(getPaymentResultPath("success")).toBe("/checkout/payment/success");
+    expect(getPaymentResultPath("fail", "PAY 1/2")).toBe(
+      "/checkout/payment/fail?payment=PAY%201%2F2",
+    );
+    expect(getPaymentResultPath("cancel", null)).toBe("/checkout/payment/cancel");
+  });
+
+  it("exposes the Phase 5 route constants", () => {
+    expect(ROUTES).toMatchObject({
+      cart: "/cart",
+      checkout: "/checkout",
+      login: "/login",
+      register: "/register",
+      forgotPassword: "/forgot-password",
+      resetPassword: "/reset-password",
+      dashboard: "/dashboard",
+      orders: "/dashboard/orders",
+      profile: "/dashboard/profile",
+    });
   });
 });
 
@@ -65,6 +94,17 @@ describe("buildLoginHref", () => {
     expect(buildLoginHref("/shop?q=rice")).toBe("/login?next=%2Fshop%3Fq%3Drice");
     expect(buildLoginHref("//evil.example")).toBe("/login");
     expect(buildLoginHref("/login")).toBe("/login");
+  });
+});
+
+describe("buildRegisterHref", () => {
+  it("preserves safe intended routes and drops unsafe ones", () => {
+    expect(buildRegisterHref()).toBe(ROUTES.register);
+    expect(buildRegisterHref("/products/fresh-tomatoes")).toBe(
+      "/register?next=%2Fproducts%2Ffresh-tomatoes",
+    );
+    expect(buildRegisterHref("https://evil.example")).toBe("/register");
+    expect(buildRegisterHref("/register?role=manager")).toBe("/register");
   });
 });
 

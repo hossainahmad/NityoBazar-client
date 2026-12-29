@@ -8,6 +8,8 @@ import {
   settlePage,
 } from "./helpers";
 
+const main = (page: import("@playwright/test").Page) => page.locator("#main-content");
+
 test.describe("Store profile", () => {
   test("shows public store details, live stats and its product listing", async ({ page }) => {
     const errors = collectPageErrors(page);
@@ -25,13 +27,13 @@ test.describe("Store profile", () => {
     await expect(breadcrumb.getByRole("link", { name: "Shop" })).toHaveAttribute("href", "/shop");
     await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText("Shonali Bazar");
 
-    await expect(page.getByText("Neighbourhood store", { exact: true })).toBeVisible();
-    await expect(page.getByText("A family-run neighbourhood bazar")).toBeVisible();
-    await expect(page.getByText("House 27, Road 8, Dhanmondi, Dhaka 1209")).toBeVisible();
+    await expect(main(page).getByText("Neighbourhood store", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("A family-run neighbourhood bazar")).toBeVisible();
+    await expect(main(page).getByText("House 27, Road 8, Dhanmondi, Dhaka 1209")).toBeVisible();
     await expect(
       page.getByRole("link", { name: "+880 1711-000101", exact: true }),
     ).toHaveAttribute("href", "tel:+8801711000101");
-    await expect(page.getByText("Daily · 8:00 AM – 10:00 PM")).toBeVisible();
+    await expect(main(page).getByText("Daily · 8:00 AM – 10:00 PM")).toBeVisible();
 
     expect(await page.locator("main dl dt").allTextContents()).toEqual([
       "Products",
@@ -40,14 +42,14 @@ test.describe("Store profile", () => {
     ]);
     expect(await page.locator("main dl dd").allTextContents()).toEqual(["9", "8", "8"]);
 
-    await expect(page.getByText("Shop this store", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("Shop this store", { exact: true })).toBeVisible();
     await expect(
       page.getByRole("heading", { level: 2, name: "Products from Shonali Bazar" }),
     ).toBeVisible();
-    await expect(page.getByText("9 products · 8 in stock")).toBeVisible();
-    await expect(page.getByText("Showing 1–9 of 9 products")).toBeVisible();
+    await expect(main(page).getByText("9 products · 8 in stock")).toBeVisible();
+    await expect(main(page).getByText("Showing 1–9 of 9 products")).toBeVisible();
 
-    const listing = page.locator('section[aria-labelledby="store-products-heading"]');
+    const listing = main(page).locator('section[aria-labelledby="store-products-heading"]');
     const slugs = await productSlugsIn(listing);
     expect(slugs).toHaveLength(9);
     expect(slugs).toEqual(expect.arrayContaining(["fresh-tomatoes", "green-capsicum"]));
@@ -67,7 +69,7 @@ test.describe("Store profile", () => {
     await expect(tomatoesCard).toContainText("-13%");
     await expect(
       tomatoesCard.getByRole("link", { name: "Add to cart: Fresh Tomatoes" }),
-    ).toHaveAttribute("href", "/products/fresh-tomatoes");
+    ).toHaveAttribute("href", "/login?next=%2Fproducts%2Ffresh-tomatoes");
 
     await settlePage(page);
     await expectNoHorizontalOverflow(page);
@@ -77,8 +79,8 @@ test.describe("Store profile", () => {
 
   test("ignores invalid pages and offers a way back when a page is empty", async ({ page }) => {
     await page.goto("/stores/shonali-bazar?page=abc");
-    await expect(page.getByText("Showing 1–9 of 9 products")).toBeVisible();
-    await expect(page.locator('section[aria-labelledby="store-products-heading"] [data-product-card]')).toHaveCount(9);
+    await expect(main(page).getByText("Showing 1–9 of 9 products")).toBeVisible();
+    await expect(main(page).locator('section[aria-labelledby="store-products-heading"] [data-product-card]')).toHaveCount(9);
 
     await page.goto("/stores/shonali-bazar?page=2");
     await expect(
@@ -88,7 +90,7 @@ test.describe("Store profile", () => {
     await expect(back).toHaveAttribute("href", "/stores/shonali-bazar");
     await back.click();
     await expect(page).toHaveURL(/\/stores\/shonali-bazar$/);
-    await expect(page.getByText("Showing 1–9 of 9 products")).toBeVisible();
+    await expect(main(page).getByText("Showing 1–9 of 9 products")).toBeVisible();
   });
 
   test("unknown store slugs render an accessible store-not-found page", async ({ page }) => {
@@ -101,7 +103,7 @@ test.describe("Store profile", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "We couldn't find that store." }),
     ).toBeVisible();
-    await expect(page.getByText("Store not found", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("Store not found", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Browse the shop" })).toHaveAttribute("href", "/shop");
     await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
@@ -116,17 +118,15 @@ test.describe("Store profile", () => {
     page,
   }) => {
     await page.goto("/stores/shonali-bazar");
-    await expect(page.getByText("Showing 1–9 of 9 products")).toBeVisible();
+    await expect(main(page).getByText("Showing 1–9 of 9 products")).toBeVisible();
 
-    await page
+    await main(page)
       .locator('section[aria-labelledby="store-products-heading"] [data-product-card="fresh-tomatoes"]')
       .getByRole("link", { name: "Fresh Tomatoes", exact: true })
       .click();
 
     await expect(page).toHaveURL(/\/login\?next=/);
     expect(new URL(page.url()).searchParams.get("next")).toBe("/products/fresh-tomatoes");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Welcome back is almost ready.",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to NityoBazar");
   });
 });

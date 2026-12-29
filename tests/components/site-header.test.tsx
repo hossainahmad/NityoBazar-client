@@ -1,10 +1,11 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SiteHeader } from "@/components/layout/site-header";
-import { AuthProvider } from "@/providers/auth-provider";
-import type { SessionUser } from "@/types/auth";
+import { makeCart, makeUser } from "../fixtures/phase5";
+import { errorEnvelope, okEnvelope, stubFetch } from "../helpers/fetch";
+import { renderWithProviders } from "../helpers/render";
 
 const nav = vi.hoisted(() => ({
   pathname: "/",
@@ -24,27 +25,29 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
-const customer: SessionUser = {
-  id: "user-1",
-  name: "Ayesha Rahman",
-  email: "ayesha@example.com",
-  role: "customer",
-  status: "active",
-};
+const customer = makeUser();
 
-function renderHeader(user: SessionUser | null = null) {
-  return render(
-    <AuthProvider initialUser={user}>
-      <SiteHeader />
-    </AuthProvider>,
-  );
+let fetchMock: ReturnType<typeof stubFetch>;
+
+function renderHeader(user: ReturnType<typeof makeUser> | null = null) {
+  return renderWithProviders(<SiteHeader />, { user });
 }
 
-describe("SiteHeader", () => {
-  beforeEach(() => {
-    nav.pathname = "/";
+beforeEach(() => {
+  nav.pathname = "/";
+  vi.clearAllMocks();
+  fetchMock = stubFetch((url) => {
+    if (url === "/api/cart") return okEnvelope({ cart: makeCart() });
+    if (url === "/api/auth/logout") return okEnvelope({ loggedOut: true });
+    return errorEnvelope(404, "NOT_FOUND", "Unexpected request");
   });
+});
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("SiteHeader", () => {
   it("renders the brand link, announcement, primary nav and guest actions", () => {
     renderHeader();
 
@@ -65,13 +68,31 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login");
     expect(screen.getByRole("link", { name: "Create account" })).toHaveAttribute("href", "/register");
     expect(screen.queryByRole("link", { name: "Dashboard" })).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("shows an honest zero cart count by default", () => {
+  it("shows a zero cart count for guests without calling the cart API", () => {
     renderHeader();
 
     expect(screen.getByRole("link", { name: "Shopping cart, 0 items" })).toHaveAttribute("href", "/cart");
     expect(screen.getByTestId("cart-count")).toHaveTextContent("0");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("shows the live server cart count for signed-in customers", async () => {
+    renderHeader(customer);
+
+    await waitFor(() => {
+      expect(screen.getByRole("link", { name: "Shopping cart, 2 items" })).toHaveAttribute(
+        "href",
+        "/cart",
+      );
+    });
+    expect(screen.getByTestId("cart-count")).toHaveTextContent("2");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/cart",
+      expect.objectContaining({ method: "GET", credentials: "include" }),
+    );
   });
 
   it("marks only the active primary navigation item with aria-current", () => {
@@ -100,7 +121,11 @@ describe("SiteHeader", () => {
       "href",
       expectedHref,
     );
-    expect(screen.getByRole("button", { name: `Open account menu for ${customer.name}` })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", {
+        name: `AR ${customer.name}, open account menu`,
+      }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Log in" })).not.toBeInTheDocument();
   });
 
@@ -108,7 +133,9 @@ describe("SiteHeader", () => {
     const user = userEvent.setup();
     renderHeader({ ...customer, role: "admin" });
 
-    await user.click(screen.getByRole("button", { name: `Open account menu for ${customer.name}` }));
+    await user.click(
+      screen.getByRole("button", { name: `AR ${customer.name}, open account menu` }),
+    );
 
     const menu = await screen.findByRole("menu");
     expect(within(menu).getByText(customer.name)).toBeInTheDocument();
@@ -124,8 +151,23 @@ describe("SiteHeader", () => {
     await waitFor(() => {
       expect(screen.getByRole("link", { name: "Log in" })).toBeInTheDocument();
     });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/auth/logout",
+      expect.objectContaining({ method: "POST", credentials: "include" }),
+    );
     expect(nav.push).toHaveBeenCalledWith("/");
     expect(nav.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows a loading placeholder while the session request is in flight", () => {
+    // Unseeded header: AuthProvider fetches /api/auth/me, so status starts as loading.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {})),
+    );
+    renderWithProviders(<SiteHeader />, { unseeded: true });
+    expect(screen.queryByRole("link", { name: "Log in" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /open account menu/i })).not.toBeInTheDocument();
   });
 
   it("opens the mobile navigation drawer, lists guest links and closes with Escape", async () => {
@@ -180,6 +222,10 @@ describe("SiteHeader", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
     expect(screen.getByRole("link", { name: "Log in" })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/auth/logout",
+      expect.objectContaining({ method: "POST" }),
+    );
     expect(nav.push).toHaveBeenCalledWith("/");
     expect(nav.refresh).toHaveBeenCalledTimes(1);
   });

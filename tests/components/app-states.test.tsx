@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ErrorPage from "@/app/error";
 import NotFound from "@/app/not-found";
 import RootLoading from "@/app/loading";
-import { AuthProvider } from "@/providers/auth-provider";
+import { renderWithProviders } from "../helpers/render";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/broken",
@@ -19,8 +19,8 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
-function renderWithAuth(ui: React.ReactNode) {
-  return render(<AuthProvider>{ui}</AuthProvider>);
+function renderWithAuth(ui: React.ReactElement) {
+  return renderWithProviders(ui, { user: null });
 }
 
 describe("RootLoading", () => {

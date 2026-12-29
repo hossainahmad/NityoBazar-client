@@ -10,15 +10,15 @@ import {
   settlePage,
 } from "./helpers";
 
+const main = (page: import("@playwright/test").Page) => page.locator("#main-content");
+
 test.describe("Product details", () => {
   test("guests are redirected to login with the intended route preserved", async ({ page }) => {
     await page.goto("/products/fresh-tomatoes?ref=e2e");
 
     await expect(page).toHaveURL(/\/login\?next=/);
     expect(new URL(page.url()).searchParams.get("next")).toBe("/products/fresh-tomatoes?ref=e2e");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Welcome back is almost ready.",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to NityoBazar");
   });
 
   test("a stale access cookie is rejected by the server session check and redirected to login", async ({
@@ -38,9 +38,7 @@ test.describe("Product details", () => {
 
     await expect(page).toHaveURL(/\/login\?next=/);
     expect(new URL(page.url()).searchParams.get("next")).toBe("/products/fresh-tomatoes");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Welcome back is almost ready.",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to NityoBazar");
   });
 
   test("signed-in shoppers see full product details, gallery, store info and related products", async ({
@@ -81,18 +79,18 @@ test.describe("Product details", () => {
     await expect(
       page.getByRole("link", { name: "Fresh Vegetables", exact: true }).first(),
     ).toHaveAttribute("href", "/shop?category=fresh-vegetables");
-    await expect(page.getByText("Sold by").first()).toBeVisible();
+    await expect(main(page).getByText("Sold by").first()).toBeVisible();
     await expect(
       page.locator("main").getByRole("link", { name: "Shonali Bazar", exact: true }),
     ).toHaveAttribute("href", "/stores/shonali-bazar");
-    await expect(page.getByText("৳52", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("৳52", { exact: true })).toBeVisible();
     const regularPrice = page.locator("del").filter({ hasText: "৳60" });
     await expect(regularPrice).toHaveCount(1);
     await expect(regularPrice).toContainText("Regular price");
-    await expect(page.getByText("Save 13%", { exact: true })).toBeVisible();
-    await expect(page.getByText("Sold as 1 kg", { exact: true })).toBeVisible();
-    await expect(page.getByText("In stock", { exact: true }).first()).toBeVisible();
-    await expect(page.getByText("40 in stock", { exact: true }).first()).toBeVisible();
+    await expect(main(page).getByText("Save 13%", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("Sold as 1 kg", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("In stock", { exact: true }).first()).toBeVisible();
+    await expect(main(page).getByText(/^\d+ in stock$/).first()).toBeVisible();
 
     // Gallery: two photos, second thumb changes the main image.
     const mainImage = page.locator('img[alt="Fresh Tomatoes"]');
@@ -106,8 +104,8 @@ test.describe("Product details", () => {
     await expect(imageOne).toHaveAttribute("aria-pressed", "false");
     await expect(mainImage).toHaveAttribute("src", /1566385101042-1a0aa0c1268c/);
 
-    // Purchase panel: working quantity stepper, honest disabled cart CTA.
-    const quantity = page.locator("#purchase-quantity");
+    // Purchase panel: working quantity stepper and live customer cart CTA.
+    const quantity = main(page).locator("#purchase-quantity");
     const decrease = page.getByRole("button", { name: "Decrease quantity" });
     const increase = page.getByRole("button", { name: "Increase quantity" });
     await expect(quantity).toHaveValue("1");
@@ -119,12 +117,12 @@ test.describe("Product details", () => {
     await decrease.click();
     await expect(quantity).toHaveValue("2");
     const addToCart = page.getByRole("button", { name: "Add to cart", exact: true });
-    await expect(addToCart).toBeDisabled();
+    await expect(addToCart).toBeEnabled();
     await expect(addToCart).toHaveAttribute("aria-describedby", "purchase-note");
     await expect(page.locator("#purchase-note")).toContainText(
-      "Cart and checkout aren't live yet — ordering opens in the next release.",
+      "Items are saved to your cart. Final totals are confirmed at checkout.",
     );
-    await expect(page.getByText("Sold as: 1 kg · Fresh Tomatoes")).toBeVisible();
+    await expect(main(page).getByText("Sold as: 1 kg · Fresh Tomatoes")).toBeVisible();
 
     // Seller card, contact details and product facts.
     const storeSection = page.locator('section[aria-labelledby="product-store-heading"]');
@@ -147,12 +145,10 @@ test.describe("Product details", () => {
       "Store",
       "Availability",
     ]);
-    expect(await storeSection.locator("dl dd").allTextContents()).toEqual([
-      "Fresh Vegetables",
-      "1 kg",
-      "Shonali Bazar",
-      "40 in stock",
-    ]);
+    const storeFacts = await storeSection.locator("dl dd").allTextContents();
+    expect(storeFacts.slice(0, 3)).toEqual(["Fresh Vegetables", "1 kg", "Shonali Bazar"]);
+    // Exact stock depends on earlier checkout specs in the shared E2E database.
+    expect(storeFacts[3]).toMatch(/^\d+ in stock$/);
 
     // Related products: same category, current product excluded.
     const related = page.locator('section[aria-labelledby="related-heading"]');
@@ -182,25 +178,25 @@ test.describe("Product details", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Green Capsicum");
     await expect(page).toHaveTitle("Green Capsicum | NityoBazar");
 
-    await expect(page.getByText("৳55", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("৳55", { exact: true })).toBeVisible();
     await expect(page.locator("del").filter({ hasText: "৳55" })).toHaveCount(0);
-    await expect(page.getByText(/^Save \d+%$/)).toHaveCount(0);
+    await expect(main(page).getByText(/^Save \d+%$/)).toHaveCount(0);
 
-    await expect(page.getByText("Out of stock", { exact: true }).first()).toBeVisible();
-    await expect(page.getByText("This item is currently unavailable.")).toBeVisible();
-    await expect(page.getByText("Sold as 500 g", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("Out of stock", { exact: true }).first()).toBeVisible();
+    await expect(main(page).getByText("This item is currently unavailable.")).toBeVisible();
+    await expect(main(page).getByText("Sold as 500 g", { exact: true })).toBeVisible();
 
-    const quantity = page.locator("#purchase-quantity");
+    const quantity = main(page).locator("#purchase-quantity");
     await expect(quantity).toHaveValue("1");
     await expect(page.getByRole("button", { name: "Decrease quantity" })).toBeDisabled();
     await expect(page.getByRole("button", { name: "Increase quantity" })).toBeDisabled();
-    const addToCart = page.getByRole("button", { name: "Add to cart", exact: true });
+    const addToCart = page.getByRole("button", { name: "Out of stock", exact: true });
     await expect(addToCart).toBeDisabled();
     await expect(addToCart).toHaveAttribute("aria-describedby", "purchase-note");
     await expect(page.locator("#purchase-note")).toContainText(
-      "This item is out of stock. Cart and checkout will open in an upcoming release.",
+      "This item is out of stock right now. Check back soon.",
     );
-    await expect(page.getByText("Sold as: 500 g", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("Sold as: 500 g", { exact: true })).toBeVisible();
 
     const storeSection = page.locator('section[aria-labelledby="product-store-heading"]');
     await expect(storeSection.locator("dl dd").nth(3)).toHaveText("Out of stock");
@@ -225,7 +221,7 @@ test.describe("Product details", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "This product is no longer on the shelf." }),
     ).toBeVisible();
-    await expect(page.getByText("Product not found", { exact: true })).toBeVisible();
+    await expect(main(page).getByText("Product not found", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Browse the shop" })).toHaveAttribute("href", "/shop");
     await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
