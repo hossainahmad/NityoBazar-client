@@ -12,6 +12,11 @@ export const ROUTES = {
   dashboard: "/dashboard",
   orders: "/dashboard/orders",
   profile: "/dashboard/profile",
+  manager: "/manager",
+  managerStore: "/manager/store",
+  managerProductNew: "/manager/products/new",
+  managerOrders: "/manager/orders",
+  managerProfile: "/manager/profile",
   designSystem: "/design-system",
 } as const;
 
@@ -20,6 +25,16 @@ export type PaymentOutcome = "success" | "fail" | "cancel";
 /** Order detail route inside the customer dashboard. */
 export function getOrderPath(orderId: string): string {
   return `/dashboard/orders/${encodeURIComponent(orderId)}`;
+}
+
+/** Product edit route inside the manager workspace. */
+export function getManagerProductEditPath(productId: string): string {
+  return `/manager/products/${encodeURIComponent(productId)}/edit`;
+}
+
+/** Order detail route inside the manager workspace. */
+export function getManagerOrderPath(orderId: string): string {
+  return `/manager/orders/${encodeURIComponent(orderId)}`;
 }
 
 /** Client payment-result route reached from SSLCommerz callbacks. */

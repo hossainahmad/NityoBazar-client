@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/sheet";
 import { formatBDT } from "@/lib/format";
 import { isNavItemActive, mainNav, type NavItem } from "@/lib/navigation";
-import { getDashboardPath } from "@/lib/routes";
+import { getDashboardPath, ROUTES } from "@/lib/routes";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
@@ -101,7 +101,10 @@ export function MobileNav({ open, onOpenChange, pathname }: MobileNavProps) {
                 </div>
               </div>
               <Button asChild className="w-full">
-                <Link href="/dashboard/profile" onClick={close}>
+                <Link
+                  href={user.role === "manager" ? ROUTES.managerProfile : ROUTES.profile}
+                  onClick={close}
+                >
                   My profile
                 </Link>
               </Button>

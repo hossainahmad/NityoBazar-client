@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { getDashboardPath } from "@/lib/routes";
+import { getDashboardPath, ROUTES } from "@/lib/routes";
 import { useAuth } from "@/providers/auth-provider";
 import type { SessionUser } from "@/types/auth";
 
@@ -34,6 +34,7 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
   const { signOut } = useAuth();
   const router = useRouter();
   const dashboardPath = getDashboardPath(user.role);
+  const profilePath = user.role === "manager" ? ROUTES.managerProfile : ROUTES.profile;
 
   async function handleSignOut() {
     await signOut();
@@ -74,7 +75,7 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/dashboard/profile">
+          <Link href={profilePath}>
             <User aria-hidden="true" />
             My profile
           </Link>

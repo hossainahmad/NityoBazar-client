@@ -1,8 +1,9 @@
-import { ShieldAlert } from "lucide-react";
+import { ShieldAlert, Store } from "lucide-react";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/lib/routes";
 import type { SessionUser } from "@/types/auth";
 
 /** Friendly notice shown when a signed-in non-customer opens a customer-only screen. */
@@ -21,8 +22,16 @@ export function CustomerOnlyNotice({ user }: { user: SessionUser }) {
           titleAs="h1"
           actions={
             <>
-              <Button asChild size="lg">
-                <Link href="/dashboard/profile">Manage your profile</Link>
+              {user.role === "manager" ? (
+                <Button asChild size="lg">
+                  <Link href={ROUTES.manager}>
+                    <Store aria-hidden="true" />
+                    Open manager workspace
+                  </Link>
+                </Button>
+              ) : null}
+              <Button asChild size="lg" variant={user.role === "manager" ? "secondary" : "primary"}>
+                <Link href={ROUTES.profile}>Manage your profile</Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
                 <Link href="/">Back to home</Link>
@@ -31,8 +40,9 @@ export function CustomerOnlyNotice({ user }: { user: SessionUser }) {
           }
         />
         <p className="mt-6 text-center text-xs leading-relaxed text-muted">
-          Store manager and administrator workspaces are planned for a later phase. Your profile
-          settings are available from the link above.
+          {user.role === "manager"
+            ? "Your store workspace is available from the button above. Profile settings are available from the link above too."
+            : "Administrator workspace tools are planned for a later phase. Your profile settings are available from the link above."}
         </p>
       </div>
     </div>

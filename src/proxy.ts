@@ -26,5 +26,6 @@ export const config = {
     "/cart",
     "/checkout/:path*",
     "/dashboard/:path*",
+    "/manager/:path*",
   ],
 };

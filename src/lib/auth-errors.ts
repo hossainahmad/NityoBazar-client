@@ -42,6 +42,15 @@ const ERROR_MESSAGES: Record<string, string> = {
   PAYMENT_NOT_RETRYABLE: "This payment can no longer be retried.",
   PAYMENT_VALIDATION_MISMATCH:
     "We couldn't verify this payment with the gateway, so no payment was recorded.",
+  // Store manager workspace
+  MANAGER_STORE_NOT_FOUND:
+    "No store is assigned to your manager account yet. Please contact an administrator.",
+  CATEGORY_NOT_FOUND: "Selected category was not found.",
+  CATEGORY_INACTIVE: "Selected category is no longer available.",
+  INVALID_ORDER_STATUS_TRANSITION:
+    "This order status change isn't allowed. Refresh the page to see the latest status.",
+  ORDER_STATUS_CHANGED:
+    "The order status changed while you were updating it. Refresh and try again.",
 };
 
 /** Error codes sent to `/login?error=…` by the Google OAuth callback. */

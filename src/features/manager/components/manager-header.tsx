@@ -1,0 +1,27 @@
+import type { ReactNode } from "react";
+
+import { ManagerNav } from "@/features/manager/components/manager-nav";
+
+type ManagerHeaderProps = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  actions?: ReactNode;
+};
+
+/** Shared page heading and section tabs for the store manager workspace. */
+export function ManagerHeader({ eyebrow, title, description, actions }: ManagerHeaderProps) {
+  return (
+    <header className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <p className="text-overline uppercase text-gold-deep">{eyebrow}</p>
+          <h1 className="mt-2 text-title text-forest">{title}</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{description}</p>
+        </div>
+        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      </div>
+      <ManagerNav />
+    </header>
+  );
+}

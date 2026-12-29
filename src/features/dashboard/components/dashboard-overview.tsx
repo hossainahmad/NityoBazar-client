@@ -223,7 +223,7 @@ export function DashboardOverview() {
                 </div>
                 <Button asChild variant="secondary" size="sm">
                   <Link href={getOrderPath(order.id)} aria-label={`View order ${order.orderNumber}`}>
-                    View details
+                    View order
                   </Link>
                 </Button>
               </li>
