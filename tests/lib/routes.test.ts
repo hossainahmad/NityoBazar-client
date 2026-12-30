@@ -73,6 +73,10 @@ describe("Phase 6 route helpers", () => {
     expect(getManagerOrderPath("order/a b")).toBe("/manager/orders/order%2Fa%20b");
   });
 
+  it("exposes the admin route constant", () => {
+    expect(ROUTES).toMatchObject({ admin: "/admin" });
+  });
+
   it("exposes the Phase 6 manager route constants", () => {
     expect(ROUTES).toMatchObject({
       manager: "/manager",

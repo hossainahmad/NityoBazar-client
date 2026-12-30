@@ -1,4 +1,4 @@
-import { ShieldAlert, Store } from "lucide-react";
+import { ShieldAlert, ShieldCheck, Store } from "lucide-react";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/shared/empty-state";
@@ -30,7 +30,19 @@ export function CustomerOnlyNotice({ user }: { user: SessionUser }) {
                   </Link>
                 </Button>
               ) : null}
-              <Button asChild size="lg" variant={user.role === "manager" ? "secondary" : "primary"}>
+              {user.role === "admin" ? (
+                <Button asChild size="lg">
+                  <Link href={ROUTES.admin}>
+                    <ShieldCheck aria-hidden="true" />
+                    Open admin workspace
+                  </Link>
+                </Button>
+              ) : null}
+              <Button
+                asChild
+                size="lg"
+                variant={user.role === "customer" ? "primary" : "secondary"}
+              >
                 <Link href={ROUTES.profile}>Manage your profile</Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
@@ -42,7 +54,9 @@ export function CustomerOnlyNotice({ user }: { user: SessionUser }) {
         <p className="mt-6 text-center text-xs leading-relaxed text-muted">
           {user.role === "manager"
             ? "Your store workspace is available from the button above. Profile settings are available from the link above too."
-            : "Administrator workspace tools are planned for a later phase. Your profile settings are available from the link above."}
+            : user.role === "admin"
+              ? "Your administrator workspace is available from the button above. Profile settings are available from the link above too."
+              : "Customer orders, cart and checkout are only available to customer accounts."}
         </p>
       </div>
     </div>

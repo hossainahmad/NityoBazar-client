@@ -17,6 +17,7 @@ export const ROUTES = {
   managerProductNew: "/manager/products/new",
   managerOrders: "/manager/orders",
   managerProfile: "/manager/profile",
+  admin: "/admin",
   designSystem: "/design-system",
 } as const;
 
@@ -57,7 +58,7 @@ export function getStorePath(slug: string): string {
 export function getDashboardPath(role: UserRole): string {
   switch (role) {
     case "admin":
-      return "/admin";
+      return ROUTES.admin;
     case "manager":
       return "/manager";
     case "customer":

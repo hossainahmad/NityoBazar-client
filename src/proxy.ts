@@ -27,5 +27,6 @@ export const config = {
     "/checkout/:path*",
     "/dashboard/:path*",
     "/manager/:path*",
+    "/admin/:path*",
   ],
 };

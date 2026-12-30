@@ -69,12 +69,18 @@ describe("CustomerOnlyNotice", () => {
     ).toBeInTheDocument();
   });
 
-  it("does not offer the manager workspace to administrators", () => {
+  it("offers administrators a link to the admin workspace instead of the manager workspace", () => {
     render(<CustomerOnlyNotice user={makeUser({ role: "admin" })} />);
 
     expect(screen.getByText(/You're signed in as a administrator/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Open manager workspace" })).not.toBeInTheDocument();
-    expect(screen.getByText(/Administrator workspace tools are planned for a later phase/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open admin workspace" })).toHaveAttribute(
+      "href",
+      "/admin",
+    );
+    expect(
+      screen.getByText(/Your administrator workspace is available from the button above/),
+    ).toBeInTheDocument();
   });
 });
 

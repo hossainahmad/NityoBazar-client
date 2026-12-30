@@ -1,3 +1,4 @@
+import type { AdminManagerListParams } from "@/types/admin";
 import type { ManagerOrderListParams, ManagerProductListParams } from "@/types/manager";
 
 /**
@@ -32,4 +33,8 @@ export const queryKeys = {
   managerOrderList: (params: ManagerOrderListParams) =>
     ["manager", "orders", "list", params] as const,
   managerOrderDetail: (id: string) => ["manager", "orders", "detail", id] as const,
+  // Admin workspace
+  adminManagersRoot: ["admin", "managers"] as const,
+  adminManagerList: (params: AdminManagerListParams) =>
+    ["admin", "managers", "list", params] as const,
 };
