@@ -1,6 +1,6 @@
 # NityoBazar Client
 
-Web client for **NityoBazar**, a multi-store grocery marketplace for Bangladesh. Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4, featuring a customer storefront, authentication and account dashboard, cart/checkout/orders, and a store-manager workspace.
+Web client for **NityoBazar**, a multi-store grocery marketplace for Bangladesh. Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4, featuring a customer storefront, authentication and account dashboard, cart/checkout/orders, a store-manager workspace and an administrator workspace.
 
 - **Repository:** https://github.com/hossainahmad/NityoBazar-client
 - **Companion API:** https://github.com/hossainahmad/NityoBazar-server
@@ -9,7 +9,7 @@ Web client for **NityoBazar**, a multi-store grocery marketplace for Bangladesh.
 
 ## Purpose
 
-NityoBazar connects neighbourhood grocery stores with customers in one marketplace. This repository contains the browser-facing application: shoppers browse the catalogue, manage a cart, place orders and track deliveries, while store managers maintain their store, products, inventory and orders. The browser always calls this app's `/api/*` routes, which Next.js rewrites to the Express API origin so authentication cookies stay first-party.
+NityoBazar connects neighbourhood grocery stores with customers in one marketplace. This repository contains the browser-facing application: shoppers browse the catalogue, manage a cart, place orders and track deliveries, store managers maintain their store, products, inventory and orders, and administrators review store-manager applications and control account access. The browser always calls this app's `/api/*` routes, which Next.js rewrites to the Express API origin so authentication cookies stay first-party.
 
 ## Key features
 
@@ -18,6 +18,7 @@ NityoBazar connects neighbourhood grocery stores with customers in one marketpla
 - **Shopping and checkout:** persistent cart, checkout flow, payment initiation/outcome pages with explicit not-configured handling when the payment gateway is unavailable, and order history/details in the customer dashboard.
 - **Customer dashboard:** profile management, order tracking and account views.
 - **Store manager workspace:** assigned-store profile, product creation/editing, inventory updates and order management for store managers.
+- **Administrator workspace (`/admin`):** shared login with role-based redirect, admin-only access gate, searchable/filterable store-manager list, manager approval and activation/deactivation (with inline confirmation). Store assignment, categories, transactions and analytics are not implemented in this workspace yet.
 - **Design system and accessibility:** reusable UI primitives and design tokens, internal `/design-system` style guide, contrast checks, keyboard-friendly navigation and responsive layouts.
 - **Honest states:** loading, empty, error and not-configured states instead of fake data or silent fallbacks.
 - **Brand asset pipeline:** deterministic script that generates logo variants, icons and Open Graph artwork from a single approved source image.
@@ -104,6 +105,15 @@ Open `http://localhost:3000`. Start the API separately (from the server reposito
 
 Only `NEXT_PUBLIC_*` values are exposed to the browser. Never put API keys, database URLs, OAuth secrets or payment credentials in this app.
 
+## Administrator access
+
+Administrators sign in through the shared `/login` page and are redirected to `/admin`. Public registration never creates admin accounts.
+
+- **Production or local API with a real database:** set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the server repository's local `.env` (never commit it), then run `npm run seed:admin` in `NityoBazar-server`.
+- **Zero-config local demo:** after `npm run build` in `NityoBazar-server`, run `node scripts/e2e-server.mjs` there, then open `http://localhost:3000/login` and sign in as `admin.e2e@nityobazar.test` / `Password1`. These fixed credentials exist only in the disposable in-memory E2E database and are not a production default.
+
+The `/admin` workspace currently covers manager approval and access management only.
+
 ## Scripts
 
 Run from the repository root:
@@ -143,7 +153,7 @@ Relevant environment variables:
 | `E2E_API_COMMAND` | unset | Command Playwright runs to start the API; when unset, no API process is started or stopped |
 | `E2E_API_CWD` | current directory | Working directory for `E2E_API_COMMAND` |
 
-The server repository's `scripts/e2e-server.mjs` seeds the demo catalogue and an E2E manager (`manager.e2e@nityobazar.test` / `Password1` on `shonali-bazar`) into a disposable in-memory MongoDB. External integrations remain explicitly unconfigured.
+The server repository's `scripts/e2e-server.mjs` seeds the demo catalogue, an E2E manager (`manager.e2e@nityobazar.test` / `Password1` on `shonali-bazar`) and an E2E administrator (`admin.e2e@nityobazar.test` / `Password1`) into a disposable in-memory MongoDB. External integrations remain explicitly unconfigured.
 
 ## Project structure
 
@@ -153,9 +163,10 @@ src/
     (auth)/                Login, register, forgot/reset password
     (dashboard)/           Customer account, orders, profile
     (manager)/             Store manager workspace, products, orders
+    (admin)/               Administrator workspace (manager approvals)
     (public)/              Storefront, shop, product/store pages, etc.
   components/              UI, brand and shared components
-  features/                Feature modules (auth, catalogue, cart, orders, manager, ...)
+  features/                Feature modules (auth, catalogue, cart, orders, manager, admin, ...)
   lib/                     API client, formatting, validation and site config
   providers/               Query and app providers
   proxy.ts                 Request/route middleware
@@ -168,6 +179,6 @@ tests/                     Vitest suites, helpers and Playwright E2E specs
 ## Testing notes
 
 - `npm test` covers components, hooks, API helpers and design/accessibility checks without needing the API or a browser.
-- `npm run test:e2e` needs the API on `:4000` (see above) and Google Chrome; it includes `api.spec.ts` and `manager.spec.ts` flows plus accessibility checks.
+- `npm run test:e2e` needs the API on `:4000` (see above) and Google Chrome; it includes `api.spec.ts`, `manager.spec.ts` and `admin.spec.ts` flows plus accessibility checks.
 - `npm run build` fetches the Google Font (`Plus Jakarta Sans`) at build time, so a cold build requires network access.
 - Never commit `.env.local` or other secrets; only `.env.example` is tracked.
