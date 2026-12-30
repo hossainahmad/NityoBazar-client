@@ -10,12 +10,12 @@ type CollectPageErrorsOptions = {
    * intentionally exercise a documented API failure can list it here so the
    * expected response does not fail the "no unexpected page errors" assertion.
    */
-  ignoredFailedRequests?: Array<{ path: string; status: number }>;
+  ignoredFailedRequests?: Array<{ path: string | RegExp; status: number }>;
 };
 
 function isExpectedFailedRequest(
   message: ConsoleMessage,
-  ignored: Array<{ path: string; status: number }>,
+  ignored: Array<{ path: string | RegExp; status: number }>,
 ): boolean {
   const location = message.location().url;
   if (!location) return false;
@@ -29,7 +29,9 @@ function isExpectedFailedRequest(
 
   const text = message.text();
   return ignored.some(
-    ({ path, status }) => pathname === path && new RegExp(`\\b${status}\\b`).test(text),
+    ({ path, status }) =>
+      (typeof path === "string" ? pathname === path : path.test(pathname)) &&
+      new RegExp(`\\b${status}\\b`).test(text),
   );
 }
 

@@ -51,6 +51,26 @@ const ERROR_MESSAGES: Record<string, string> = {
     "This order status change isn't allowed. Refresh the page to see the latest status.",
   ORDER_STATUS_CHANGED:
     "The order status changed while you were updating it. Refresh and try again.",
+  // Admin workspace
+  STORE_NOT_FOUND: "That store could not be found. Refresh the page and try again.",
+  STORE_HAS_DEPENDENCIES:
+    "This store still has products or orders. Remove or reassign them before deleting the store.",
+  CATEGORY_HAS_PRODUCTS:
+    "This category still has products. Move or remove them before deleting the category.",
+  MANAGER_NOT_FOUND: "That manager account could not be found.",
+  MANAGER_NOT_ACTIVE: "Only active manager accounts can be assigned to a store.",
+  MANAGER_ALREADY_ASSIGNED: "This manager is already assigned to another store.",
+  SLUG_TAKEN: "That slug is already in use. Choose a different one.",
+  // Shopping assistant
+  AI_NOT_CONFIGURED:
+    "The shopping assistant isn't configured on this server yet. Add GEMINI_API_KEY on the server to enable it.",
+  AI_DAILY_LIMIT_REACHED:
+    "You've reached today's limit of shopping assistant messages. Please try again tomorrow.",
+  AI_TIMEOUT: "The shopping assistant took too long to respond. Please try again.",
+  AI_UPSTREAM_ERROR:
+    "The shopping assistant is temporarily unavailable. Please try again in a moment.",
+  AI_EMPTY_RESPONSE:
+    "The shopping assistant returned an empty answer. Please try again.",
 };
 
 /** Error codes sent to `/login?error=…` by the Google OAuth callback. */

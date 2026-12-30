@@ -18,6 +18,11 @@ export const ROUTES = {
   managerOrders: "/manager/orders",
   managerProfile: "/manager/profile",
   admin: "/admin",
+  adminManagers: "/admin/managers",
+  adminStores: "/admin/stores",
+  adminCategories: "/admin/categories",
+  adminTransactions: "/admin/transactions",
+  adminProfile: "/admin/profile",
   designSystem: "/design-system",
 } as const;
 
@@ -52,6 +57,19 @@ export function getProductPath(slug: string): string {
 /** Public store profile route. */
 export function getStorePath(slug: string): string {
   return `/stores/${encodeURIComponent(slug)}`;
+}
+
+/** Role-specific account profile route. */
+export function getProfilePath(role: UserRole): string {
+  switch (role) {
+    case "admin":
+      return ROUTES.adminProfile;
+    case "manager":
+      return ROUTES.managerProfile;
+    case "customer":
+    default:
+      return ROUTES.profile;
+  }
 }
 
 /** Role-specific landing page after login. */

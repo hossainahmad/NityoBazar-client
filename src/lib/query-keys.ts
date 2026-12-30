@@ -1,4 +1,8 @@
-import type { AdminManagerListParams } from "@/types/admin";
+import type {
+  AdminManagerListParams,
+  AdminStoreListParams,
+  AdminTransactionListParams,
+} from "@/types/admin";
 import type { ManagerOrderListParams, ManagerProductListParams } from "@/types/manager";
 
 /**
@@ -33,8 +37,21 @@ export const queryKeys = {
   managerOrderList: (params: ManagerOrderListParams) =>
     ["manager", "orders", "list", params] as const,
   managerOrderDetail: (id: string) => ["manager", "orders", "detail", id] as const,
-  // Admin workspace
+  // Admin workspace (Phase 7)
+  admin: ["admin"] as const,
+  adminOverview: ["admin", "overview"] as const,
+  adminAnalytics: (days: number) => ["admin", "analytics", days] as const,
   adminManagersRoot: ["admin", "managers"] as const,
   adminManagerList: (params: AdminManagerListParams) =>
     ["admin", "managers", "list", params] as const,
+  adminStoresRoot: ["admin", "stores"] as const,
+  adminStoreList: (params: AdminStoreListParams) =>
+    ["admin", "stores", "list", params] as const,
+  adminCategories: ["admin", "categories"] as const,
+  adminTransactionsRoot: ["admin", "transactions"] as const,
+  adminTransactionList: (params: AdminTransactionListParams) =>
+    ["admin", "transactions", "list", params] as const,
+  // Shopping assistant (Phase 8)
+  ai: ["ai"] as const,
+  aiConversations: ["ai", "conversations"] as const,
 };

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { AiChatLauncher } from "@/features/ai/components/ai-chat-launcher";
 
 /** Storefront shell: skip link, public header, main landmark and footer. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
@@ -15,6 +16,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <AiChatLauncher />
     </div>
   );
 }

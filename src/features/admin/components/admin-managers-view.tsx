@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { AdminHeader } from "@/features/admin/components/admin-header";
 import { AdminSkeleton } from "@/features/admin/components/admin-skeleton";
 import { useAdminManagers, useUpdateAdminManagerStatus } from "@/features/admin/use-admin";
 import { ApiError } from "@/lib/api";
@@ -63,28 +64,24 @@ function isAuthFailure(error: unknown): boolean {
   );
 }
 
-function AdminHeader() {
+function ManagersHeader() {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
-      <div className="max-w-2xl">
-        <p className="text-overline uppercase text-gold-deep">Admin workspace</p>
-        <h1 className="mt-2 text-title text-forest">Manager approvals &amp; access</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-          Review store manager applications, approve accounts so they can sign in, and
-          deactivate access when needed.
-        </p>
-      </div>
-      <Button asChild size="sm" variant="secondary">
-        <Link href={ROUTES.profile}>
-          <ShieldCheck aria-hidden="true" />
-          My profile
-        </Link>
-      </Button>
-    </header>
+    <AdminHeader
+      title="Manager approvals & access"
+      description="Review store manager applications, approve accounts so they can sign in, and deactivate access when needed."
+      actions={
+        <Button asChild size="sm" variant="secondary">
+          <Link href={ROUTES.adminProfile}>
+            <ShieldCheck aria-hidden="true" />
+            My profile
+          </Link>
+        </Button>
+      }
+    />
   );
 }
 
-export function AdminWorkspaceView() {
+export function AdminManagersView() {
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
@@ -138,7 +135,7 @@ export function AdminWorkspaceView() {
   if (managersQuery.isPending) {
     return (
       <div className="container-page py-10 sm:py-14">
-        <AdminHeader />
+        <ManagersHeader />
         <div className="mt-8">
           <AdminSkeleton />
         </div>
@@ -152,14 +149,14 @@ export function AdminWorkspaceView() {
     if (isAuthFailure(error)) {
       return (
         <div className="container-page py-10 sm:py-14">
-          <AdminHeader />
+          <ManagersHeader />
           <div className="mt-8 rounded-3xl border border-line bg-paper px-6 py-10 text-center shadow-soft">
             <h2 className="text-heading text-forest">Please sign in to your admin workspace.</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Your session has expired. Sign in again to manage manager accounts.
             </p>
             <Button asChild className="mt-5">
-              <Link href={buildLoginHref(ROUTES.admin)}>Log in</Link>
+              <Link href={buildLoginHref(ROUTES.adminManagers)}>Log in</Link>
             </Button>
           </div>
         </div>
@@ -168,7 +165,7 @@ export function AdminWorkspaceView() {
 
     return (
       <div className="container-page py-10 sm:py-14">
-        <AdminHeader />
+        <ManagersHeader />
         <div className="mt-8 rounded-3xl border border-line bg-paper px-6 py-10 text-center shadow-soft">
           <h2 className="text-heading text-forest">We couldn&apos;t load manager accounts.</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -194,7 +191,7 @@ export function AdminWorkspaceView() {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <AdminHeader />
+      <ManagersHeader />
 
       <section aria-labelledby="manager-accounts-heading" className="mt-8 space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -439,8 +436,11 @@ export function AdminWorkspaceView() {
         ) : null}
 
         <p className="text-xs leading-relaxed text-muted">
-          Approving a manager lets them sign in. Store assignment is managed separately and is not
-          available from this workspace yet.
+          Approving a manager lets them sign in. Assign active managers to stores from the{" "}
+          <Link href={ROUTES.adminStores} className="font-semibold text-forest underline">
+            Stores workspace
+          </Link>
+          .
         </p>
       </section>
     </div>

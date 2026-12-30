@@ -47,6 +47,8 @@ function clearPrivateCaches(queryClient: ReturnType<typeof useQueryClient>) {
   queryClient.removeQueries({ queryKey: queryKeys.checkout });
   queryClient.removeQueries({ queryKey: queryKeys.payments });
   queryClient.removeQueries({ queryKey: queryKeys.manager });
+  queryClient.removeQueries({ queryKey: queryKeys.admin });
+  queryClient.removeQueries({ queryKey: queryKeys.ai });
 }
 
 /**

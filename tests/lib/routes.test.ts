@@ -6,6 +6,7 @@ import {
   buildRegisterHref,
   getDashboardPath,
   getManagerOrderPath,
+  getProfilePath,
   getManagerProductEditPath,
   getOrderPath,
   getPaymentResultPath,
@@ -20,6 +21,27 @@ describe("getDashboardPath", () => {
     expect(getDashboardPath("customer")).toBe("/dashboard");
     expect(getDashboardPath("manager")).toBe("/manager");
     expect(getDashboardPath("admin")).toBe("/admin");
+  });
+});
+
+describe("getProfilePath", () => {
+  it("maps each role to its own profile route", () => {
+    expect(getProfilePath("customer")).toBe("/dashboard/profile");
+    expect(getProfilePath("manager")).toBe("/manager/profile");
+    expect(getProfilePath("admin")).toBe("/admin/profile");
+  });
+});
+
+describe("Phase 7 admin route constants", () => {
+  it("exposes every administrator workspace route", () => {
+    expect(ROUTES).toMatchObject({
+      admin: "/admin",
+      adminManagers: "/admin/managers",
+      adminStores: "/admin/stores",
+      adminCategories: "/admin/categories",
+      adminTransactions: "/admin/transactions",
+      adminProfile: "/admin/profile",
+    });
   });
 });
 

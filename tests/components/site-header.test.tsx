@@ -175,7 +175,7 @@ describe("SiteHeader", () => {
     expect(within(menu).getByRole("menuitem", { name: "Dashboard" })).toHaveAttribute("href", "/admin");
     expect(within(menu).getByRole("menuitem", { name: "My profile" })).toHaveAttribute(
       "href",
-      "/dashboard/profile",
+      "/admin/profile",
     );
 
     await user.click(within(menu).getByRole("menuitem", { name: "Log out" }));

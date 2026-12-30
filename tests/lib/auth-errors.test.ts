@@ -51,6 +51,48 @@ describe("apiErrorMessage", () => {
     );
   });
 
+  it("maps administrator workspace error codes", () => {
+    expect(apiErrorMessage(new ApiError(404, "STORE_NOT_FOUND", "raw"))).toBe(
+      "That store could not be found. Refresh the page and try again.",
+    );
+    expect(apiErrorMessage(new ApiError(409, "STORE_HAS_DEPENDENCIES", "raw"))).toContain(
+      "still has products or orders",
+    );
+    expect(apiErrorMessage(new ApiError(409, "CATEGORY_HAS_PRODUCTS", "raw"))).toContain(
+      "still has products",
+    );
+    expect(apiErrorMessage(new ApiError(404, "MANAGER_NOT_FOUND", "raw"))).toBe(
+      "That manager account could not be found.",
+    );
+    expect(apiErrorMessage(new ApiError(409, "MANAGER_NOT_ACTIVE", "raw"))).toBe(
+      "Only active manager accounts can be assigned to a store.",
+    );
+    expect(apiErrorMessage(new ApiError(409, "MANAGER_ALREADY_ASSIGNED", "raw"))).toBe(
+      "This manager is already assigned to another store.",
+    );
+    expect(apiErrorMessage(new ApiError(409, "SLUG_TAKEN", "raw"))).toBe(
+      "That slug is already in use. Choose a different one.",
+    );
+  });
+
+  it("maps shopping assistant error codes", () => {
+    expect(apiErrorMessage(new ApiError(503, "AI_NOT_CONFIGURED", "raw"))).toBe(
+      "The shopping assistant isn't configured on this server yet. Add GEMINI_API_KEY on the server to enable it.",
+    );
+    expect(apiErrorMessage(new ApiError(429, "AI_DAILY_LIMIT_REACHED", "raw"))).toContain(
+      "today's limit of shopping assistant messages",
+    );
+    expect(apiErrorMessage(new ApiError(504, "AI_TIMEOUT", "raw"))).toContain(
+      "took too long to respond",
+    );
+    expect(apiErrorMessage(new ApiError(502, "AI_UPSTREAM_ERROR", "raw"))).toContain(
+      "temporarily unavailable",
+    );
+    expect(apiErrorMessage(new ApiError(502, "AI_EMPTY_RESPONSE", "raw"))).toContain(
+      "returned an empty answer",
+    );
+  });
+
   it("falls back to the API message for unmapped codes", () => {
     expect(apiErrorMessage(new ApiError(400, "VALIDATION_ERROR", "Name is too short."))).toBe(
       "Name is too short.",

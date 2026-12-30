@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
-import { getDashboardPath, ROUTES } from "@/lib/routes";
+import { getDashboardPath, getProfilePath } from "@/lib/routes";
 import type { SessionUser } from "@/types/auth";
 
 /** Friendly notice shown when a signed-in non-admin opens the admin workspace. */
@@ -18,7 +18,7 @@ export function AdminOnlyNotice({ user }: { user: SessionUser }) {
           icon={ShieldAlert}
           eyebrow="Administrators only"
           title="This workspace is for NityoBazar administrators."
-          description={`You're signed in as a ${roleLabel} (${user.email}). Only administrator accounts can review manager applications and manage account access.`}
+          description={`You're signed in as a ${roleLabel} (${user.email}). Only administrator accounts can review manager applications, manage stores and categories, and access platform tools.`}
           titleAs="h1"
           actions={
             <>
@@ -26,7 +26,7 @@ export function AdminOnlyNotice({ user }: { user: SessionUser }) {
                 <Link href={getDashboardPath(user.role)}>Go to my dashboard</Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <Link href={ROUTES.profile}>Manage your profile</Link>
+                <Link href={getProfilePath(user.role)}>Manage your profile</Link>
               </Button>
             </>
           }

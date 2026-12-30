@@ -128,6 +128,11 @@ describe("AuthProvider", () => {
     queryClient.setQueryData(queryKeys.managerOrdersRoot, { marker: "manager-orders" });
     queryClient.setQueryData(queryKeys.managerProductList({ page: 1 }), { marker: "list" });
     queryClient.setQueryData(queryKeys.managerOrderDetail("order-1"), { marker: "detail" });
+    queryClient.setQueryData(queryKeys.adminOverview, { marker: "admin-overview" });
+    queryClient.setQueryData(queryKeys.adminAnalytics(14), { marker: "admin-analytics" });
+    queryClient.setQueryData(queryKeys.adminCategories, { marker: "admin-categories" });
+    queryClient.setQueryData(queryKeys.adminStoreList({ page: 1 }), { marker: "admin-stores" });
+    queryClient.setQueryData(queryKeys.aiConversations, { marker: "ai-conversations" });
     queryClient.setQueryData(queryKeys.categories, { marker: "categories" });
     queryClient.setQueryData(["public", "catalogue"], { marker: "keep" });
 
@@ -165,6 +170,11 @@ describe("AuthProvider", () => {
     expect(queryClient.getQueryData(queryKeys.managerOrdersRoot)).toBeUndefined();
     expect(queryClient.getQueryData(queryKeys.managerProductList({ page: 1 }))).toBeUndefined();
     expect(queryClient.getQueryData(queryKeys.managerOrderDetail("order-1"))).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.adminOverview)).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.adminAnalytics(14))).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.adminCategories)).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.adminStoreList({ page: 1 }))).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.aiConversations)).toBeUndefined();
     // Public category options are shared across sessions and intentionally kept.
     expect(queryClient.getQueryData(queryKeys.categories)).toEqual({ marker: "categories" });
     expect(queryClient.getQueryData(["public", "catalogue"])).toEqual({ marker: "keep" });
@@ -198,6 +208,9 @@ describe("AuthProvider", () => {
     queryClient.setQueryData(queryKeys.managerOverview, { marker: "manager-overview" });
     queryClient.setQueryData(queryKeys.managerProductDetail("product-1"), { marker: "product" });
     queryClient.setQueryData(queryKeys.managerOrderDetail("order-1"), { marker: "order" });
+    queryClient.setQueryData(queryKeys.adminOverview, { marker: "admin-overview" });
+    queryClient.setQueryData(queryKeys.adminTransactionsRoot, { marker: "admin-transactions" });
+    queryClient.setQueryData(queryKeys.aiConversations, { marker: "ai" });
 
     renderProvider(queryClient, manager);
     await user.click(screen.getByRole("button", { name: "Switch account" }));
@@ -209,6 +222,9 @@ describe("AuthProvider", () => {
     expect(queryClient.getQueryData(queryKeys.managerOverview)).toBeUndefined();
     expect(queryClient.getQueryData(queryKeys.managerProductDetail("product-1"))).toBeUndefined();
     expect(queryClient.getQueryData(queryKeys.managerOrderDetail("order-1"))).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.adminOverview)).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.adminTransactionsRoot)).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.aiConversations)).toBeUndefined();
   });
 
   it("refreshes the session from the API for unseeded providers and skips it when seeded", async () => {

@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { AdminOnlyNotice } from "@/features/admin/components/admin-only-notice";
+import { AdminGate } from "@/features/admin/components/admin-gate";
+import { AdminOverviewView } from "@/features/admin/components/admin-overview";
 import { AdminSkeleton } from "@/features/admin/components/admin-skeleton";
-import { AdminWorkspaceView } from "@/features/admin/components/admin-workspace";
-import { DataError } from "@/features/catalogue/components/data-error";
-import { getServerSession } from "@/lib/catalogue";
-import { buildLoginHref, ROUTES } from "@/lib/routes";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Admin workspace",
-  description: "Review store manager applications and manage account access.",
+  title: "Admin overview",
+  description: "Monitor NityoBazar accounts, catalogue health, orders and sales analytics.",
   robots: { index: false, follow: false },
 };
 
-/** Administrator workspace: manager approval and account access management. */
+/** Administrator overview: platform statistics, recent orders and analytics charts. */
 export default function AdminPage() {
   return (
     <Suspense
@@ -25,35 +22,9 @@ export default function AdminPage() {
         </div>
       }
     >
-      <AdminGate />
+      <AdminGate nextPath={ROUTES.admin}>
+        <AdminOverviewView />
+      </AdminGate>
     </Suspense>
   );
-}
-
-async function AdminGate() {
-  let session;
-  try {
-    session = await getServerSession();
-  } catch {
-    return (
-      <div className="container-page py-16 sm:py-20">
-        <DataError
-          titleAs="h1"
-          title="We couldn't load the admin workspace right now."
-          description="The account service is temporarily unavailable. Check your connection and try again."
-          className="mx-auto max-w-2xl"
-        />
-      </div>
-    );
-  }
-
-  if (!session) {
-    redirect(buildLoginHref(ROUTES.admin));
-  }
-
-  if (session.role !== "admin") {
-    return <AdminOnlyNotice user={session} />;
-  }
-
-  return <AdminWorkspaceView />;
 }
