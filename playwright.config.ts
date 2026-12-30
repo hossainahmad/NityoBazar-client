@@ -1,27 +1,48 @@
-import path from "node:path";
-
 import { defineConfig, devices } from "@playwright/test";
 
 // Playwright transpiles this config to CommonJS on Windows, so __dirname is used instead of import.meta.url.
 const clientDir = __dirname;
-const repoRoot = path.resolve(clientDir, "..");
 
 const CLIENT_PORT = 3000;
 const API_PORT = 4000;
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${CLIENT_PORT}`;
+const apiOrigin = process.env.E2E_API_ORIGIN ?? `http://localhost:${API_PORT}`;
 const clientOrigin = new URL(baseURL).origin;
 const reuseExistingServer = !process.env.CI;
 
 /**
- * E2E suite runs against production builds (`next start` + compiled Express).
+ * E2E suite runs against a production build (`next start`).
  * System Chrome is used (`channel: "chrome"`) so no Playwright browser download
  * is required on this machine or in CI images that ship Chrome.
  *
- * Build both workspaces before running (`npm run build`). The API webServer is
- * `server/scripts/e2e-server.mjs`, which boots the compiled Express app against
- * a disposable in-memory MongoDB — no local MongoDB service or cloud
- * credentials are required for E2E, and the database starts empty on every run.
+ * Build the client first (`npm run build`). The Express API lives in its own
+ * repository and must be running on :4000 (with the demo catalogue seeded)
+ * before E2E runs — for example `node scripts/e2e-server.mjs` from
+ * NityoBazar-server after building it. Set E2E_API_COMMAND (and optionally
+ * E2E_API_CWD) to let Playwright launch that API command automatically during
+ * the run; otherwise no API process is started or stopped here.
  */
+const apiWebServer = process.env.E2E_API_COMMAND
+  ? [
+      {
+        command: process.env.E2E_API_COMMAND,
+        url: `${apiOrigin}/api/health`,
+        cwd: process.env.E2E_API_CWD ?? clientDir,
+        reuseExistingServer,
+        timeout: 120_000,
+        env: {
+          ...process.env,
+          NODE_ENV: "production",
+          PORT: String(API_PORT),
+          CLIENT_ORIGIN: clientOrigin,
+          API_PUBLIC_URL: apiOrigin,
+          // Local E2E runs on plain HTTP localhost, so cookies must not be Secure.
+          COOKIE_SECURE: "false",
+        },
+      },
+    ]
+  : [];
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
@@ -48,26 +69,11 @@ export default defineConfig({
     },
   ],
   webServer: [
+    ...apiWebServer,
     {
-      command: "node server/scripts/e2e-server.mjs",
-      url: `http://localhost:${API_PORT}/api/health`,
-      cwd: repoRoot,
-      reuseExistingServer,
-      timeout: 120_000,
-      env: {
-        ...process.env,
-        NODE_ENV: "production",
-        PORT: String(API_PORT),
-        CLIENT_ORIGIN: clientOrigin,
-        API_PUBLIC_URL: `http://localhost:${API_PORT}`,
-        // The E2E API runs on plain HTTP localhost, so cookies must not be Secure.
-        COOKIE_SECURE: "false",
-      },
-    },
-    {
-      command: "npm run start -w @nityobazar/client",
+      command: "npm run start",
       url: baseURL,
-      cwd: repoRoot,
+      cwd: clientDir,
       reuseExistingServer,
       timeout: 120_000,
       env: {

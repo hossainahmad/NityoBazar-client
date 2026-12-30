@@ -2,12 +2,12 @@
  * Generates every NityoBazar brand asset from the single approved logo source.
  *
  *   brand/source/nityobazar-logo-original.png
- *     -> client/public/brand/nityobazar-logo.png        (trimmed full logo, light surfaces)
- *     -> client/public/brand/nityobazar-logo-light.png  (reversed lockup, dark surfaces)
- *     -> client/public/brand/nityobazar-mark.png        (shopping-bag + leaf mark only)
- *     -> client/public/brand/icon-192.png / icon-512.png / icon-maskable-512.png
- *     -> client/public/brand/og-default.png
- *     -> client/src/app/icon.png / apple-icon.png
+ *     -> public/brand/nityobazar-logo.png        (trimmed full logo, light surfaces)
+ *     -> public/brand/nityobazar-logo-light.png  (reversed lockup, dark surfaces)
+ *     -> public/brand/nityobazar-mark.png        (shopping-bag + leaf mark only)
+ *     -> public/brand/icon-192.png / icon-512.png / icon-maskable-512.png
+ *     -> public/brand/og-default.png
+ *     -> src/app/icon.png / apple-icon.png
  *
  * Run from the repository root:  npm run brand:assets
  * Never redesigns the logo — it only trims, crops, recolours for dark surfaces
@@ -21,8 +21,7 @@ import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(__dirname, "..");
-const repoRoot = path.resolve(clientRoot, "..");
-const source = path.join(repoRoot, "brand", "source", "nityobazar-logo-original.png");
+const source = path.join(clientRoot, "brand", "source", "nityobazar-logo-original.png");
 const publicBrandDir = path.join(clientRoot, "public", "brand");
 const appDir = path.join(clientRoot, "src", "app");
 
