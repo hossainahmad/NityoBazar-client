@@ -33,6 +33,8 @@ export type ApiGetOptions = {
   /** Forwarded as the `Cookie` header — used for the server-side session check. */
   cookieHeader?: string;
   signal?: AbortSignal;
+  /** Override the default 10-second request timeout (e.g. long AI calls). */
+  timeoutMs?: number;
 };
 
 export type ApiMeta = Record<string, unknown>;
@@ -56,10 +58,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function buildSignal(signal?: AbortSignal): AbortSignal | undefined {
+function buildSignal(
+  signal?: AbortSignal,
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
+): AbortSignal | undefined {
   const timeoutSignal =
     typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
-      ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      ? AbortSignal.timeout(timeoutMs)
       : undefined;
 
   if (!signal) return timeoutSignal;
@@ -99,7 +104,7 @@ async function requestEnvelope<T>(
       method: "GET",
       headers,
       cache: "no-store",
-      signal: buildSignal(options.signal),
+      signal: buildSignal(options.signal, options.timeoutMs),
     });
   } catch (error) {
     throw new ApiError(
@@ -157,6 +162,8 @@ export type BrowserRequestOptions = {
   body?: unknown;
   signal?: AbortSignal;
   headers?: Record<string, string>;
+  /** Override the default 10-second request timeout (e.g. long AI calls). */
+  timeoutMs?: number;
 };
 
 /**
@@ -190,7 +197,7 @@ async function browserRequestEnvelope<T>(
       body,
       credentials: "include",
       cache: "no-store",
-      signal: buildSignal(options.signal),
+      signal: buildSignal(options.signal, options.timeoutMs),
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {

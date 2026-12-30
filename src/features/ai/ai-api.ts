@@ -8,6 +8,12 @@ import type {
   AiUsage,
 } from "@/types/ai";
 
+/**
+ * The server retries a slow/failed Gemini call (25s per attempt, two attempts),
+ * so the browser must wait longer than its default 10s API timeout.
+ */
+export const AI_CHAT_TIMEOUT_MS = 65_000;
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -67,7 +73,12 @@ export async function sendAiChatMessage(
     productIds?: unknown;
     products?: unknown;
     usage?: unknown;
-  }>("/api/ai/chat", { method: "POST", body: input, signal });
+  }>("/api/ai/chat", {
+    method: "POST",
+    body: input,
+    signal,
+    timeoutMs: AI_CHAT_TIMEOUT_MS,
+  });
 
   if (
     !isRecord(data) ||

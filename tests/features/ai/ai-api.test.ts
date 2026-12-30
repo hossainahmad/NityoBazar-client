@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { fetchAiConversations, sendAiChatMessage } from "@/features/ai/ai-api";
+import {
+  AI_CHAT_TIMEOUT_MS,
+  fetchAiConversations,
+  sendAiChatMessage,
+} from "@/features/ai/ai-api";
 import {
   makeAiChatResponse,
   makeAiConversationsResponse,
@@ -28,6 +32,18 @@ describe("fetchAiConversations", () => {
       "/api/ai/conversations",
       expect.objectContaining({ method: "GET", credentials: "include" }),
     );
+  });
+
+  it("allows AI chat enough time for the server's Gemini retry window", async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
+    try {
+      stubFetch(() => okEnvelope(makeAiChatResponse()));
+      await sendAiChatMessage({ message: "Show me rice" });
+      expect(timeoutSpy).toHaveBeenCalledWith(AI_CHAT_TIMEOUT_MS);
+      expect(AI_CHAT_TIMEOUT_MS).toBeGreaterThan(10_000);
+    } finally {
+      timeoutSpy.mockRestore();
+    }
   });
 
   it("rejects malformed conversations payloads", async () => {
