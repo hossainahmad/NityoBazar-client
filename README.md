@@ -4,7 +4,8 @@ Web client for **NityoBazar**, a multi-store grocery marketplace for Bangladesh.
 
 - **Repository:** https://github.com/hossainahmad/NityoBazar-client
 - **Companion API:** https://github.com/hossainahmad/NityoBazar-server
-- **Live URL:** _Not deployed yet — add the production URL here after deployment._
+- **Live URL:** https://nityobazar-client.vercel.app
+- **Live API:** https://nityobazar-server.vercel.app
 - **Local URL:** http://localhost:3000
 
 ## Purpose
@@ -112,10 +113,10 @@ The client deploys on Vercel with the automatic Next.js preset. Set these variab
 
 | Variable | Value |
 | --- | --- |
-| `API_ORIGIN` | Deployed API origin, e.g. `https://<server>.vercel.app` |
-| `NEXT_PUBLIC_SITE_URL` | Deployed client origin, e.g. `https://<client>.vercel.app` |
+| `API_ORIGIN` | Deployed API origin: `https://nityobazar-server.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | Deployed client origin: `https://nityobazar-client.vercel.app` |
 
-Set the server's `CLIENT_ORIGIN` to the same client origin. Redeploy the client whenever `API_ORIGIN` changes, because the `/api/*` rewrites are compiled into the build. Verify `https://<client>.vercel.app/api/health` proxies to the API and reports `database: "connected"`.
+Set the server's `CLIENT_ORIGIN` to the same client origin. Redeploy the client whenever `API_ORIGIN` changes, because `/api/*` rewrites are compiled into the build. Verify `https://nityobazar-client.vercel.app/api/health` proxies to the API and reports `database: "connected"`.
 
 ## Administrator access
 
