@@ -106,6 +106,17 @@ Open `http://localhost:3000`. Start the API separately (from the server reposito
 
 Only `NEXT_PUBLIC_*` values are exposed to the browser. Never put API keys, database URLs, OAuth secrets or payment credentials in this app.
 
+## Deployment (Vercel)
+
+The client deploys on Vercel with the automatic Next.js preset. Set these variables in the Vercel project's Production environment before deploying (both are read at build time):
+
+| Variable | Value |
+| --- | --- |
+| `API_ORIGIN` | Deployed API origin, e.g. `https://<server>.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | Deployed client origin, e.g. `https://<client>.vercel.app` |
+
+Set the server's `CLIENT_ORIGIN` to the same client origin. Redeploy the client whenever `API_ORIGIN` changes, because the `/api/*` rewrites are compiled into the build. Verify `https://<client>.vercel.app/api/health` proxies to the API and reports `database: "connected"`.
+
 ## Administrator access
 
 Administrators sign in through the shared `/login` page and are redirected to `/admin`. Public registration never creates admin accounts.
