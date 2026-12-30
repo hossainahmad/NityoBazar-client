@@ -2,7 +2,26 @@
 
 Web client for **NityoBazar**, a multi-store grocery marketplace for Bangladesh. Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4, featuring a customer storefront, authentication and account dashboard, cart/checkout/orders, and a store-manager workspace.
 
-The companion REST API lives in its own repository (`NityoBazar-server`). The browser always calls this app's `/api/*` routes, which Next.js rewrites to the API origin so authentication cookies stay first-party.
+- **Repository:** https://github.com/hossainahmad/NityoBazar-client
+- **Companion API:** https://github.com/hossainahmad/NityoBazar-server
+- **Live URL:** _Not deployed yet — add the production URL here after deployment._
+- **Local URL:** http://localhost:3000
+
+## Purpose
+
+NityoBazar connects neighbourhood grocery stores with customers in one marketplace. This repository contains the browser-facing application: shoppers browse the catalogue, manage a cart, place orders and track deliveries, while store managers maintain their store, products, inventory and orders. The browser always calls this app's `/api/*` routes, which Next.js rewrites to the Express API origin so authentication cookies stay first-party.
+
+## Key features
+
+- **Storefront and catalogue browsing:** branded landing page, shop browser with search/filtering, category, product and store detail pages, responsive header, mobile navigation and footer.
+- **Customer accounts:** registration and login, password reset flow, session handling through the same-origin `/api` proxy, and honest states when optional providers (e.g. Google OAuth) are not configured.
+- **Shopping and checkout:** persistent cart, checkout flow, payment initiation/outcome pages with explicit not-configured handling when the payment gateway is unavailable, and order history/details in the customer dashboard.
+- **Customer dashboard:** profile management, order tracking and account views.
+- **Store manager workspace:** assigned-store profile, product creation/editing, inventory updates and order management for store managers.
+- **Design system and accessibility:** reusable UI primitives and design tokens, internal `/design-system` style guide, contrast checks, keyboard-friendly navigation and responsive layouts.
+- **Honest states:** loading, empty, error and not-configured states instead of fake data or silent fallbacks.
+- **Brand asset pipeline:** deterministic script that generates logo variants, icons and Open Graph artwork from a single approved source image.
+- **Quality gates:** TypeScript typecheck, ESLint, Vitest unit/component tests and Playwright end-to-end tests with axe-core accessibility checks.
 
 ## Tech stack
 
@@ -10,6 +29,55 @@ The companion REST API lives in its own repository (`NityoBazar-server`). The br
 - Tailwind CSS 4, Radix UI primitives, Motion, Lucide icons, Recharts, Sonner
 - TanStack Query, React Hook Form + Zod
 - Vitest + Testing Library (unit/component), Playwright + axe-core (E2E and accessibility)
+
+## npm packages used
+
+### Runtime dependencies
+
+| Package | Version | Purpose |
+| --- | --- | --- |
+| `next` | `16.5.3` | App Router framework, server rendering, rewrites and metadata |
+| `react` / `react-dom` | `19.3.1` | UI runtime |
+| `@tanstack/react-query` | `^5.108.11` | Server-state fetching and caching |
+| `react-hook-form` | `^7.94.0` | Form state management |
+| `@hookform/resolvers` | `^7.0.34` | Zod resolver integration for forms |
+| `zod` | `^4.6.7` | Runtime schema validation |
+| `@radix-ui/react-avatar` | `^1.3.7` | Accessible avatar primitive |
+| `@radix-ui/react-dialog` | `^1.3.8` | Accessible modal/dialog primitive |
+| `@radix-ui/react-dropdown-menu` | `^2.3.3` | Accessible dropdown menus |
+| `@radix-ui/react-label` | `^2.1.23` | Accessible form labels |
+| `@radix-ui/react-separator` | `^1.2.6` | Layout separators |
+| `@radix-ui/react-slot` | `^1.5.6` | Polymorphic component composition |
+| `class-variance-authority` | `^0.7.1` | Variant-driven component styling |
+| `clsx` | `^2.1.1` | Conditional class names |
+| `tailwind-merge` | `^3.7.3` | Tailwind class conflict resolution |
+| `lucide-react` | `^1.96.0` | Icon set |
+| `motion` | `^15.0.3` | Animations and transitions |
+| `recharts` | `^3.11.3` | Charts for dashboards |
+| `sonner` | `^2.0.8` | Toast notifications |
+| `sharp` | `^0.35.6` | Image processing for the brand asset generator |
+
+### Development dependencies
+
+| Package | Version | Purpose |
+| --- | --- | --- |
+| `typescript` | `~5.9.3` | Type checking |
+| `eslint` | `^10.17.0` | Linting |
+| `eslint-config-next` | `16.5.3` | Next.js ESLint rules |
+| `@tailwindcss/turbopack` | `4.3.5` | Tailwind CSS integration for Turbopack |
+| `tailwindcss` | `4.3.5` | Utility-first CSS framework |
+| `@types/node` | `^24.19.5` | Node.js type definitions |
+| `@types/react` | `^19.3.4` | React type definitions |
+| `@types/react-dom` | `^19.3.0` | React DOM type definitions |
+| `vitest` | `^5.1.2` | Unit/component test runner |
+| `vite` | `^8.4.6` | Vite tooling behind Vitest |
+| `@vitejs/plugin-react` | `^6.4.0` | React support in Vitest |
+| `jsdom` | `^31.3.0` | Browser environment for component tests |
+| `@testing-library/react` | `^16.3.3` | Component testing utilities |
+| `@testing-library/jest-dom` | `^8.0.0` | DOM matchers for assertions |
+| `@testing-library/user-event` | `^14.6.15` | User interaction simulation |
+| `@playwright/test` | `^1.66.1` | End-to-end browser tests |
+| `@axe-core/playwright` | `^4.14.1` | Accessibility checks in Playwright |
 
 ## Requirements
 
