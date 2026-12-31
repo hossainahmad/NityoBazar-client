@@ -62,8 +62,16 @@ export function SpecialOffersSection() {
   return (
     <section
       aria-labelledby="special-offers-heading"
-      className="relative overflow-hidden border-y-2 border-gold/60 bg-forest-deep py-16 text-cream sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-forest-deep py-16 text-cream sm:py-20 lg:py-24"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 size-80 rounded-full bg-leaf/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-0 size-80 rounded-full bg-gold/15 blur-3xl"
+      />
       <div className="container-page relative">
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

@@ -36,12 +36,12 @@ const steps: readonly Step[] = [
   },
 ];
 
-/** “How it works” — a plain three-column market ledger on paper. */
+/** “How it works” — three step cards on a bright paper band. */
 export function HowItWorksSection() {
   return (
     <section
       aria-labelledby="how-it-works-heading"
-      className="border-y border-line bg-paper py-20 sm:py-24 lg:py-28"
+      className="border-t border-line bg-paper py-20 sm:py-24 lg:py-28"
     >
       <div className="container-page">
         <Reveal>
@@ -63,22 +63,22 @@ export function HowItWorksSection() {
             </Button>
           </div>
 
-          <ol className="mt-12 grid gap-8 border-t-2 border-forest pt-8 sm:grid-cols-3 sm:gap-6 lg:gap-10">
+          <ol className="mt-12 grid gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-7">
             {steps.map(({ icon: Icon, number, title, description }, index) => (
               // The list item stays a direct child of <ol>; the motion wrapper lives inside it
               // so list semantics are preserved for assistive technology.
               <li key={number} className="h-full">
                 <Reveal delay={0.08 * index} className="h-full">
-                  <div className="flex h-full flex-col">
+                  <div className="flex h-full flex-col rounded-2xl border border-line bg-cream/70 p-6 shadow-soft transition-shadow duration-200 hover:shadow-lift">
                     <div className="flex items-center justify-between">
-                      <span className="flex size-10 items-center justify-center rounded-sm border border-forest/15 bg-cream text-forest">
-                        <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
+                      <span className="flex size-12 items-center justify-center rounded-2xl bg-leaf-soft text-leaf-deep">
+                        <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
                       </span>
-                      <span className="font-display text-3xl font-extrabold tracking-[-0.02em] text-gold-deep">
+                      <span className="rounded-full bg-paper px-3 py-1 text-xs font-bold tabular-nums text-gold-deep shadow-soft">
                         {number}
                       </span>
                     </div>
-                    <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.01em] text-forest">
+                    <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.01em] text-forest">
                       {title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-muted">{description}</p>

@@ -78,7 +78,7 @@ export function SectionError({
         <span
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-xl",
-            isDark ? "bg-cream/10 text-gold" : "bg-gold-soft text-gold-deep",
+            isDark ? "border border-gold/40 text-gold" : "bg-gold-soft text-gold-deep",
           )}
         >
           <CloudOff className="size-5" aria-hidden="true" />

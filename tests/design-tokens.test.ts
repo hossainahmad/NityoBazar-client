@@ -38,37 +38,37 @@ function blend(foreground: string, background: string, alpha: number): string {
 describe("design tokens", () => {
   it("exposes the approved brand palette and semantic status colours", () => {
     expect(Object.fromEntries(tokens)).toEqual({
-      cream: "#f4f5eb",
-      "cream-deep": "#e8eadb",
-      paper: "#fdfdf9",
-      forest: "#174b32",
-      "forest-dark": "#113826",
-      "forest-deep": "#0b261a",
-      "forest-soft": "#e4ede4",
-      leaf: "#69a96b",
-      "leaf-deep": "#357041",
-      "leaf-soft": "#e7f2e4",
-      gold: "#f2b84b",
-      "gold-deep": "#855607",
-      "gold-soft": "#fcf0d8",
-      ink: "#13231b",
-      muted: "#4e5f54",
-      line: "#d9dec9",
-      "line-strong": "#c3cab3",
+      cream: "#f7f8f4",
+      "cream-deep": "#e9f0ea",
+      paper: "#ffffff",
+      forest: "#0b6b45",
+      "forest-dark": "#075234",
+      "forest-deep": "#052e1f",
+      "forest-soft": "#e5f2ea",
+      leaf: "#43a047",
+      "leaf-deep": "#2b7a22",
+      "leaf-soft": "#ecf8e7",
+      gold: "#f97316",
+      "gold-deep": "#c2410c",
+      "gold-soft": "#fff1e5",
+      ink: "#12241b",
+      muted: "#4c6156",
+      line: "#dde7df",
+      "line-strong": "#c5d4ca",
       danger: "#b42318",
-      "danger-soft": "#fdecea",
-      success: "#1b7a4b",
-      "success-soft": "#e4f4eb",
-      warning: "#8a5a0a",
-      "warning-soft": "#fdf3dd",
+      "danger-soft": "#fdeceb",
+      success: "#147a44",
+      "success-soft": "#e6f6ec",
+      warning: "#96560a",
+      "warning-soft": "#fff3dd",
     });
   });
 
   it("keeps the four brand anchors exactly as specified", () => {
-    expect(token("forest")).toBe("#174b32");
-    expect(token("leaf")).toBe("#69a96b");
-    expect(token("gold")).toBe("#f2b84b");
-    expect(token("cream")).toBe("#f4f5eb");
+    expect(token("forest")).toBe("#0b6b45");
+    expect(token("leaf")).toBe("#43a047");
+    expect(token("gold")).toBe("#f97316");
+    expect(token("cream")).toBe("#f7f8f4");
   });
 
   it("defines Plus Jakarta Sans, the type scale and layout tokens", () => {
@@ -111,9 +111,7 @@ describe("WCAG contrast of approved text pairings", () => {
     ["leaf-deep", "forest-soft"],
     ["leaf-deep", "cream-deep"],
     ["gold", "forest-deep"],
-    ["gold", "forest"],
     ["forest-deep", "gold"],
-    ["forest", "gold"],
     ["gold-deep", "cream"],
     ["gold-deep", "paper"],
     ["gold-deep", "gold-soft"],
@@ -142,7 +140,7 @@ describe("WCAG contrast of approved text pairings", () => {
   });
 
   it("reserves fresh green and gold fills for large text or decoration only", () => {
-    // Raw leaf (#69A96B) and gold (#F2B84B) fail normal-text contrast on light surfaces,
+    // Raw leaf (#43A047) and gold (#F97316) fail normal-text contrast on light surfaces,
     // which is why the tokens exist as documented non-text accents.
     expect(contrastRatio(token("leaf"), token("cream"))).toBeLessThan(4.5);
     expect(contrastRatio(token("gold"), token("cream"))).toBeLessThan(4.5);

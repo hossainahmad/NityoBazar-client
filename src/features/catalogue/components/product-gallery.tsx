@@ -21,8 +21,8 @@ export function ProductGallery({ images, name, className }: ProductGalleryProps)
 
   return (
     <div className={className}>
-      <div className="rounded-md border border-forest/15 bg-paper p-2 sm:p-3">
-        <div className="relative aspect-square overflow-hidden rounded-sm border border-line bg-cream-deep sm:aspect-[4/3]">
+      <div className="rounded-2xl border border-line bg-paper p-2 shadow-soft sm:p-3">
+        <div className="relative aspect-square overflow-hidden rounded-xl bg-cream-deep sm:aspect-[4/3]">
           {activeImage ? (
             <Image
               key={activeImage}
@@ -58,9 +58,9 @@ export function ProductGallery({ images, name, className }: ProductGalleryProps)
                   aria-label={`Show image ${index + 1} of ${validImages.length}`}
                   aria-pressed={isActive}
                   className={cn(
-                    "relative block aspect-square w-full overflow-hidden rounded-sm border-2 bg-paper transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
+                    "relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-paper transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
                     isActive
-                      ? "border-forest ring-1 ring-gold/70"
+                      ? "border-forest ring-2 ring-gold/40"
                       : "border-line hover:border-forest/40",
                   )}
                 >

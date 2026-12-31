@@ -120,7 +120,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
           <div className="min-w-0 lg:pt-1">
             <Link
               href={buildShopHref({ category: product.category.slug })}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-forest/25 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-forest transition-colors hover:bg-forest hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 text-xs font-bold text-leaf-deep transition-colors hover:bg-leaf/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <Store className="size-3.5" aria-hidden="true" />
               {product.category.name}
@@ -132,7 +132,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
               <span>Sold by</span>
               <Link
                 href={getStorePath(product.store.slug)}
-                className="rounded-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="rounded-full font-semibold text-forest underline decoration-forest/25 underline-offset-4 transition-colors hover:decoration-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 {product.store.name}
               </Link>
@@ -141,9 +141,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             <PriceBlock product={product} />
             <Availability product={product} />
 
-            <p className="mt-6 border-l-2 border-gold pl-4 text-base leading-relaxed text-muted">
-              {product.description}
-            </p>
+            <p className="mt-6 text-base leading-relaxed text-muted">{product.description}</p>
 
             <PurchasePanel
               productId={product.id}
@@ -188,11 +186,11 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
 
 function Breadcrumb({ product }: { product: ProductDetail }) {
   const crumbClass =
-    "rounded-sm font-semibold uppercase tracking-[0.08em] transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+    "rounded-full px-2 py-1 font-medium transition-colors hover:bg-leaf-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.6875rem] text-muted">
+      <ol className="flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-muted">
         <li>
           <Link href="/" className={crumbClass}>
             Home
@@ -219,7 +217,7 @@ function Breadcrumb({ product }: { product: ProductDetail }) {
         </li>
         <li
           aria-current="page"
-          className="line-clamp-1 max-w-[16rem] font-semibold text-forest sm:max-w-xs"
+          className="line-clamp-1 max-w-[16rem] rounded-full bg-paper px-2.5 py-1 font-semibold text-forest shadow-soft sm:max-w-xs"
         >
           {product.name}
         </li>
@@ -232,25 +230,31 @@ function PriceBlock({ product }: { product: ProductDetail }) {
   const hasDiscount = product.discountPercent > 0 && product.discountedPrice !== null;
 
   return (
-    <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-y border-forest/15 py-5">
-      <div>
-        <p className="text-overline uppercase text-muted">Price</p>
-        <div className="mt-1.5 flex flex-wrap items-end gap-x-3 gap-y-1">
-          <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-forest sm:text-5xl">
-            {formatBDT(product.effectivePrice)}
-          </span>
-          {hasDiscount ? (
-            <del className="pb-0.5 text-base font-medium text-muted">
-              <span className="sr-only">Regular price </span>
-              {formatBDT(product.regularPrice)}
-            </del>
-          ) : null}
+    <div className="mt-6 rounded-2xl border border-line bg-paper p-5 shadow-soft sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold text-muted">Price</p>
+          <div className="mt-1.5 flex flex-wrap items-end gap-x-3 gap-y-1">
+            <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-forest sm:text-5xl">
+              {formatBDT(product.effectivePrice)}
+            </span>
+            {hasDiscount ? (
+              <del className="pb-0.5 text-base font-medium text-muted">
+                <span className="sr-only">Regular price </span>
+                {formatBDT(product.regularPrice)}
+              </del>
+            ) : null}
+          </div>
+          <p className="mt-2.5 text-sm text-muted">
+            Sold as <span className="font-semibold text-forest">{product.unit}</span>
+          </p>
         </div>
-        <p className="mt-2.5 text-sm text-muted">
-          Sold as <span className="font-semibold text-forest">{product.unit}</span>
-        </p>
+        {hasDiscount ? (
+          <Badge variant="gold" className="px-3 py-1.5">
+            Save {product.discountPercent}%
+          </Badge>
+        ) : null}
       </div>
-      {hasDiscount ? <Badge variant="gold">Save {product.discountPercent}%</Badge> : null}
     </div>
   );
 }
@@ -258,7 +262,7 @@ function PriceBlock({ product }: { product: ProductDetail }) {
 function Availability({ product }: { product: ProductDetail }) {
   if (!product.inStock) {
     return (
-      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+      <div className="mt-3 flex flex-wrap items-center gap-2.5 rounded-2xl bg-danger-soft px-4 py-3">
         <Badge variant="danger">
           <CircleX aria-hidden="true" />
           Out of stock
@@ -270,7 +274,7 @@ function Availability({ product }: { product: ProductDetail }) {
 
   if (product.lowStock) {
     return (
-      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+      <div className="mt-3 flex flex-wrap items-center gap-2.5 rounded-2xl bg-warning-soft px-4 py-3">
         <Badge variant="warning">
           <AlertTriangle aria-hidden="true" />
           Low stock
@@ -283,7 +287,7 @@ function Availability({ product }: { product: ProductDetail }) {
   }
 
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+    <div className="mt-3 flex flex-wrap items-center gap-2.5 rounded-2xl bg-success-soft px-4 py-3">
       <Badge variant="success">
         <CircleCheck aria-hidden="true" />
         In stock
@@ -305,15 +309,15 @@ function StoreAndDetails({ product }: { product: ProductDetail }) {
   return (
     <section
       aria-labelledby="product-store-heading"
-      className="mt-16 border-t-2 border-forest pt-10 sm:mt-20"
+      className="mt-16 border-t border-line pt-10 sm:mt-20"
     >
-      <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-        <div className="max-w-2xl">
-          <p className="flex items-center gap-2.5 text-overline uppercase text-gold-deep">
-            <span aria-hidden="true" className="h-px w-5 bg-gold-deep" />
+      <div className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
+        <div className="max-w-2xl rounded-2xl border border-line bg-paper p-6 shadow-soft sm:p-8">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 text-overline uppercase text-leaf-deep">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-leaf" />
             Sold by
           </p>
-          <h2 id="product-store-heading" className="mt-3 text-heading text-forest">
+          <h2 id="product-store-heading" className="mt-4 text-heading text-forest">
             {store.name}
           </h2>
           {store.description ? (
@@ -322,24 +326,30 @@ function StoreAndDetails({ product }: { product: ProductDetail }) {
             </p>
           ) : null}
 
-          <ul className="mt-6 grid gap-3 border-t border-line pt-5 text-sm text-muted sm:grid-cols-2">
-            <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
-              <span>{store.address}</span>
+          <ul className="mt-6 grid gap-3.5 border-t border-line pt-5 text-sm text-muted sm:grid-cols-2">
+            <li className="flex items-start gap-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-leaf-deep">
+                <MapPin className="size-4" aria-hidden="true" />
+              </span>
+              <span className="pt-1.5">{store.address}</span>
             </li>
-            <li className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+            <li className="flex items-start gap-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-leaf-deep">
+                <Phone className="size-4" aria-hidden="true" />
+              </span>
               <a
                 href={telHref}
-                className="rounded-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="rounded-full pt-1.5 font-semibold text-forest underline decoration-forest/25 underline-offset-4 transition-colors hover:decoration-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 {store.phone}
               </a>
             </li>
             {store.openingHours ? (
-              <li className="flex items-start gap-2.5 sm:col-span-2">
-                <Clock className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
-                <span>{store.openingHours}</span>
+              <li className="flex items-start gap-3 sm:col-span-2">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-leaf-deep">
+                  <Clock className="size-4" aria-hidden="true" />
+                </span>
+                <span className="pt-1.5">{store.openingHours}</span>
               </li>
             ) : null}
           </ul>
@@ -355,30 +365,26 @@ function StoreAndDetails({ product }: { product: ProductDetail }) {
           </Button>
         </div>
 
-        <div>
-          <p className="flex items-center gap-2.5 text-overline uppercase text-gold-deep">
-            <span aria-hidden="true" className="h-px w-5 bg-gold-deep" />
+        <div className="rounded-2xl border border-line bg-paper p-6 shadow-soft sm:p-8">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3 py-1.5 text-overline uppercase text-gold-deep">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />
             Product facts
           </p>
-          <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
-            <div className="flex items-baseline justify-between gap-6 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
-                Category
-              </dt>
+          <dl className="mt-4 divide-y divide-line text-sm">
+            <div className="flex items-baseline justify-between gap-6 py-3.5">
+              <dt className="font-medium text-muted">Category</dt>
               <dd className="text-right font-semibold text-forest">{product.category.name}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-6 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Unit</dt>
+            <div className="flex items-baseline justify-between gap-6 py-3.5">
+              <dt className="font-medium text-muted">Unit</dt>
               <dd className="text-right font-semibold text-forest">{product.unit}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-6 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Store</dt>
+            <div className="flex items-baseline justify-between gap-6 py-3.5">
+              <dt className="font-medium text-muted">Store</dt>
               <dd className="text-right font-semibold text-forest">{store.name}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-6 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
-                Availability
-              </dt>
+            <div className="flex items-baseline justify-between gap-6 py-3.5">
+              <dt className="font-medium text-muted">Availability</dt>
               <dd className="text-right font-semibold text-forest">{availabilityText}</dd>
             </div>
           </dl>

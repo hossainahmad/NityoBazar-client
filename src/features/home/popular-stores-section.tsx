@@ -64,7 +64,7 @@ export function PopularStoresSection() {
   return (
     <section
       aria-labelledby="stores-heading"
-      className="border-y border-line bg-paper py-16 sm:py-20 lg:py-24"
+      className="bg-cream py-16 sm:py-20 lg:py-24"
     >
       <div className="container-page">
         <Reveal>

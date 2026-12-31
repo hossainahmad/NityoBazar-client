@@ -6,7 +6,7 @@ export function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
-      className={cn("rounded-md border border-line bg-paper text-ink", className)}
+      className={cn("rounded-2xl border border-line bg-paper text-ink shadow-soft", className)}
       {...props}
     />
   );

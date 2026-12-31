@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
   [
-    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent text-sm font-semibold tracking-[-0.005em]",
+    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent text-sm font-semibold tracking-[-0.005em]",
     "transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out select-none",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
     "disabled:pointer-events-none disabled:opacity-55",
@@ -17,15 +17,16 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "border-forest-dark bg-forest text-cream hover:bg-forest-dark active:translate-y-px",
+          "border-forest-dark/30 bg-forest text-cream shadow-soft hover:bg-forest-dark hover:shadow-lift active:translate-y-px",
         secondary:
-          "border-forest/30 bg-paper text-forest hover:border-forest hover:bg-forest-soft/70 active:translate-y-px",
+          "border-line-strong bg-paper text-forest shadow-soft hover:border-forest/30 hover:bg-leaf-soft/60 active:translate-y-px",
         accent:
-          "border-gold-deep/35 bg-gold text-forest-deep hover:bg-gold/90 active:translate-y-px",
-        outline: "border-forest/25 bg-transparent text-forest hover:bg-forest/5",
-        ghost: "border-transparent text-forest hover:bg-forest/6",
-        destructive: "border-transparent bg-danger text-white hover:bg-[#971c13] active:translate-y-px",
-        link: "h-auto rounded-sm border-transparent px-0 text-forest underline-offset-4 hover:underline",
+          "border-gold/50 bg-gold text-forest-deep shadow-soft hover:bg-gold/90 active:translate-y-px",
+        outline:
+          "border-forest/30 bg-transparent text-forest hover:border-forest/50 hover:bg-leaf-soft/60",
+        ghost: "border-transparent text-forest hover:bg-forest-soft",
+        destructive: "border-transparent bg-danger text-white hover:bg-danger/90 active:translate-y-px",
+        link: "h-auto rounded-full border-transparent px-0 text-forest underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-9 gap-1.5 px-3.5 text-[0.8125rem]",

@@ -13,7 +13,7 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-/** Consistent section heading: overline eyebrow, display title, supporting copy. */
+/** Consistent section heading: pill eyebrow, display title, supporting copy. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -37,12 +37,17 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "flex items-center gap-2.5 text-overline uppercase",
+            "inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-overline uppercase",
             align === "center" && "justify-center",
-            isDark ? "text-gold" : "text-gold-deep",
+            isDark
+              ? "border border-gold/40 text-gold-soft"
+              : "bg-leaf-soft text-leaf-deep",
           )}
         >
-          <span aria-hidden="true" className="h-px w-5 bg-current opacity-70" />
+          <span
+            aria-hidden="true"
+            className={cn("size-1.5 rounded-full", isDark ? "bg-gold" : "bg-current")}
+          />
           {eyebrow}
         </p>
       ) : null}

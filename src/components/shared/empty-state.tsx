@@ -53,9 +53,7 @@ export function EmptyState({
         />
       </div>
       {eyebrow ? (
-        <Badge variant="gold" className="uppercase tracking-[0.14em]">
-          {eyebrow}
-        </Badge>
+        <Badge variant="gold">{eyebrow}</Badge>
       ) : null}
       <div className="flex flex-col gap-2.5">
         <Heading className={cn("text-heading", isDark ? "text-cream" : "text-forest")}>{title}</Heading>

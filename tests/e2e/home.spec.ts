@@ -127,13 +127,13 @@ test.describe("Home page", () => {
       };
     });
 
-    expect(styles.bodyBackground).toBe("rgb(244, 245, 235)");
-    expect(styles.bodyColor).toBe("rgb(19, 35, 27)");
+    expect(styles.bodyBackground).toBe("rgb(247, 248, 244)");
+    expect(styles.bodyColor).toBe("rgb(18, 36, 27)");
     expect(styles.bodyFont).toContain("Plus Jakarta Sans");
     expect(styles.headingWeight).toBe("800");
-    expect(styles.headingColor).toBe("rgb(23, 75, 50)");
-    expect(styles.ctaBackground).toBe("rgb(23, 75, 50)");
-    expect(styles.ctaColor).toBe("rgb(244, 245, 235)");
+    expect(styles.headingColor).toBe("rgb(11, 107, 69)");
+    expect(styles.ctaBackground).toBe("rgb(11, 107, 69)");
+    expect(styles.ctaColor).toBe("rgb(247, 248, 244)");
     expect(styles.fontLoaded).toBe(true);
   });
 });

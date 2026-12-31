@@ -27,12 +27,21 @@ const socialLinks = [
 ] as const;
 
 const linkClass =
-  "w-fit rounded-sm text-sm font-medium text-cream/80 transition-colors hover:text-cream focus-visible:outline-gold";
+  "w-fit rounded-full text-sm font-medium text-cream/75 transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
 /** Public site footer: brand story, navigation, customer care and legal line. */
 export function SiteFooter() {
   return (
-    <footer className="relative mt-auto overflow-hidden border-t-2 border-gold/70 bg-forest-deep text-cream">
+    <footer className="relative mt-auto overflow-hidden bg-forest-deep text-cream">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-leaf/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 right-0 size-96 rounded-full bg-gold/10 blur-3xl"
+      />
+
       <div className="container-page relative">
         <div className="grid gap-12 border-b border-cream/10 py-16 lg:grid-cols-[1.4fr_0.6fr_1fr] lg:gap-16 lg:py-20">
           {/* Brand */}
@@ -40,7 +49,7 @@ export function SiteFooter() {
             <Link
               href="/"
               aria-label="NityoBazar home"
-              className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-forest-deep"
+              className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-forest-deep"
             >
               <Logo variant="light" className="h-12 w-auto" />
             </Link>
@@ -56,7 +65,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="inline-flex size-10 items-center justify-center rounded-sm border border-cream/20 text-cream transition-colors hover:border-gold hover:bg-gold hover:text-forest-deep focus-visible:outline-gold"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-cream/15 bg-cream/5 text-cream transition-colors hover:border-gold hover:bg-gold hover:text-forest-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <Icon className="size-4" />
                   </a>
@@ -66,8 +75,8 @@ export function SiteFooter() {
           </div>
 
           {/* Explore */}
-          <nav aria-label="Footer" className="flex flex-col gap-5">
-            <h2 className="text-overline uppercase text-gold">Explore</h2>
+          <nav aria-label="Footer" className="flex flex-col gap-4">
+            <h2 className="text-sm font-bold text-gold">Explore</h2>
             <ul className="flex flex-col gap-3">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
@@ -80,37 +89,45 @@ export function SiteFooter() {
           </nav>
 
           {/* Customer care */}
-          <div className="flex flex-col gap-5">
-            <h2 className="text-overline uppercase text-gold">Customer care</h2>
+          <div className="flex flex-col gap-4">
+            <h2 className="text-sm font-bold text-gold">Customer care</h2>
             <p className="max-w-sm text-sm leading-relaxed text-cream/75">
               Questions about an order, delivery or payment? Our team is here to help every day.
             </p>
             <ul className="flex flex-col gap-3.5 text-sm">
               <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream/8 text-gold">
+                  <Mail className="size-4" aria-hidden="true" />
+                </span>
                 <a href={`mailto:${siteConfig.contact.supportEmail}`} className={linkClass}>
                   {siteConfig.contact.supportEmail}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream/8 text-gold">
+                  <Phone className="size-4" aria-hidden="true" />
+                </span>
                 <a href={siteConfig.contact.phoneHref} className={linkClass}>
                   {siteConfig.contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <span className="text-cream/80">{siteConfig.contact.address}</span>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream/8 text-gold">
+                  <MapPin className="size-4" aria-hidden="true" />
+                </span>
+                <span className="pt-1.5 text-cream/80">{siteConfig.contact.address}</span>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <span className="text-cream/80">{siteConfig.contact.hours}</span>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream/8 text-gold">
+                  <Clock className="size-4" aria-hidden="true" />
+                </span>
+                <span className="pt-1.5 text-cream/80">{siteConfig.contact.hours}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 py-6 text-xs text-cream/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2.5 py-6 text-xs text-cream/65 sm:flex-row sm:items-center sm:justify-between">
           {/* Intentionally yearless: reading the clock during prerender is disallowed by Cache Components. */}
           <p>© NityoBazar. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">

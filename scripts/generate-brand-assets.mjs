@@ -26,13 +26,13 @@ const publicBrandDir = path.join(clientRoot, "public", "brand");
 const appDir = path.join(clientRoot, "src", "app");
 
 const BRAND = {
-  cream: "#F4F5EB",
-  forest: "#174B32",
-  forestDeep: "#0B261A",
-  leaf: "#69A96B",
-  lightLeaf: "#8FD096",
-  gold: "#F2B84B",
-  lightCream: "#F4F5EB",
+  cream: "#F7F8F4",
+  forest: "#0B6B45",
+  forestDeep: "#052E1F",
+  leaf: "#43A047",
+  lightLeaf: "#7FD37B",
+  gold: "#F97316",
+  lightCream: "#F7F8F4",
 };
 
 /** Finds the tight bounding box of pixels with meaningful alpha. */
@@ -232,8 +232,8 @@ async function build() {
   const ogBackground = Buffer.from(`
     <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
       <rect width="1200" height="630" fill="${BRAND.cream}"/>
-      <circle cx="1090" cy="560" r="280" fill="#E3EDE0"/>
-      <circle cx="120" cy="70" r="190" fill="#EAF2E4"/>
+      <circle cx="1090" cy="560" r="280" fill="#E5F2EA"/>
+      <circle cx="120" cy="70" r="190" fill="#ECF8E7"/>
       <circle cx="1096" cy="108" r="22" fill="${BRAND.gold}"/>
       <circle cx="1012" cy="160" r="8" fill="${BRAND.leaf}"/>
       <rect x="36" y="36" width="1128" height="558" rx="36" fill="none" stroke="${BRAND.forest}" stroke-opacity="0.14" stroke-width="2"/>

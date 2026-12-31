@@ -63,12 +63,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
     <article
       data-product-card={product.slug}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper",
-        "transition-colors duration-200 hover:border-forest/45",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-soft",
+        "transition-all duration-200 hover:-translate-y-0.5 hover:border-forest/20 hover:shadow-lift",
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-cream-deep">
+      <div className="relative aspect-[4/3] overflow-hidden bg-cream-deep">
         {image ? (
           <Image
             src={image}
@@ -76,22 +76,22 @@ export function ProductCard({ product, className }: ProductCardProps) {
             fill
             unoptimized
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 50vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-forest/35">
+          <div className="flex h-full items-center justify-center text-forest/30">
             <ImageOff className="size-10" aria-hidden="true" />
           </div>
         )}
 
         <div className="absolute inset-x-3 top-3 flex flex-wrap items-start gap-1.5">
           {hasDiscount ? (
-            <Badge variant="gold" className="border-gold-deep/30 bg-gold text-forest-deep">
+            <Badge variant="gold" className="border-gold/60 bg-gold text-forest-deep shadow-soft">
               -{product.discountPercent}%
             </Badge>
           ) : null}
           {!available ? (
-            <Badge variant="danger" className="bg-paper">
+            <Badge variant="danger" className="bg-paper shadow-soft">
               Out of stock
             </Badge>
           ) : null}
@@ -99,14 +99,14 @@ export function ProductCard({ product, className }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-gold-deep">
+        <p className="text-xs font-bold tracking-[-0.01em] text-leaf-deep">
           {product.category.name}
         </p>
 
-        <h3 className="mt-1.5 font-display text-[1.2rem] font-bold leading-snug tracking-[-0.01em] text-forest">
+        <h3 className="mt-1.5 font-display text-[1.1rem] font-bold leading-snug tracking-[-0.01em] text-forest">
           <Link
             href={productPath}
-            className="rounded-sm after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
+            className="rounded-xl after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
           >
             {product.name}
           </Link>
@@ -118,7 +118,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </p>
 
         <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className="text-lg font-extrabold tracking-[-0.02em] text-forest">
+          <span className="text-xl font-extrabold tracking-[-0.02em] text-forest">
             {formatBDT(product.effectivePrice)}
           </span>
           {hasDiscount ? (
@@ -130,7 +130,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-xs">
-          <span className="border border-line px-2 py-0.5 font-semibold uppercase tracking-[0.04em] text-muted">
+          <span className="rounded-lg bg-cream px-2 py-1 font-semibold text-muted">
             {product.unit}
           </span>
           <span

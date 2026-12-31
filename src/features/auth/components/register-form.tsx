@@ -247,7 +247,7 @@ export function RegisterForm() {
               {roleOptions.map((option) => (
                 <label
                   key={option.value}
-                  className="flex cursor-pointer items-start gap-2.5 rounded-sm border border-line-strong bg-cream/40 p-3 transition-colors has-[:checked]:border-forest has-[:checked]:bg-leaf-soft/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold"
+                  className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-line-strong bg-cream/50 p-3.5 transition-all has-[:checked]:border-forest has-[:checked]:bg-leaf-soft/70 has-[:checked]:shadow-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold"
                 >
                   <input
                     type="radio"

@@ -2,73 +2,74 @@
 
 /* ---------------------------------------------------------------------------
  * NityoBazar design tokens — Tailwind CSS v4 CSS-first theme.
- * Brand anchors: Forest #174B32 · Fresh #69A96B · Gold #F2B84B · Cream #F4F5EB
+ * Brand anchors (aligned with the approved logo):
+ * Evergreen #0B6B45 · Leaf #43A047 · Orange #F97316 · Ivory #F7F8F4
  * Every component consumes these semantic tokens; never hardcode raw hexes.
  * ------------------------------------------------------------------------- */
 @theme {
   /* Surfaces */
-  --color-cream: #f4f5eb;
-  --color-cream-deep: #e8eadb;
-  --color-paper: #fdfdf9;
+  --color-cream: #f7f8f4;
+  --color-cream-deep: #e9f0ea;
+  --color-paper: #ffffff;
 
   /* Brand greens */
-  --color-forest: #174b32;
-  --color-forest-dark: #113826;
-  --color-forest-deep: #0b261a;
-  --color-forest-soft: #e4ede4;
-  --color-leaf: #69a96b;
-  --color-leaf-deep: #357041;
-  --color-leaf-soft: #e7f2e4;
+  --color-forest: #0b6b45;
+  --color-forest-dark: #075234;
+  --color-forest-deep: #052e1f;
+  --color-forest-soft: #e5f2ea;
+  --color-leaf: #43a047;
+  --color-leaf-deep: #2b7a22;
+  --color-leaf-soft: #ecf8e7;
 
-  /* Brand gold */
-  --color-gold: #f2b84b;
-  --color-gold-deep: #855607;
-  --color-gold-soft: #fcf0d8;
+  /* Warm orange accent */
+  --color-gold: #f97316;
+  --color-gold-deep: #c2410c;
+  --color-gold-soft: #fff1e5;
 
   /* Text & lines */
-  --color-ink: #13231b;
-  --color-muted: #4e5f54;
-  --color-line: #d9dec9;
-  --color-line-strong: #c3cab3;
+  --color-ink: #12241b;
+  --color-muted: #4c6156;
+  --color-line: #dde7df;
+  --color-line-strong: #c5d4ca;
 
   /* Status */
   --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
-  --color-success: #1b7a4b;
-  --color-success-soft: #e4f4eb;
-  --color-warning: #8a5a0a;
-  --color-warning-soft: #fdf3dd;
+  --color-danger-soft: #fdeceb;
+  --color-success: #147a44;
+  --color-success-soft: #e6f6ec;
+  --color-warning: #96560a;
+  --color-warning-soft: #fff3dd;
 
   /* Typography */
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --text-display: clamp(2.7rem, 6vw, 5.15rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
+  --text-display: clamp(2.65rem, 5.6vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
   --text-display--font-weight: 800;
 
-  --text-title: clamp(2rem, 4vw, 3.3rem);
-  --text-title--line-height: 1.05;
-  --text-title--letter-spacing: -0.03em;
+  --text-title: clamp(1.9rem, 3.6vw, 3rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.035em;
   --text-title--font-weight: 800;
 
-  --text-heading: clamp(1.4rem, 2.2vw, 1.9rem);
-  --text-heading--line-height: 1.15;
+  --text-heading: clamp(1.35rem, 2.2vw, 1.8rem);
+  --text-heading--line-height: 1.18;
   --text-heading--letter-spacing: -0.02em;
   --text-heading--font-weight: 700;
 
-  --text-overline: 0.6875rem;
+  --text-overline: 0.75rem;
   --text-overline--line-height: 1;
-  --text-overline--letter-spacing: 0.16em;
+  --text-overline--letter-spacing: 0.08em;
   --text-overline--font-weight: 700;
 
   /* Layout */
   --container-content: 76rem;
 
-  /* Elevation — soft, green-tinted */
-  --shadow-soft: 0 1px 2px rgba(19, 35, 27, 0.04), 0 16px 36px -22px rgba(23, 75, 50, 0.28);
-  --shadow-lift: 0 2px 6px rgba(19, 35, 27, 0.05), 0 28px 56px -26px rgba(23, 75, 50, 0.38);
+  /* Elevation — soft, fresh green-tinted */
+  --shadow-soft: 0 1px 2px rgba(5, 46, 31, 0.04), 0 18px 40px -24px rgba(11, 107, 69, 0.28);
+  --shadow-lift: 0 4px 12px rgba(5, 46, 31, 0.06), 0 30px 60px -28px rgba(11, 107, 69, 0.38);
 
   /* Motion */
   --animate-float: float 7s ease-in-out infinite;
@@ -141,7 +142,7 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
-  /* Display headings use the editorial serif; body and UI stay sans. */
+  /* Display headings share the modern geometric sans family. */
   .text-display,
   .text-title,
   .text-heading {
@@ -149,17 +150,17 @@
   }
 
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:h-11 focus:items-center focus:rounded-md focus:bg-forest focus:px-5 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lift focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream;
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:h-11 focus:items-center focus:rounded-full focus:bg-forest focus:px-5 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lift focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream;
   }
 
-  /* Subtle dotted texture for editorial brand surfaces (not a gradient wash). */
+  /* Subtle dotted texture for brand surfaces (not a gradient wash). */
   .surface-dots {
-    background-image: radial-gradient(rgba(23, 75, 50, 0.16) 1.25px, transparent 1.25px);
+    background-image: radial-gradient(rgba(11, 107, 69, 0.16) 1.25px, transparent 1.25px);
     background-size: 20px 20px;
   }
 
   .surface-dots-light {
-    background-image: radial-gradient(rgba(244, 245, 235, 0.14) 1.25px, transparent 1.25px);
+    background-image: radial-gradient(rgba(247, 248, 244, 0.16) 1.25px, transparent 1.25px);
     background-size: 22px 22px;
   }
 }

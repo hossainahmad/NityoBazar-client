@@ -137,19 +137,16 @@ export function PurchasePanel({
   return (
     <div
       className={cn(
-        "rounded-md border border-forest/20 border-t-2 border-t-forest bg-paper p-5 sm:p-6",
+        "rounded-2xl border border-line bg-paper p-5 shadow-soft sm:p-6",
         className,
       )}
     >
       <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
         <div>
-          <label
-            htmlFor="purchase-quantity"
-            className="block text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted"
-          >
+          <label htmlFor="purchase-quantity" className="block text-sm font-semibold text-forest">
             Quantity
           </label>
-          <div className="mt-2 inline-flex items-center overflow-hidden rounded-sm border border-forest/30 bg-cream/50">
+          <div className="mt-2 inline-flex items-center overflow-hidden rounded-full border border-line-strong bg-cream/60 shadow-soft">
             <button
               type="button"
               onClick={decrease}
@@ -166,7 +163,7 @@ export function PurchasePanel({
               readOnly
               value={current}
               aria-describedby="purchase-note"
-              className="h-10 w-14 border-x border-forest/30 bg-paper text-center text-base font-bold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-10 w-14 border-x border-line bg-paper text-center text-base font-bold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
             <button
               type="button"

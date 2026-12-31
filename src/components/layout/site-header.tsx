@@ -34,7 +34,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="border-b border-forest-deep bg-forest-deep text-cream">
+      <div className="bg-gradient-to-r from-forest-deep via-forest to-forest-dark text-cream">
         <div className="container-page flex min-h-9 items-center justify-center gap-2 py-2 text-center">
           <Leaf className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
           <p className="text-xs font-medium tracking-[0.01em]">
@@ -49,13 +49,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-forest/15 bg-cream/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
-          <div className="flex items-center gap-8 lg:gap-10">
+          <div className="flex items-center gap-6 lg:gap-8">
             <Link
               href="/"
               aria-label="NityoBazar home"
-              className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+              className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
             >
               <Logo variant="full" className="h-10 w-auto sm:h-11" preload />
             </Link>
@@ -69,17 +69,13 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative rounded-sm px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
-                      active ? "text-forest" : "text-muted hover:text-forest",
+                      "rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                      active
+                        ? "bg-leaf-soft text-forest"
+                        : "text-muted hover:bg-cream hover:text-forest",
                     )}
                   >
                     {item.label}
-                    {active ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-3.5 -bottom-[1.15rem] h-0.5 bg-gold"
-                      />
-                    ) : null}
                   </Link>
                 );
               })}
@@ -91,8 +87,8 @@ export function SiteHeader() {
 
             {status === "loading" ? (
               <div className="hidden items-center gap-2 md:flex" aria-hidden="true">
-                <Skeleton className="h-10 w-20 rounded-md" />
-                <Skeleton className="h-10 w-32 rounded-md" />
+                <Skeleton className="h-10 w-20 rounded-full" />
+                <Skeleton className="h-10 w-32 rounded-full" />
               </div>
             ) : user ? (
               <div className="hidden md:block">
@@ -100,7 +96,7 @@ export function SiteHeader() {
               </div>
             ) : (
               <div className="hidden items-center gap-2 md:flex">
-                <Button asChild variant="ghost" size="sm" className="h-10 px-3.5">
+                <Button asChild variant="ghost" size="sm" className="h-10 px-4">
                   <Link href="/login">Log in</Link>
                 </Button>
                 <Button asChild size="sm" className="h-10 px-4">
@@ -115,7 +111,7 @@ export function SiteHeader() {
               aria-label="Open navigation menu"
               aria-haspopup="dialog"
               aria-expanded={mobileOpen}
-              className="inline-flex size-11 items-center justify-center rounded-md text-forest transition-colors hover:bg-forest/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full text-forest transition-colors hover:bg-leaf-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:hidden"
             >
               <Menu className="size-5.5" aria-hidden="true" />
             </button>

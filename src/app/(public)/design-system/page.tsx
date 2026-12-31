@@ -61,9 +61,9 @@ type PaletteGroup = {
   swatches: Swatch[];
 };
 
-const CREAM = "#F4F5EB";
-const PAPER = "#FDFDF9";
-const FOREST_DEEP = "#0B261A";
+const CREAM = "#F7F8F4";
+const PAPER = "#FFFFFF";
+const FOREST_DEEP = "#052E1F";
 
 // Raw hexes exist only in this reference table so the guide can render colour
 // chips. Application code must use the semantic Tailwind tokens from globals.css.
@@ -73,25 +73,25 @@ const palette: PaletteGroup[] = [
     description: "Page canvas, secondary canvas and raised paper surfaces.",
     swatches: [
       { token: "cream", hex: CREAM, role: "Page canvas", pale: true },
-      { token: "cream-deep", hex: "#E8EADB", role: "Secondary canvas · inset rows", pale: true },
+      { token: "cream-deep", hex: "#E9F0EA", role: "Secondary canvas · inset rows", pale: true },
       { token: "paper", hex: PAPER, role: "Cards, sheets and popovers", pale: true },
     ],
   },
   {
     title: "Brand greens",
-    description: "Forest anchors the identity; leaf adds fresh, non-text accents.",
+    description: "Evergreen anchors the identity; leaf adds fresh, non-text accents.",
     swatches: [
       {
         token: "forest",
-        hex: "#174B32",
+        hex: "#0B6B45",
         role: "Primary actions, headings, focus",
         contrast: { bg: CREAM, bgLabel: "cream" },
       },
       {
         token: "forest-dark",
-        hex: "#113826",
+        hex: "#075234",
         role: "Primary hover · text on leaf-soft",
-        contrast: { bg: "#E7F2E4", bgLabel: "leaf-soft" },
+        contrast: { bg: "#ECF8E7", bgLabel: "leaf-soft" },
       },
       {
         token: "forest-deep",
@@ -101,65 +101,65 @@ const palette: PaletteGroup[] = [
       },
       {
         token: "forest-soft",
-        hex: "#E4EDE4",
+        hex: "#E5F2EA",
         role: "Quiet green tint",
         pale: true,
       },
       {
         token: "leaf",
-        hex: "#69A96B",
+        hex: "#43A047",
         role: "Illustration and decorative fills only",
       },
       {
         token: "leaf-deep",
-        hex: "#357041",
+        hex: "#2B7A22",
         role: "Fresh-green text and links",
         contrast: { bg: CREAM, bgLabel: "cream" },
       },
       {
         token: "leaf-soft",
-        hex: "#E7F2E4",
+        hex: "#ECF8E7",
         role: "Icon tiles, active nav row",
         pale: true,
       },
     ],
   },
   {
-    title: "Warm gold",
+    title: "Warm orange",
     description: "Used sparingly for highlights, the accent CTA and focus rings.",
     swatches: [
       {
         token: "gold",
-        hex: "#F2B84B",
+        hex: "#F97316",
         role: "Accent button, focus ring, highlights",
       },
       {
         token: "gold-deep",
-        hex: "#855607",
-        role: "Eyebrows and gold text on light",
+        hex: "#C2410C",
+        role: "Eyebrows and orange text on light",
         contrast: { bg: CREAM, bgLabel: "cream" },
       },
       {
         token: "gold-soft",
-        hex: "#FCF0D8",
-        role: "Gold tint background",
+        hex: "#FFF1E5",
+        role: "Orange tint background",
         pale: true,
       },
     ],
   },
   {
     title: "Text & lines",
-    description: "Neutral greens tuned for comfortable reading on cream and paper.",
+    description: "Neutral greens tuned for comfortable reading on ivory and paper.",
     swatches: [
-      { token: "ink", hex: "#13231B", role: "Body copy", contrast: { bg: CREAM, bgLabel: "cream" } },
+      { token: "ink", hex: "#12241B", role: "Body copy", contrast: { bg: CREAM, bgLabel: "cream" } },
       {
         token: "muted",
-        hex: "#4E5F54",
+        hex: "#4C6156",
         role: "Supporting copy",
         contrast: { bg: CREAM, bgLabel: "cream" },
       },
-      { token: "line", hex: "#D9DEC9", role: "Hairline borders and dividers", pale: true },
-      { token: "line-strong", hex: "#C3CAB3", role: "Input borders, stronger edges", pale: true },
+      { token: "line", hex: "#DDE7DF", role: "Hairline borders and dividers", pale: true },
+      { token: "line-strong", hex: "#C5D4CA", role: "Input borders, stronger edges", pale: true },
     ],
   },
   {
@@ -174,31 +174,31 @@ const palette: PaletteGroup[] = [
       },
       {
         token: "danger-soft",
-        hex: "#FDECEA",
+        hex: "#FDECEB",
         role: "Error background",
         pale: true,
       },
       {
         token: "success",
-        hex: "#1B7A4B",
+        hex: "#147A44",
         role: "Success messages",
         contrast: { bg: PAPER, bgLabel: "paper" },
       },
       {
         token: "success-soft",
-        hex: "#E4F4EB",
+        hex: "#E6F6EC",
         role: "Success background",
         pale: true,
       },
       {
         token: "warning",
-        hex: "#8A5A0A",
+        hex: "#96560A",
         role: "Warnings, pending states",
         contrast: { bg: PAPER, bgLabel: "paper" },
       },
       {
         token: "warning-soft",
-        hex: "#FDF3DD",
+        hex: "#FFF3DD",
         role: "Warning background",
         pale: true,
       },
@@ -210,65 +210,65 @@ const palette: PaletteGroup[] = [
 const contrastPairs = [
   {
     label: "Body on canvas",
-    foreground: "#13231B",
+    foreground: "#12241B",
     foregroundToken: "ink",
     background: CREAM,
     backgroundToken: "cream",
   },
   {
     label: "Body on card",
-    foreground: "#13231B",
+    foreground: "#12241B",
     foregroundToken: "ink",
     background: PAPER,
     backgroundToken: "paper",
   },
   {
     label: "Supporting copy",
-    foreground: "#4E5F54",
+    foreground: "#4C6156",
     foregroundToken: "muted",
     background: CREAM,
     backgroundToken: "cream",
   },
   {
     label: "Headings & links",
-    foreground: "#174B32",
+    foreground: "#0B6B45",
     foregroundToken: "forest",
     background: CREAM,
     backgroundToken: "cream",
   },
   {
     label: "Primary button",
-    foreground: "#F4F5EB",
+    foreground: "#F7F8F4",
     foregroundToken: "cream",
-    background: "#174B32",
+    background: "#0B6B45",
     backgroundToken: "forest",
   },
   {
     label: "Dark band text",
-    foreground: "#F4F5EB",
+    foreground: "#F7F8F4",
     foregroundToken: "cream",
     background: FOREST_DEEP,
     backgroundToken: "forest-deep",
   },
   {
     label: "Fresh-green text",
-    foreground: "#357041",
+    foreground: "#2B7A22",
     foregroundToken: "leaf-deep",
     background: CREAM,
     backgroundToken: "cream",
   },
   {
-    label: "Gold text",
-    foreground: "#855607",
+    label: "Orange text",
+    foreground: "#C2410C",
     foregroundToken: "gold-deep",
     background: CREAM,
     backgroundToken: "cream",
   },
   {
     label: "Accent button",
-    foreground: "#0B261A",
+    foreground: "#052E1F",
     foregroundToken: "forest-deep",
-    background: "#F2B84B",
+    background: "#F97316",
     backgroundToken: "gold",
   },
   {
@@ -280,14 +280,14 @@ const contrastPairs = [
   },
   {
     label: "Success text",
-    foreground: "#1B7A4B",
+    foreground: "#147A44",
     foregroundToken: "success",
     background: PAPER,
     backgroundToken: "paper",
   },
   {
     label: "Warning text",
-    foreground: "#8A5A0A",
+    foreground: "#96560A",
     foregroundToken: "warning",
     background: PAPER,
     backgroundToken: "paper",
@@ -298,34 +298,34 @@ const typeSpecimens = [
   {
     name: "Display",
     className: "text-display",
-    meta: "text-display · 800 · clamp(2.6rem → 4.85rem) · -0.04em",
+    meta: "text-display · 800 · clamp(2.65rem → 4.75rem) · -0.04em",
     sample: "Your everyday bazar, made effortless.",
   },
   {
     name: "Title",
     className: "text-title",
-    meta: "text-title · 800 · clamp(2rem → 3.15rem) · -0.035em",
+    meta: "text-title · 800 · clamp(1.9rem → 3rem) · -0.035em",
     sample: "Fill your basket from stores you trust.",
   },
   {
     name: "Heading",
     className: "text-heading",
-    meta: "text-heading · 700 · clamp(1.4rem → 1.85rem) · -0.025em",
+    meta: "text-heading · 700 · clamp(1.35rem → 1.8rem) · -0.02em",
     sample: "Fresh produce, delivered to your door.",
   },
   {
     name: "Overline",
     className: "text-overline uppercase text-gold-deep",
-    meta: "text-overline · 700 · 0.75rem · 0.16em tracking · uppercase",
+    meta: "text-overline · 700 · 0.75rem · 0.08em tracking · uppercase",
     sample: "Why NityoBazar",
   },
 ] as const;
 
 const radiusSamples = [
-  { label: "rounded-lg", className: "rounded-lg", px: "8px" },
   { label: "rounded-xl", className: "rounded-xl", px: "12px" },
   { label: "rounded-2xl", className: "rounded-2xl", px: "16px" },
   { label: "rounded-[2rem]", className: "rounded-[2rem]", px: "32px" },
+  { label: "rounded-full", className: "rounded-full", px: "pill" },
 ] as const;
 
 const spacingSamples = [
@@ -421,7 +421,7 @@ const sectionLinks = [
 ] as const;
 
 export default function DesignSystemPage() {
-  const pageContrast = formatContrastRatio(contrastRatio("#13231B", CREAM));
+  const pageContrast = formatContrastRatio(contrastRatio("#12241B", CREAM));
 
   return (
     <div className="pb-24">
@@ -441,9 +441,9 @@ export default function DesignSystemPage() {
             The NityoBazar design language.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            One warm, practical system for a grocery marketplace: forest greens and soft cream,
-            a single fresh accent and honest, legible type. Every component below is the same
-            code the storefront uses.
+            One bright, practical system for a grocery marketplace: evergreen greens, soft ivory
+            and a vivid orange accent, with friendly rounded shapes and honest, legible type.
+            Every component below is the same code the storefront uses.
           </p>
           <p className="mt-4 text-sm text-muted">
             Tokens live in <code className="rounded-md bg-cream px-1.5 py-0.5 font-mono text-xs text-forest">src/app/globals.css</code>{" "}
@@ -529,8 +529,8 @@ export default function DesignSystemPage() {
             <Info className="size-4.5 shrink-0 text-leaf-deep" aria-hidden="true" />
             <p>
               Clear space equals the height of the leaf mark on every side. Minimum digital
-              lockup height is 32px; below that, switch to the mark. Keep forest, cream and gold
-              as the surrounding palette — never place the logo on busy photography.
+              lockup height is 32px; below that, switch to the mark. Keep evergreen, ivory and
+              orange as the surrounding palette — never place the logo on busy photography.
             </p>
           </div>
         </Section>
@@ -540,7 +540,7 @@ export default function DesignSystemPage() {
           id="colour"
           eyebrow="02 · Colour"
           title="Semantic tokens, checked for contrast."
-          description="Brand anchors: Forest #174B32, Fresh Green #69A96B, Warm Gold #F2B84B and Soft Cream #F4F5EB. Components only reference semantic token names, so the palette can evolve in one place."
+          description="Brand anchors: Evergreen #0B6B45, Leaf #43A047, Vivid Orange #F97316 and Soft Ivory #F7F8F4. Components only reference semantic token names, so the palette can evolve in one place."
         >
           <div className="flex flex-col gap-8">
             {palette.map((group) => (
@@ -727,8 +727,8 @@ export default function DesignSystemPage() {
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-gold-deep">
                   On light surfaces always use <code className="font-mono text-xs">gold-deep</code>{" "}
-                  (#855607) for eyebrow text — never <code className="font-mono text-xs">gold</code>{" "}
-                  itself, which is reserved for fills and for text on forest surfaces.
+                  (#C2410C) for eyebrow text — never <code className="font-mono text-xs">gold</code>{" "}
+                  itself, which is reserved for fills and for text on deep forest surfaces.
                 </p>
               </div>
             </div>
@@ -784,9 +784,10 @@ export default function DesignSystemPage() {
                 ))}
               </div>
               <p className="mt-5 text-xs leading-relaxed text-muted">
-                Buttons and inputs share <span className="font-mono">rounded-xl</span>; cards use{" "}
+                Inputs use <span className="font-mono">rounded-xl</span>; cards use{" "}
                 <span className="font-mono">rounded-2xl</span>; hero panels go up to{" "}
-                <span className="font-mono">2.5rem</span>. Pills are reserved for badges and chips.
+                <span className="font-mono">rounded-[2rem]</span>. Buttons, badges and chips are
+                fully rounded pills.
               </p>
             </Panel>
 
@@ -827,7 +828,7 @@ export default function DesignSystemPage() {
           id="buttons"
           eyebrow="05 · Buttons"
           title="One button, every action."
-          description="All CTAs use the same Button component with CVA variants, 44px default height, visible focus rings and a built-in loading state. Primary is forest; accent gold is reserved for the single strongest action in a dark band."
+          description="All CTAs use the same pill-shaped Button component with CVA variants, 44px default height, visible focus rings and a built-in loading state. Primary is evergreen; accent orange is reserved for the single strongest action in a dark band or offer."
         >
           <div className="grid gap-5 lg:grid-cols-2">
             <Panel>
@@ -1214,9 +1215,9 @@ export default function DesignSystemPage() {
                 <li className="flex gap-3">
                   <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                   <span>
-                    <span className="font-semibold text-forest">Never:</span> parallax, autoplay
-                    carousels, marquees, bouncing CTAs or looping attention-grabbers (the two hero
-                    cards drift ≤ 8px and stop under reduced motion).
+                    <span className="font-semibold text-forest">Never:</span> parallax, marquees,
+                    bouncing CTAs or looping attention-grabbers (hero promotions pause on
+                    interaction and disable autoplay under reduced motion).
                   </span>
                 </li>
               </ul>

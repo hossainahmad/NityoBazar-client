@@ -23,10 +23,10 @@ describe("contrastRatio", () => {
   });
 
   it("returns 1:1 for identical colours", () => {
-    expect(contrastRatio("#174b32", "#174b32")).toBeCloseTo(1, 5);
+    expect(contrastRatio("#0b6b45", "#0b6b45")).toBeCloseTo(1, 5);
   });
 
   it("formats ratios with two decimals", () => {
-    expect(formatContrastRatio(contrastRatio("#174b32", "#f4f5eb"))).toBe("9.15:1");
+    expect(formatContrastRatio(contrastRatio("#0b6b45", "#f7f8f4"))).toBe("6.15:1");
   });
 });

@@ -41,7 +41,7 @@ test.describe("Internal design-system guide", () => {
     await expect(page.locator("#colour ul li")).toHaveCount(23);
     await expect(page.locator("#colour table tbody tr")).toHaveCount(12);
     await expect(page.locator("#colour").getByText("forest", { exact: true }).first()).toBeVisible();
-    await expect(page.locator("#colour").getByText("#174b32").first()).toBeVisible();
+    await expect(page.locator("#colour").getByText("#0b6b45").first()).toBeVisible();
 
     // Brand variants are all shown from the generated assets: full, light and two marks.
     const brandImages = page.locator("#brand img");

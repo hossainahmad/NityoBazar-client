@@ -42,7 +42,7 @@ export function WhyChooseSection() {
     <section
       id="why-nityobazar"
       aria-labelledby="why-nityobazar-heading"
-      className="scroll-mt-28 border-y border-line bg-paper py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-28 border-y border-line bg-cream py-20 sm:py-24 lg:py-28"
     >
       <div className="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <Reveal>
@@ -52,8 +52,8 @@ export function WhyChooseSection() {
             title="A better way to fill your basket."
             description="We pair the warmth of your local bazar with the polish of modern online shopping — so every grocery run feels lighter."
           />
-          <div className="mt-8 max-w-sm border-l-2 border-gold pl-4">
-            <p className="flex items-center gap-2 text-overline uppercase text-gold-deep">
+          <div className="mt-8 max-w-sm rounded-2xl border border-gold/25 bg-gold-soft/70 p-5">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-gold-deep">
               <ShieldCheck className="size-4" aria-hidden="true" />
               Built for Bangladesh
             </p>
@@ -63,19 +63,19 @@ export function WhyChooseSection() {
           </div>
         </Reveal>
 
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {benefits.map(({ icon: Icon, title, description }, index) => (
-            <Reveal key={title} delay={0.06 * index}>
-              <article className="flex h-full flex-col border-t-2 border-forest/15 pt-6">
+            <Reveal key={title} delay={0.06 * index} className="h-full">
+              <article className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6 shadow-soft transition-shadow duration-200 hover:shadow-lift">
                 <div className="flex items-center justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-sm border border-forest/15 bg-cream text-forest">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-leaf-soft text-leaf-deep">
                     <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                   </span>
-                  <span className="font-display text-xl font-bold tracking-[0.02em] text-gold-deep">
+                  <span className="text-xs font-bold tabular-nums text-gold-deep">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.01em] text-forest">
+                <h3 className="mt-5 font-display text-lg font-bold tracking-[-0.01em] text-forest sm:text-xl">
                   {title}
                 </h3>
                 <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{description}</p>
