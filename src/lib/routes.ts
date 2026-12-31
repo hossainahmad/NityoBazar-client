@@ -43,7 +43,7 @@ export function getManagerOrderPath(orderId: string): string {
   return `/manager/orders/${encodeURIComponent(orderId)}`;
 }
 
-/** Client payment-result route reached from SSLCommerz callbacks. */
+/** Client payment-result route reached after returning from Stripe Checkout. */
 export function getPaymentResultPath(outcome: PaymentOutcome, paymentNumber?: string | null): string {
   const base = `/checkout/payment/${outcome}`;
   return paymentNumber ? `${base}?payment=${encodeURIComponent(paymentNumber)}` : base;

@@ -33,7 +33,7 @@ import {
   OrderPaymentStatusBadge,
   OrderStatusBadge,
 } from "@/features/orders/components/status-badges";
-import { getOrderStatusMeta, PAYMENT_METHOD_LABELS } from "@/features/orders/status";
+import { getOrderStatusMeta, getPaymentMethodLabel } from "@/features/orders/status";
 import { ApiError } from "@/lib/api";
 import { apiErrorMessage, isApiErrorCode } from "@/lib/auth-errors";
 import { formatBDT, formatDateTime } from "@/lib/format";
@@ -200,7 +200,7 @@ export function ManagerOrderDetail({ orderId }: { orderId: string }) {
         <ManagerHeader
           eyebrow="Manager workspace"
           title={order.orderNumber}
-          description={`Placed ${formatDateTime(order.createdAt)} · ${PAYMENT_METHOD_LABELS[order.paymentMethod]}`}
+          description={`Placed ${formatDateTime(order.createdAt)} · ${getPaymentMethodLabel(order.paymentMethod)}`}
         />
       </div>
 
@@ -279,7 +279,7 @@ export function ManagerOrderDetail({ orderId }: { orderId: string }) {
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-muted">
                       Cancelling returns this order&apos;s items to your store stock.{" "}
-                      {order.paymentMethod === "sslcommerz"
+                      {order.paymentMethod !== "cod"
                         ? order.paymentStatus === "paid"
                           ? "The online payment was received and will be marked refund pending for reconciliation."
                           : "Any pending online payment for this order is cancelled."
@@ -498,7 +498,7 @@ export function ManagerOrderDetail({ orderId }: { orderId: string }) {
                 ) : (
                   <CreditCard className="size-4" aria-hidden="true" />
                 )}
-                {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+                {getPaymentMethodLabel(order.paymentMethod)}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <OrderPaymentStatusBadge status={order.paymentStatus} />
@@ -526,7 +526,7 @@ export function ManagerOrderDetail({ orderId }: { orderId: string }) {
               ) : null
             ) : null}
 
-            {order.paymentMethod === "sslcommerz" ? (
+            {order.paymentMethod !== "cod" ? (
               order.paymentStatus === "refund_pending" ? (
                 <FormAlert tone="warning" className="mt-3 text-xs">
                   This order was paid online and cancelled. The payment is marked refund pending for
@@ -535,7 +535,7 @@ export function ManagerOrderDetail({ orderId }: { orderId: string }) {
               ) : order.paymentStatus === "unpaid" ? (
                 <FormAlert tone="warning" className="mt-3 text-xs">
                   Online payment hasn&apos;t been completed yet. Payment status is confirmed by the
-                  server after SSLCommerz verification.
+                  server after it verifies the Stripe webhook.
                 </FormAlert>
               ) : order.paymentStatus === "failed" ? (
                 <FormAlert tone="warning" className="mt-3 text-xs">

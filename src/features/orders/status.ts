@@ -46,8 +46,12 @@ export const PAYMENT_STATUS_META: Record<PaymentStatus, StatusMeta> = {
 
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   cod: "Cash on delivery",
-  sslcommerz: "Online payment (SSLCommerz)",
+  stripe: "Online payment (Stripe)",
 };
+
+export function getPaymentMethodLabel(method: string): string {
+  return method === "cod" || method === "stripe" ? PAYMENT_METHOD_LABELS[method] : "Online payment";
+}
 
 export function getOrderStatusMeta(status: OrderStatus): StatusMeta {
   return ORDER_STATUS_META[status] ?? { label: status, variant: "default" };

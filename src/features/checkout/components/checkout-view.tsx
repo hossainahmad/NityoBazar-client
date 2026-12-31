@@ -488,7 +488,7 @@ export function CheckoutView() {
   }
 
   const hasUnavailable = cartSummary.unavailableCount > 0;
-  const sslConfigured = preview?.paymentOptions.sslcommerz ?? false;
+  const stripeConfigured = preview?.paymentOptions.stripe ?? false;
 
   return (
     <CheckoutShell>
@@ -848,9 +848,9 @@ export function CheckoutView() {
                 <label
                   className={cn(
                     "flex items-start gap-3 rounded-xl border p-4 transition-colors",
-                    !sslConfigured
+                    !stripeConfigured
                       ? "cursor-not-allowed border-line bg-cream/40 opacity-75"
-                      : paymentMethod === "sslcommerz"
+                      : paymentMethod === "stripe"
                         ? "cursor-pointer border-forest bg-leaf-soft/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold"
                         : "cursor-pointer border-line-strong bg-cream/40 hover:border-forest/30 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold",
                   )}
@@ -858,11 +858,11 @@ export function CheckoutView() {
                   <input
                     type="radio"
                     name="payment-method"
-                    value="sslcommerz"
-                    checked={paymentMethod === "sslcommerz"}
-                    disabled={!sslConfigured}
-                    aria-describedby={!sslConfigured ? "sslcommerz-unavailable-note" : undefined}
-                    onChange={() => setPaymentMethod("sslcommerz")}
+                    value="stripe"
+                    checked={paymentMethod === "stripe"}
+                    disabled={!stripeConfigured}
+                    aria-describedby={!stripeConfigured ? "stripe-unavailable-note" : undefined}
+                    onChange={() => setPaymentMethod("stripe")}
                     className="mt-0.5 size-4 accent-forest"
                   />
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-paper text-forest shadow-soft">
@@ -871,21 +871,20 @@ export function CheckoutView() {
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-bold text-forest">
-                        Online payment (SSLCommerz)
+                        Online payment (Stripe)
                       </span>
-                      {!sslConfigured ? <Badge variant="muted">Not configured</Badge> : null}
+                      {!stripeConfigured ? <Badge variant="muted">Not configured</Badge> : null}
                     </span>
                     <span className="mt-0.5 block text-xs leading-relaxed text-muted">
-                      Pay securely with card, mobile banking or internet banking through
-                      SSLCommerz, then return here for your confirmation.
+                      Pay securely with Stripe Checkout, then return here for your confirmation.
                     </span>
-                    {!sslConfigured ? (
+                    {!stripeConfigured ? (
                       <span
-                        id="sslcommerz-unavailable-note"
+                        id="stripe-unavailable-note"
                         className="mt-2 block text-xs font-semibold leading-relaxed text-warning"
                       >
-                        Online payment isn&apos;t configured on this server yet. Choose cash on
-                        delivery to place your order.
+                        Stripe isn&apos;t configured on this server yet. Set STRIPE_SECRET_KEY and
+                        STRIPE_WEBHOOK_SECRET to enable it.
                       </span>
                     ) : null}
                   </span>
@@ -924,8 +923,8 @@ export function CheckoutView() {
           <SummarySidebar
             summary={preview.summary}
             note={
-              paymentMethod === "sslcommerz"
-                ? "You'll be redirected to SSLCommerz to pay securely. Your order is confirmed only after the server verifies the payment."
+              paymentMethod === "stripe"
+                ? "You'll be redirected to Stripe Checkout to pay securely. Your order is confirmed only after the server verifies the payment."
                 : "Pay in cash when your order arrives. Stock is reserved only when you place the order."
             }
           >

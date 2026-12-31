@@ -33,7 +33,7 @@ function firstParam(value: string | string[] | undefined): string {
   return value?.trim() ?? "";
 }
 
-/** Payment result page reached from SSLCommerz redirect callbacks; status is always re-checked with the API. */
+/** Payment result page reached after Stripe Checkout; status is always re-checked with the API. */
 export default function PaymentResultPage({ params, searchParams }: PaymentResultPageProps) {
   return (
     <Suspense fallback={<PaymentResultSkeleton />}>

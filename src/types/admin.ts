@@ -33,7 +33,7 @@ export type AdminTransactionStatus = (typeof ADMIN_TRANSACTION_STATUSES)[number]
 export const ADMIN_TRANSACTION_STATUS_FILTERS = ["all", ...ADMIN_TRANSACTION_STATUSES] as const;
 export type AdminTransactionStatusFilter = (typeof ADMIN_TRANSACTION_STATUS_FILTERS)[number];
 
-export const ADMIN_TRANSACTION_METHOD_FILTERS = ["all", "cod", "sslcommerz"] as const;
+export const ADMIN_TRANSACTION_METHOD_FILTERS = ["all", "cod", "stripe"] as const;
 export type AdminTransactionMethodFilter = (typeof ADMIN_TRANSACTION_METHOD_FILTERS)[number];
 
 export type AdminTransactionListParams = {

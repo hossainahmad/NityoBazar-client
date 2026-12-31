@@ -286,7 +286,7 @@ export function makeCheckoutPreview(overrides: Partial<CheckoutPreview> = {}): C
     summary: makeCart().summary,
     deliveryAddress: defaultDeliveryAddress,
     paymentMethod: "cod",
-    paymentOptions: { cod: true, sslcommerz: false },
+    paymentOptions: { cod: true, stripe: false },
     ...overrides,
   };
 }
@@ -312,6 +312,6 @@ export function makeOrderWithPayment(
 export function makeMethodPayment(method: PaymentMethod): PublicPayment {
   return makePayment({
     method,
-    provider: method === "cod" ? "cod" : "sslcommerz",
+    provider: method,
   });
 }

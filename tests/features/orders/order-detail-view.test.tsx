@@ -319,12 +319,12 @@ describe("OrderDetailView", () => {
     "renders just-placed copy for %s online payments",
     async (_label, orderPaymentStatus, paymentStatus, copy) => {
       const order = makeOrder({
-        paymentMethod: "sslcommerz",
+        paymentMethod: "stripe",
         paymentStatus: orderPaymentStatus,
       });
       const payment = makePaymentWithStatus(paymentStatus, {
-        method: "sslcommerz",
-        provider: "sslcommerz",
+        method: "stripe",
+        provider: "stripe",
       });
       stubFetch(detailHandler(order, payment));
       renderWithProviders(<OrderDetailView orderId="order-1" justPlaced />, { user: customer });
@@ -336,10 +336,10 @@ describe("OrderDetailView", () => {
   );
 
   it("shows a payment status link for non-pending online payments", async () => {
-    const order = makeOrder({ paymentMethod: "sslcommerz", paymentStatus: "paid" });
+    const order = makeOrder({ paymentMethod: "stripe", paymentStatus: "paid" });
     const payment = makePaymentWithStatus("paid", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
     });
     stubFetch(detailHandler(order, payment));
     const { unmount } = renderWithProviders(<OrderDetailView orderId="order-1" />, {
@@ -353,10 +353,10 @@ describe("OrderDetailView", () => {
     expect(screen.getByText(formatDateTime(payment.paidAt as string))).toBeInTheDocument();
     unmount();
 
-    const failedOrder = makeOrder({ paymentMethod: "sslcommerz", paymentStatus: "failed" });
+    const failedOrder = makeOrder({ paymentMethod: "stripe", paymentStatus: "failed" });
     const failedPayment = makePaymentWithStatus("failed", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
       failureReason: "Declined",
     });
     stubFetch(detailHandler(failedOrder, failedPayment));
@@ -368,10 +368,10 @@ describe("OrderDetailView", () => {
   });
 
   it("links cancelled payments to the cancel outcome", async () => {
-    const order = makeOrder({ paymentMethod: "sslcommerz", paymentStatus: "failed" });
+    const order = makeOrder({ paymentMethod: "stripe", paymentStatus: "failed" });
     const payment = makePaymentWithStatus("cancelled", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
     });
     stubFetch(detailHandler(order, payment));
     renderWithProviders(<OrderDetailView orderId="order-1" />, { user: customer });
@@ -383,12 +383,12 @@ describe("OrderDetailView", () => {
 
   it("retries a pending online payment from the order detail", async () => {
     const user = userEvent.setup();
-    const order = makeOrder({ paymentMethod: "sslcommerz", paymentStatus: "unpaid" });
+    const order = makeOrder({ paymentMethod: "stripe", paymentStatus: "unpaid" });
     const payment = makePaymentWithStatus("pending", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
     });
-    const paymentUrl = "https://sandbox.sslcommerz.com/pay/session-2";
+    const paymentUrl = "https://checkout.stripe.com/c/pay/cs_test_session";
     const fetchMock = stubFetch(
       detailHandler(order, payment, (url, init) => {
         if (url === "/api/payments/init" && init.method === "POST") {
@@ -402,7 +402,7 @@ describe("OrderDetailView", () => {
     const button = await screen.findByRole("button", { name: "Complete payment" });
     expect(
       screen.getByText(
-        "You'll be redirected to SSLCommerz. Your order is confirmed only after the server verifies the payment.",
+        "You'll be redirected to Stripe Checkout. Your order is confirmed only after the server verifies the payment.",
       ),
     ).toBeInTheDocument();
 
@@ -419,10 +419,10 @@ describe("OrderDetailView", () => {
 
   it("warns when online payment is not configured during retry and refreshes when not retryable", async () => {
     const user = userEvent.setup();
-    const order = makeOrder({ paymentMethod: "sslcommerz", paymentStatus: "unpaid" });
+    const order = makeOrder({ paymentMethod: "stripe", paymentStatus: "unpaid" });
     const payment = makePaymentWithStatus("pending", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
     });
     let failure = "configured" as "configured" | "not-retryable";
     let detailCalls = 0;
@@ -430,7 +430,7 @@ describe("OrderDetailView", () => {
       detailHandler(order, payment, (url, init) => {
         if (url === "/api/payments/init" && init.method === "POST") {
           if (failure === "configured") {
-            return errorEnvelope(503, "PAYMENT_NOT_CONFIGURED", "SSLCommerz not configured.");
+            return errorEnvelope(503, "PAYMENT_NOT_CONFIGURED", "Stripe not configured.");
           }
           return errorEnvelope(409, "PAYMENT_NOT_RETRYABLE", "Not retryable.");
         }
@@ -462,10 +462,10 @@ describe("OrderDetailView", () => {
 
   it("cancels a pending order from the detail page and updates the view", async () => {
     const user = userEvent.setup();
-    const initialOrder = makeOrder({ paymentMethod: "sslcommerz", paymentStatus: "unpaid" });
+    const initialOrder = makeOrder({ paymentMethod: "stripe", paymentStatus: "unpaid" });
     const payment = makePaymentWithStatus("pending", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
     });
     const cancelledOrder = makeOrder({
       ...initialOrder,
@@ -490,8 +490,8 @@ describe("OrderDetailView", () => {
           return okEnvelope({
             orders: [cancelledOrder],
             payment: makePaymentWithStatus("cancelled", {
-              method: "sslcommerz",
-              provider: "sslcommerz",
+              method: "stripe",
+              provider: "stripe",
             }),
           });
         }

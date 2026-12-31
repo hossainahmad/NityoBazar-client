@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   getOrderPaymentStatusMeta,
   getOrderStatusMeta,
+  getPaymentMethodLabel,
   getPaymentStatusMeta,
   ORDER_PAYMENT_STATUS_META,
   ORDER_STATUS_META,
@@ -82,7 +83,8 @@ describe("order status metadata", () => {
   it("labels payment methods", () => {
     expect(PAYMENT_METHOD_LABELS).toEqual({
       cod: "Cash on delivery",
-      sslcommerz: "Online payment (SSLCommerz)",
+      stripe: "Online payment (Stripe)",
     });
+    expect(getPaymentMethodLabel("retired-provider")).toBe("Online payment");
   });
 });

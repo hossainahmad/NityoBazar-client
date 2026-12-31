@@ -22,7 +22,7 @@ import {
   OrderStatusBadge,
   PaymentStatusBadge,
 } from "@/features/orders/components/status-badges";
-import { PAYMENT_METHOD_LABELS } from "@/features/orders/status";
+import { getPaymentMethodLabel } from "@/features/orders/status";
 import { useOrdersList } from "@/features/orders/use-orders";
 import { ApiError } from "@/lib/api";
 import { apiErrorMessage, isApiErrorCode } from "@/lib/auth-errors";
@@ -87,7 +87,7 @@ function OrderGroupCard({
             ) : (
               <OrderPaymentStatusBadge status={primaryPaymentStatus} />
             )}
-            <Badge variant="outline">{PAYMENT_METHOD_LABELS[group.paymentMethod]}</Badge>
+            <Badge variant="outline">{getPaymentMethodLabel(group.paymentMethod)}</Badge>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-muted">
             {group.orders.length} {group.orders.length === 1 ? "store order" : "store orders"} ·{" "}

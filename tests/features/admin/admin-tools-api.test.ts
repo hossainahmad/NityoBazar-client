@@ -54,14 +54,14 @@ describe("admin tool query builders", () => {
         limit: 10,
         q: " TXN-1 ",
         status: "failed",
-        method: "sslcommerz",
+        method: "stripe",
       }),
     );
     expect(params.get("page")).toBe("3");
     expect(params.get("limit")).toBe("10");
     expect(params.get("search")).toBe("TXN-1");
     expect(params.get("status")).toBe("failed");
-    expect(params.get("method")).toBe("sslcommerz");
+    expect(params.get("method")).toBe("stripe");
   });
 });
 

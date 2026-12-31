@@ -16,7 +16,7 @@ NityoBazar connects neighbourhood grocery stores with customers in one marketpla
 
 - **Storefront and catalogue browsing:** branded landing page, shop browser with search/filtering, category, product and store detail pages, responsive header, mobile navigation and footer.
 - **Customer accounts:** registration and login, password reset flow, session handling through the same-origin `/api` proxy, and honest states when optional providers (e.g. Google OAuth) are not configured.
-- **Shopping and checkout:** persistent cart, checkout flow, payment initiation/outcome pages with explicit not-configured handling when the payment gateway is unavailable, and order history/details in the customer dashboard.
+- **Shopping and checkout:** persistent cart, checkout flow with cash on delivery or Stripe Checkout, Stripe payment initiation/outcome pages with explicit not-configured handling when Stripe credentials are unavailable, and order history/details in the customer dashboard.
 - **Customer dashboard:** profile management, order tracking and account views.
 - **Store manager workspace:** assigned-store profile, product creation/editing, inventory updates and order management for store managers.
 - **Administrator workspace (`/admin` and sub-routes):** shared login with role-based redirect, admin-only access gate and role-specific profile links. `/admin` is the overview with platform statistics, recent orders, catalogue health and 7/14/30-day sales/order analytics charts. Dedicated routes provide manager approvals/access (`/admin/managers`), store CRUD with active-manager assignment and dependency-safe deletion (`/admin/stores`), category CRUD (`/admin/categories`), a searchable/filterable transaction ledger (`/admin/transactions`) and administrator profile management (`/admin/profile`). Delete confirmations, slug conflicts, manager assignment rules and `409` dependency conflicts surface honest inline errors.
@@ -166,7 +166,7 @@ Relevant environment variables:
 | `E2E_API_COMMAND` | unset | Command Playwright runs to start the API; when unset, no API process is started or stopped |
 | `E2E_API_CWD` | current directory | Working directory for `E2E_API_COMMAND` |
 
-The server repository's `scripts/e2e-server.mjs` seeds the demo catalogue, an E2E manager (`manager.e2e@nityobazar.test` / `Password1` on `shonali-bazar`) and an E2E administrator (`admin.e2e@nityobazar.test` / `Password1`) into a disposable in-memory MongoDB. External integrations remain explicitly unconfigured — including the Gemini shopping assistant, whose `GEMINI_API_KEY` is blank so the E2E suite verifies the explicit `503 AI_NOT_CONFIGURED` path and UI error state. E2E also raises `AI_RATE_LIMIT_MAX` so functional checks are not throttled.
+The server repository's `scripts/e2e-server.mjs` seeds the demo catalogue, an E2E manager (`manager.e2e@nityobazar.test` / `Password1` on `shonali-bazar`) and an E2E administrator (`admin.e2e@nityobazar.test` / `Password1`) into a disposable in-memory MongoDB. External integrations remain explicitly unconfigured — including Stripe payments (no keys, so the E2E suite verifies the disabled checkout option and `503 PAYMENT_NOT_CONFIGURED` response) and the Gemini shopping assistant, whose `GEMINI_API_KEY` is blank so the E2E suite verifies the explicit `503 AI_NOT_CONFIGURED` path and UI error state. E2E also raises `AI_RATE_LIMIT_MAX` so functional checks are not throttled.
 
 ## Project structure
 

@@ -57,8 +57,8 @@ describe("fetchPaymentStatus", () => {
 
 describe("retryPaymentRequest", () => {
   it("POSTs the payment number to /api/payments/init", async () => {
-    const payment = makePayment({ method: "sslcommerz", provider: "sslcommerz" });
-    const paymentUrl = "https://sandbox.sslcommerz.com/pay/session-1";
+    const payment = makePayment({ method: "stripe", provider: "stripe" });
+    const paymentUrl = "https://checkout.stripe.com/c/pay/cs_test_session";
     const fetchMock = stubFetch((url, init) => {
       if (url === "/api/payments/init" && init.method === "POST") {
         return okEnvelope({ payment, paymentUrl });

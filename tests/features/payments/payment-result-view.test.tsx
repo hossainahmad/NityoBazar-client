@@ -24,11 +24,11 @@ const originalLocation = window.location;
 let assignMock: ReturnType<typeof vi.fn>;
 
 function statusResponse(status: PaymentStatus, overrides: Parameters<typeof makePayment>[0] = {}) {
-  const method = overrides.method ?? "sslcommerz";
+  const method = overrides.method ?? "stripe";
   return {
     payment: makePaymentWithStatus(status, {
       method,
-      provider: method === "sslcommerz" ? "sslcommerz" : "cod",
+      provider: method,
       ...overrides,
     }),
     orders: [makeOrder({ paymentMethod: method })],
@@ -155,8 +155,8 @@ describe("PaymentResultView", () => {
 
   it("keeps a pending online payment actionable and shows the authoritative server status", async () => {
     const payment = makePaymentWithStatus("pending", {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
     });
     stubFetch(() => okEnvelope({ payment, orders: [makeOrder()] }));
     renderWithProviders(<PaymentResultView outcome="fail" paymentNumber="PAY-1" />, {
@@ -178,7 +178,7 @@ describe("PaymentResultView", () => {
     const scope = within(details);
     expect(scope.getByText(payment.paymentNumber)).toBeInTheDocument();
     expect(scope.getByText(formatBDT(payment.amount))).toBeInTheDocument();
-    expect(scope.getByText("Online payment (SSLCommerz)")).toBeInTheDocument();
+    expect(scope.getByText("Online payment (Stripe)")).toBeInTheDocument();
     expect(scope.getByText("Pending")).toBeInTheDocument();
     expect(scope.queryByText("Paid at")).not.toBeInTheDocument();
 
@@ -235,8 +235,8 @@ describe("PaymentResultView", () => {
     async (status, headline, eyebrow) => {
     const paidAt = status === "paid" ? "2026-12-28T09:05:00.000Z" : null;
     const payment = makePaymentWithStatus(status, {
-      method: "sslcommerz",
-      provider: "sslcommerz",
+      method: "stripe",
+      provider: "stripe",
       paidAt,
       failureReason:
         status === "failed" || status === "cancelled" ? "Gateway declined the attempt." : null,
@@ -296,7 +296,7 @@ describe("PaymentResultView", () => {
 
   it("retries a pending payment and redirects to the gateway", async () => {
     const user = userEvent.setup();
-    const paymentUrl = "https://sandbox.sslcommerz.com/pay/session-1";
+    const paymentUrl = "https://checkout.stripe.com/c/pay/cs_test_session";
     const fetchMock = stubFetch((url, init) => {
       if (url === "/api/payments/PAY-1/status" && init.method === "GET") {
         return okEnvelope(statusResponse("pending"));
@@ -331,7 +331,7 @@ describe("PaymentResultView", () => {
       if (url === "/api/payments/PAY-1/status" && init.method === "GET") {
         return okEnvelope(statusResponse("pending"));
       }
-      return errorEnvelope(503, "PAYMENT_NOT_CONFIGURED", "SSLCommerz not configured.");
+      return errorEnvelope(503, "PAYMENT_NOT_CONFIGURED", "Stripe not configured.");
     });
     renderWithProviders(<PaymentResultView outcome="fail" paymentNumber="PAY-1" />, {
       user: customer,

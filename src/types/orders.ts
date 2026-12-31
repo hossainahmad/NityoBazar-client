@@ -1,7 +1,7 @@
 import type { CartSummary, ResolvedCartGroup } from "@/types/cart";
 import type { PublicPayment } from "@/types/payments";
 
-export type PaymentMethod = "cod" | "sslcommerz";
+export type PaymentMethod = "cod" | "stripe";
 
 export const ORDER_STATUSES = [
   "pending",
@@ -86,7 +86,7 @@ export type CheckoutPreview = {
   paymentMethod: PaymentMethod;
   paymentOptions: {
     cod: true;
-    sslcommerz: boolean;
+    stripe: boolean;
   };
 };
 

@@ -79,11 +79,11 @@ test.describe("Checkout and orders", () => {
 
     await expect(page.getByRole("heading", { level: 2, name: "Payment method" })).toBeVisible();
     await expect(page.getByRole("radio", { name: /^Cash on delivery/ })).toBeChecked();
-    const sslRadio = page.getByRole("radio", { name: /^Online payment \(SSLCommerz\)/ });
-    await expect(sslRadio).toBeDisabled();
-    await expect(page.getByText("Not configured", { exact: true })).toBeVisible();
-    await expect(page.locator("#sslcommerz-unavailable-note")).toHaveText(
-      "Online payment isn't configured on this server yet. Choose cash on delivery to place your order.",
+    const stripeRadio = page.getByRole("radio", { name: /^Online payment \(Stripe\)/ });
+    await expect(stripeRadio).toBeDisabled();
+    await expect(page.getByText("Not configured", { exact: true })).toHaveCount(1);
+    await expect(page.locator("#stripe-unavailable-note")).toHaveText(
+      "Stripe isn't configured on this server yet. Set STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET to enable it.",
     );
     await expect(page.getByRole("button", { name: "Place order · ৳164" })).toBeVisible();
 
@@ -379,25 +379,28 @@ test.describe("Checkout and orders", () => {
 
     const previewResponse = await page.request.post(
       new URL("/api/orders", E2E_BASE_URL).toString(),
-      { data: { mode: "preview", paymentMethod: "sslcommerz", deliveryAddress } },
+      { data: { mode: "preview", paymentMethod: "stripe", deliveryAddress } },
     );
     expect(previewResponse.status(), await previewResponse.text()).toBe(200);
     const previewBody = (await previewResponse.json()) as {
       data: {
         preview: {
           paymentMethod: string;
-          paymentOptions: { cod: boolean; sslcommerz: boolean };
+          paymentOptions: { cod: boolean; stripe: boolean };
           summary: { total: number };
         };
       };
     };
-    expect(previewBody.data.preview.paymentMethod).toBe("sslcommerz");
-    expect(previewBody.data.preview.paymentOptions).toEqual({ cod: true, sslcommerz: false });
+    expect(previewBody.data.preview.paymentMethod).toBe("stripe");
+    expect(previewBody.data.preview.paymentOptions).toEqual({
+      cod: true,
+      stripe: false,
+    });
     expect(previewBody.data.preview.summary.total).toBe(11200);
 
     const placeResponse = await page.request.post(
       new URL("/api/orders", E2E_BASE_URL).toString(),
-      { data: { mode: "place", paymentMethod: "sslcommerz", deliveryAddress } },
+      { data: { mode: "place", paymentMethod: "stripe", deliveryAddress } },
     );
     expect(placeResponse.status()).toBe(503);
     const placeBody = (await placeResponse.json()) as {

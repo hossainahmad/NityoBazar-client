@@ -12,7 +12,7 @@ import { Select } from "@/components/ui/select";
 import { AdminHeader } from "@/features/admin/components/admin-header";
 import { AdminSkeleton } from "@/features/admin/components/admin-skeleton";
 import { useAdminTransactions } from "@/features/admin/use-admin";
-import { PAYMENT_METHOD_LABELS } from "@/features/orders/status";
+import { getPaymentMethodLabel } from "@/features/orders/status";
 import { ApiError } from "@/lib/api";
 import { apiErrorMessage, isApiErrorCode } from "@/lib/auth-errors";
 import { formatBDT, formatDateTime } from "@/lib/format";
@@ -35,7 +35,7 @@ const STATUS_OPTIONS: Array<{ value: AdminTransactionStatusFilter; label: string
 const METHOD_OPTIONS: Array<{ value: AdminTransactionMethodFilter; label: string }> = [
   { value: "all", label: "All methods" },
   { value: "cod", label: "Cash on delivery" },
-  { value: "sslcommerz", label: "Online payment (SSLCommerz)" },
+  { value: "stripe", label: "Online payment (Stripe)" },
 ];
 
 const STATUS_BADGE: Record<
@@ -282,7 +282,7 @@ export function AdminTransactionsView() {
                         </p>
                         <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
                         <Badge variant="outline">
-                          {PAYMENT_METHOD_LABELS[transaction.method]}
+                          {getPaymentMethodLabel(transaction.method)}
                         </Badge>
                       </div>
                       <p className="mt-2 text-sm text-muted">

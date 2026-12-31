@@ -209,7 +209,7 @@ describe("previewCheckoutRequest", () => {
       },
       deliveryAddress: defaultDeliveryAddress,
       paymentMethod: "cod" as const,
-      paymentOptions: { cod: true as const, sslcommerz: false },
+      paymentOptions: { cod: true as const, stripe: false },
     };
     const fetchMock = stubFetch((url, init) => {
       if (url === "/api/orders" && init.method === "POST") {
@@ -263,7 +263,7 @@ describe("placeOrderRequest", () => {
     await expect(
       placeOrderRequest({
         deliveryAddress: defaultDeliveryAddress,
-        paymentMethod: "sslcommerz",
+        paymentMethod: "stripe",
       }),
     ).resolves.toEqual({
       orders: [order],
@@ -274,7 +274,7 @@ describe("placeOrderRequest", () => {
     expect(requestBody(init)).toEqual({
       mode: "place",
       deliveryAddress: defaultDeliveryAddress,
-      paymentMethod: "sslcommerz",
+      paymentMethod: "stripe",
     });
   });
 
@@ -313,7 +313,7 @@ describe("placeOrderRequest", () => {
     stubFetch(() => errorEnvelope(502, "PAYMENT_INIT_FAILED", "Gateway init failed."));
 
     await expect(
-      placeOrderRequest({ deliveryAddress: defaultDeliveryAddress, paymentMethod: "sslcommerz" }),
+      placeOrderRequest({ deliveryAddress: defaultDeliveryAddress, paymentMethod: "stripe" }),
     ).rejects.toMatchObject({ status: 502, code: "PAYMENT_INIT_FAILED" });
   });
 });

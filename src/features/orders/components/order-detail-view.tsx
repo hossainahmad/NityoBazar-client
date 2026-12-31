@@ -33,8 +33,8 @@ import {
   PaymentStatusBadge,
 } from "@/features/orders/components/status-badges";
 import {
+  getPaymentMethodLabel,
   getOrderStatusMeta,
-  PAYMENT_METHOD_LABELS,
 } from "@/features/orders/status";
 import { useOrderDetail } from "@/features/orders/use-orders";
 import { useRetryPayment } from "@/features/payments/use-payments";
@@ -179,7 +179,7 @@ export function OrderDetailView({
           ? "Your order was recorded, but the online payment failed. Follow the payment section below or cancel the order."
           : "Your order is reserved. Complete your online payment using the payment section below to confirm it.";
   const placedTone =
-    order.paymentMethod === "sslcommerz" && order.paymentStatus === "failed"
+    order.paymentMethod !== "cod" && order.paymentStatus === "failed"
       ? "warning"
       : "success";
 
@@ -215,7 +215,7 @@ export function OrderDetailView({
           <h1 className="mt-2 break-all text-title text-forest">{order.orderNumber}</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Placed {formatDateTime(order.createdAt)} ·{" "}
-            {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+            {getPaymentMethodLabel(order.paymentMethod)}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <OrderStatusBadge status={order.status} />
@@ -255,7 +255,7 @@ export function OrderDetailView({
             orderId={order.id}
             orderNumber={order.orderNumber}
             scopeNote={
-              order.paymentMethod === "sslcommerz"
+              order.paymentMethod !== "cod"
                 ? "Any pending online payment for this checkout is cancelled together with the order."
                 : "If your checkout included orders from other stores, those are cancelled together too."
             }
@@ -465,7 +465,7 @@ export function OrderDetailView({
                 ) : (
                   <CreditCard className="size-4" aria-hidden="true" />
                 )}
-                {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+                {getPaymentMethodLabel(order.paymentMethod)}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <OrderPaymentStatusBadge status={order.paymentStatus} />
@@ -506,7 +506,7 @@ export function OrderDetailView({
                   </p>
                 ) : null}
 
-                {payment.method === "sslcommerz" && payment.status === "pending" ? (
+                {payment.method !== "cod" && payment.status === "pending" ? (
                   <div className="mt-4 space-y-2">
                     {retryError ? (
                       <FormAlert
@@ -528,8 +528,8 @@ export function OrderDetailView({
                       Complete payment
                     </Button>
                     <p className="text-xs leading-relaxed text-muted">
-                      You&apos;ll be redirected to SSLCommerz. Your order is confirmed only after
-                      the server verifies the payment.
+                      You&apos;ll be redirected to Stripe Checkout. Your order is confirmed only
+                      after the server verifies the payment.
                     </p>
                   </div>
                 ) : null}

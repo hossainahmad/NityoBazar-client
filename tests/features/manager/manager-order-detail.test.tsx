@@ -412,7 +412,7 @@ describe("ManagerOrderDetail", () => {
     detailHandler({
       order: makeManagerOrder({
         status: "pending",
-        paymentMethod: "sslcommerz",
+        paymentMethod: "stripe",
         paymentStatus: "paid",
       }),
     });
@@ -432,7 +432,7 @@ describe("ManagerOrderDetail", () => {
     detailHandler({
       order: makeManagerOrder({
         status: "pending",
-        paymentMethod: "sslcommerz",
+        paymentMethod: "stripe",
         paymentStatus: "unpaid",
       }),
     });
@@ -581,7 +581,7 @@ describe("ManagerOrderDetail", () => {
       },
       {
         paymentStatus: "unpaid",
-        text: "Online payment hasn't been completed yet. Payment status is confirmed by the server after SSLCommerz verification.",
+        text: "Online payment hasn't been completed yet. Payment status is confirmed by the server after it verifies the Stripe webhook.",
       },
       {
         paymentStatus: "failed",
@@ -593,7 +593,7 @@ describe("ManagerOrderDetail", () => {
       detailHandler({
         order: makeManagerOrder({
           status: paymentStatus === "refund_pending" ? "cancelled" : "pending",
-          paymentMethod: "sslcommerz",
+          paymentMethod: "stripe",
           paymentStatus,
         }),
       });

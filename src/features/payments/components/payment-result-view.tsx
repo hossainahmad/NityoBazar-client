@@ -20,7 +20,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { FormAlert } from "@/components/shared/form-alert";
 import { Button } from "@/components/ui/button";
 import { PaymentStatusBadge, OrderStatusBadge } from "@/features/orders/components/status-badges";
-import { PAYMENT_METHOD_LABELS } from "@/features/orders/status";
+import { getPaymentMethodLabel } from "@/features/orders/status";
 import { usePaymentStatus, useRetryPayment } from "@/features/payments/use-payments";
 import { ApiError } from "@/lib/api";
 import { apiErrorMessage, isApiErrorCode } from "@/lib/auth-errors";
@@ -289,7 +289,7 @@ export function PaymentResultView({ outcome, paymentNumber }: PaymentResultViewP
                 Payment method
               </dt>
               <dd className="mt-1 font-semibold text-forest">
-                {PAYMENT_METHOD_LABELS[payment.method]}
+                {getPaymentMethodLabel(payment.method)}
               </dd>
             </div>
             <div>

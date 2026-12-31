@@ -22,7 +22,7 @@ import {
   OrderPaymentStatusBadge,
   OrderStatusBadge,
 } from "@/features/orders/components/status-badges";
-import { getOrderStatusMeta, PAYMENT_METHOD_LABELS } from "@/features/orders/status";
+import { getOrderStatusMeta, getPaymentMethodLabel } from "@/features/orders/status";
 import { useManagerOrders } from "@/features/manager/use-manager";
 import { ApiError } from "@/lib/api";
 import { apiErrorMessage, isApiErrorCode } from "@/lib/auth-errors";
@@ -78,7 +78,7 @@ function OrderCard({ order }: { order: ManagerOrder }) {
             </h2>
             <OrderStatusBadge status={order.status} />
             <OrderPaymentStatusBadge status={order.paymentStatus} />
-            <Badge variant="outline">{PAYMENT_METHOD_LABELS[order.paymentMethod]}</Badge>
+            <Badge variant="outline">{getPaymentMethodLabel(order.paymentMethod)}</Badge>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-muted">
             Placed {formatDateTime(order.createdAt)} · {order.items.length}{" "}

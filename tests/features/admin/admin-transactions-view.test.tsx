@@ -43,7 +43,7 @@ describe("AdminTransactionsView", () => {
       orderNumbers: ["NB-20261229-0002", "NB-20261229-0003"],
       customer: { id: "user-2", name: "Rina Buyer", email: "" },
       amount: 25500,
-      method: "sslcommerz",
+      method: "stripe",
       status: "failed",
       providerStatus: "FAILED",
       occurredAt: "2026-12-29T12:00:00.000Z",
@@ -79,7 +79,7 @@ describe("AdminTransactionsView", () => {
 
     const onlineRow = screen.getByText("TXN-20261229-0002").closest("li")!;
     expect(within(onlineRow).getByText("Failed")).toBeInTheDocument();
-    expect(within(onlineRow).getByText("Online payment (SSLCommerz)")).toBeInTheDocument();
+    expect(within(onlineRow).getByText("Online payment (Stripe)")).toBeInTheDocument();
     expect(within(onlineRow).getByText("Rina Buyer")).toBeInTheDocument();
     expect(
       within(onlineRow).getByText(
@@ -136,10 +136,10 @@ describe("AdminTransactionsView", () => {
       );
     });
 
-    await user.selectOptions(screen.getByLabelText("Method"), "sslcommerz");
+    await user.selectOptions(screen.getByLabelText("Method"), "stripe");
     await waitFor(() => {
       expect(urls[urls.length - 1]).toBe(
-        "/api/admin/transactions?page=1&limit=10&search=TXN-1&status=failed&method=sslcommerz",
+        "/api/admin/transactions?page=1&limit=10&search=TXN-1&status=failed&method=stripe",
       );
     });
 

@@ -44,7 +44,7 @@ describe("ManagerOrdersList", () => {
       orderNumber: "NB-20261228-0001",
       status: "confirmed",
       paymentStatus: "paid",
-      paymentMethod: "sslcommerz",
+      paymentMethod: "stripe",
       total: 16400,
       items: [makeOrderItem(), makeOrderItem({ productId: "product-2", name: "Organic Honey" })],
       customer: makeManagerOrderCustomer({
@@ -81,7 +81,7 @@ describe("ManagerOrdersList", () => {
     const firstScope = within(firstCard);
     expect(firstScope.getByText("Confirmed")).toBeInTheDocument();
     expect(firstScope.getByText("Paid")).toBeInTheDocument();
-    expect(firstScope.getByText("Online payment (SSLCommerz)")).toBeInTheDocument();
+    expect(firstScope.getByText("Online payment (Stripe)")).toBeInTheDocument();
     expect(firstScope.getByText(/Placed .* · 2 items/)).toBeInTheDocument();
     expect(firstScope.getByText("Ayesha Rahman")).toBeInTheDocument();
     expect(firstScope.getByText("ayesha@example.com")).toBeInTheDocument();

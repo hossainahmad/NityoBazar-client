@@ -250,7 +250,7 @@ describe("CheckoutView", () => {
     ).toBe(false);
   });
 
-  it("submits a preview, shows server totals and disabled online payment when SSLCommerz is not configured", async () => {
+  it("submits a preview and shows Stripe as unavailable until configured", async () => {
     const user = userEvent.setup();
     let previewBody: Record<string, unknown> | null = null;
     const fetchMock = stubFetch(
@@ -325,15 +325,15 @@ describe("CheckoutView", () => {
     expect(within(addressSection).getByText("Dhaka")).toBeInTheDocument();
 
     const codRadio = screen.getByRole("radio", { name: /Cash on delivery/ });
-    const onlineRadio = screen.getByRole("radio", { name: /Online payment \(SSLCommerz\)/ });
+    const stripeRadio = screen.getByRole("radio", { name: /Online payment \(Stripe\)/ });
     expect(codRadio).toBeChecked();
-    expect(onlineRadio).toBeDisabled();
-    const onlineLabel = onlineRadio.closest("label");
-    expect(onlineLabel).not.toBeNull();
-    expect(within(onlineLabel as HTMLElement).getByText("Not configured")).toBeInTheDocument();
+    expect(stripeRadio).toBeDisabled();
+    const stripeLabel = stripeRadio.closest("label");
+    expect(stripeLabel).not.toBeNull();
+    expect(within(stripeLabel as HTMLElement).getByText("Not configured")).toBeInTheDocument();
     expect(
-      within(onlineLabel as HTMLElement).getByText(
-        "Online payment isn't configured on this server yet. Choose cash on delivery to place your order.",
+      within(stripeLabel as HTMLElement).getByText(
+        "Stripe isn't configured on this server yet. Set STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET to enable it.",
       ),
     ).toBeInTheDocument();
 
@@ -430,10 +430,10 @@ describe("CheckoutView", () => {
     expect(assignMock).not.toHaveBeenCalled();
   });
 
-  it("enables online payment when configured and redirects to the gateway", async () => {
+  it("enables Stripe when configured and redirects to Stripe Checkout", async () => {
     const user = userEvent.setup();
     const bodies: Array<Record<string, unknown>> = [];
-    const paymentUrl = "https://sandbox.sslcommerz.com/gwprocess/v4/payment.php?sessionkey=abc";
+    const paymentUrl = "https://checkout.stripe.com/c/pay/cs_test_checkout";
     stubFetch(
       checkoutHandler({
         onOrders: (body) => {
@@ -441,13 +441,13 @@ describe("CheckoutView", () => {
           if (body.mode === "preview") {
             return okEnvelope({
               preview: makeCheckoutPreview({
-                paymentOptions: { cod: true, sslcommerz: true },
+                paymentOptions: { cod: true, stripe: true },
               }),
             });
           }
           return okEnvelope({
-            orders: [makeOrder({ paymentMethod: "sslcommerz" })],
-            payment: makePayment({ method: "sslcommerz", provider: "sslcommerz" }),
+            orders: [makeOrder({ paymentMethod: "stripe" })],
+            payment: makePayment({ method: "stripe", provider: "stripe" }),
             paymentUrl,
           });
         },
@@ -464,21 +464,22 @@ describe("CheckoutView", () => {
     await user.click(screen.getByRole("button", { name: "Continue to review" }));
     await screen.findByRole("heading", { name: "Items in this order" });
 
-    const onlineRadio = screen.getByRole("radio", { name: /Online payment \(SSLCommerz\)/ });
-    expect(onlineRadio).toBeEnabled();
-    expect(screen.queryByText("Not configured")).not.toBeInTheDocument();
-    await user.click(onlineRadio);
-    expect(onlineRadio).toBeChecked();
+    const stripeRadio = screen.getByRole("radio", { name: /Online payment \(Stripe\)/ });
+    const stripeLabel = stripeRadio.closest("label");
+    expect(stripeRadio).toBeEnabled();
+    expect(stripeLabel).not.toBeNull();
+    expect(within(stripeLabel as HTMLElement).queryByText("Not configured")).not.toBeInTheDocument();
+    await user.click(stripeRadio);
+    expect(stripeRadio).toBeChecked();
     expect(
-      screen.getByText(/You'll be redirected to SSLCommerz to pay securely/),
+      screen.getByText(/You'll be redirected to Stripe Checkout to pay securely/),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Place order · ৳164" }));
-
     await waitFor(() => {
       expect(assignMock).toHaveBeenCalledWith(paymentUrl);
     });
-    expect(bodies[1]).toMatchObject({ mode: "place", paymentMethod: "sslcommerz" });
+    expect(bodies[1]).toMatchObject({ mode: "place", paymentMethod: "stripe" });
     expect(toast.success).toHaveBeenCalledWith("Order placed successfully.");
     expect(nav.replace).not.toHaveBeenCalled();
   });
@@ -581,12 +582,12 @@ describe("CheckoutView", () => {
           if (body.mode === "preview") {
             return okEnvelope({
               preview: makeCheckoutPreview({
-                paymentOptions: { cod: true, sslcommerz: true },
+                paymentOptions: { cod: true, stripe: true },
               }),
             });
           }
           if (failure === "not-configured") {
-            return errorEnvelope(503, "PAYMENT_NOT_CONFIGURED", "SSLCommerz not configured.");
+            return errorEnvelope(503, "PAYMENT_NOT_CONFIGURED", "Stripe not configured.");
           }
           return errorEnvelope(502, "PAYMENT_INIT_FAILED", "Gateway init failed.");
         },
@@ -602,7 +603,7 @@ describe("CheckoutView", () => {
     await user.click(screen.getByRole("button", { name: "Continue to review" }));
     await screen.findByRole("heading", { name: "Items in this order" });
 
-    await user.click(screen.getByRole("radio", { name: /Online payment \(SSLCommerz\)/ }));
+    await user.click(screen.getByRole("radio", { name: /Online payment \(Stripe\)/ }));
     await user.click(screen.getByRole("button", { name: "Place order · ৳164" }));
 
     const alert = await screen.findByRole("alert");
