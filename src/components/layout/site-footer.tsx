@@ -32,20 +32,7 @@ const linkClass =
 /** Public site footer: brand story, navigation, customer care and legal line. */
 export function SiteFooter() {
   return (
-    <footer className="relative mt-auto overflow-hidden bg-forest-deep text-cream">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full border border-cream/10"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-12 size-48 rounded-full border border-cream/10"
-      />
-      <div
-        aria-hidden="true"
-        className="surface-dots-light pointer-events-none absolute bottom-10 left-6 hidden h-32 w-40 opacity-60 lg:block"
-      />
-
+    <footer className="relative mt-auto overflow-hidden border-t-2 border-gold/70 bg-forest-deep text-cream">
       <div className="container-page relative">
         <div className="grid gap-12 border-b border-cream/10 py-16 lg:grid-cols-[1.4fr_0.6fr_1fr] lg:gap-16 lg:py-20">
           {/* Brand */}
@@ -53,7 +40,7 @@ export function SiteFooter() {
             <Link
               href="/"
               aria-label="NityoBazar home"
-              className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-forest-deep"
+              className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-forest-deep"
             >
               <Logo variant="light" className="h-12 w-auto" />
             </Link>
@@ -69,7 +56,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-cream/15 bg-cream/5 text-cream transition-colors hover:border-gold hover:bg-gold hover:text-forest-deep focus-visible:outline-gold"
+                    className="inline-flex size-10 items-center justify-center rounded-sm border border-cream/20 text-cream transition-colors hover:border-gold hover:bg-gold hover:text-forest-deep focus-visible:outline-gold"
                   >
                     <Icon className="size-4" />
                   </a>
@@ -129,7 +116,7 @@ export function SiteFooter() {
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>Cash on Delivery</span>
             <span aria-hidden="true">·</span>
-            <span>SSLCommerz secure payments</span>
+            <span>Stripe secure payments</span>
             <span aria-hidden="true">·</span>
             <span>Made in Bangladesh</span>
           </p>

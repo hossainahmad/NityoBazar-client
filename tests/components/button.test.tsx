@@ -11,7 +11,7 @@ describe("Button", () => {
 
     expect(button).toHaveAttribute("type", "button");
     expect(button).not.toBeDisabled();
-    expect(button).toHaveClass("bg-forest", "text-cream", "h-11", "rounded-xl");
+    expect(button).toHaveClass("bg-forest", "text-cream", "h-11", "rounded-md");
   });
 
   it("applies variant and size classes", () => {

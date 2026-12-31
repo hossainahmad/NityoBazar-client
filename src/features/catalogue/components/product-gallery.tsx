@@ -21,31 +21,33 @@ export function ProductGallery({ images, name, className }: ProductGalleryProps)
 
   return (
     <div className={className}>
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-line bg-cream-deep shadow-soft sm:aspect-[4/3]">
-        {activeImage ? (
-          <Image
-            key={activeImage}
-            src={activeImage}
-            alt={name}
-            fill
-            unoptimized
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <div
-            role="img"
-            aria-label={`${name} — no photo available`}
-            className="flex h-full w-full flex-col items-center justify-center gap-3 text-muted"
-          >
-            <ImageOff className="size-10" aria-hidden="true" />
-            <span className="text-sm font-medium">No photo available</span>
-          </div>
-        )}
+      <div className="rounded-md border border-forest/15 bg-paper p-2 sm:p-3">
+        <div className="relative aspect-square overflow-hidden rounded-sm border border-line bg-cream-deep sm:aspect-[4/3]">
+          {activeImage ? (
+            <Image
+              key={activeImage}
+              src={activeImage}
+              alt={name}
+              fill
+              unoptimized
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={`${name} — no photo available`}
+              className="flex h-full w-full flex-col items-center justify-center gap-3 text-muted"
+            >
+              <ImageOff className="size-10" aria-hidden="true" />
+              <span className="text-sm font-medium">No photo available</span>
+            </div>
+          )}
+        </div>
       </div>
 
       {validImages.length > 1 ? (
-        <ul role="list" aria-label="Product images" className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
+        <ul role="list" aria-label="Product images" className="mt-3 grid grid-cols-4 gap-2.5 sm:grid-cols-5">
           {validImages.map((image, index) => {
             const isActive = index === activeIndex;
             return (
@@ -56,9 +58,9 @@ export function ProductGallery({ images, name, className }: ProductGalleryProps)
                   aria-label={`Show image ${index + 1} of ${validImages.length}`}
                   aria-pressed={isActive}
                   className={cn(
-                    "relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-paper transition-[border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
+                    "relative block aspect-square w-full overflow-hidden rounded-sm border-2 bg-paper transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
                     isActive
-                      ? "border-forest ring-2 ring-gold/70"
+                      ? "border-forest ring-1 ring-gold/70"
                       : "border-line hover:border-forest/40",
                   )}
                 >

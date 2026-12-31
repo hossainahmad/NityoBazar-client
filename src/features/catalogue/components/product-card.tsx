@@ -63,12 +63,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
     <article
       data-product-card={product.slug}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-soft",
-        "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-forest/20 hover:shadow-lift",
+        "group relative flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper",
+        "transition-colors duration-200 hover:border-forest/45",
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-cream-deep">
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-cream-deep">
         {image ? (
           <Image
             src={image}
@@ -76,7 +76,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
             fill
             unoptimized
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 50vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-forest/35">
@@ -86,36 +86,38 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
         <div className="absolute inset-x-3 top-3 flex flex-wrap items-start gap-1.5">
           {hasDiscount ? (
-            <Badge variant="gold" className="shadow-soft">
+            <Badge variant="gold" className="border-gold-deep/30 bg-gold text-forest-deep">
               -{product.discountPercent}%
             </Badge>
           ) : null}
           {!available ? (
-            <Badge variant="danger" className="bg-paper/95 shadow-soft">
+            <Badge variant="danger" className="bg-paper">
               Out of stock
             </Badge>
           ) : null}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-overline uppercase text-gold-deep">{product.category.name}</p>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-gold-deep">
+          {product.category.name}
+        </p>
 
-        <h3 className="text-base font-bold leading-snug tracking-[-0.015em] text-forest">
+        <h3 className="mt-1.5 font-display text-[1.2rem] font-bold leading-snug tracking-[-0.01em] text-forest">
           <Link
             href={productPath}
-            className="rounded-sm after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
+            className="rounded-sm after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
           >
             {product.name}
           </Link>
         </h3>
 
-        <p className="flex items-center gap-1.5 text-xs font-medium text-muted">
+        <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-muted">
           <Store className="size-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">{product.store.name}</span>
         </p>
 
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span className="text-lg font-extrabold tracking-[-0.02em] text-forest">
             {formatBDT(product.effectivePrice)}
           </span>
@@ -127,8 +129,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-xs">
-          <span className="rounded-full bg-cream-deep/70 px-2.5 py-1 font-semibold text-muted">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-xs">
+          <span className="border border-line px-2 py-0.5 font-semibold uppercase tracking-[0.04em] text-muted">
             {product.unit}
           </span>
           <span

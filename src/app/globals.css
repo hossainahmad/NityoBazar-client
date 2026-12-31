@@ -41,23 +41,24 @@
 
   /* Typography */
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
-  --text-display: clamp(2.6rem, 6.1vw, 4.85rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.04em;
+  --text-display: clamp(2.7rem, 6vw, 5.15rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
   --text-display--font-weight: 800;
 
-  --text-title: clamp(2rem, 4vw, 3.15rem);
-  --text-title--line-height: 1.07;
-  --text-title--letter-spacing: -0.035em;
+  --text-title: clamp(2rem, 4vw, 3.3rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
   --text-title--font-weight: 800;
 
-  --text-heading: clamp(1.4rem, 2.2vw, 1.85rem);
-  --text-heading--line-height: 1.16;
-  --text-heading--letter-spacing: -0.025em;
+  --text-heading: clamp(1.4rem, 2.2vw, 1.9rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.02em;
   --text-heading--font-weight: 700;
 
-  --text-overline: 0.75rem;
+  --text-overline: 0.6875rem;
   --text-overline--line-height: 1;
   --text-overline--letter-spacing: 0.16em;
   --text-overline--font-weight: 700;
@@ -140,8 +141,15 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
+  /* Display headings use the editorial serif; body and UI stay sans. */
+  .text-display,
+  .text-title,
+  .text-heading {
+    font-family: var(--font-display);
+  }
+
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:h-11 focus:items-center focus:rounded-xl focus:bg-forest focus:px-5 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lift focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream;
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:h-11 focus:items-center focus:rounded-md focus:bg-forest focus:px-5 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lift focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream;
   }
 
   /* Subtle dotted texture for editorial brand surfaces (not a gradient wash). */

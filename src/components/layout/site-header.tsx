@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Sparkles } from "lucide-react";
+import { Leaf, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -34,9 +34,9 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-forest-deep text-cream">
+      <div className="border-b border-forest-deep bg-forest-deep text-cream">
         <div className="container-page flex min-h-9 items-center justify-center gap-2 py-2 text-center">
-          <Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+          <Leaf className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
           <p className="text-xs font-medium tracking-[0.01em]">
             <span className="sm:hidden">
               Free delivery on store orders over {formatBDT(siteConfig.delivery.freeThreshold)}
@@ -49,13 +49,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-forest/10 bg-cream/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-forest/15 bg-cream/95 backdrop-blur-sm">
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
           <div className="flex items-center gap-8 lg:gap-10">
             <Link
               href="/"
               aria-label="NityoBazar home"
-              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+              className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
             >
               <Logo variant="full" className="h-10 w-auto sm:h-11" preload />
             </Link>
@@ -69,7 +69,7 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                      "relative rounded-sm px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
                       active ? "text-forest" : "text-muted hover:text-forest",
                     )}
                   >
@@ -77,7 +77,7 @@ export function SiteHeader() {
                     {active ? (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-3.5 -bottom-[1.15rem] h-0.5 rounded-full bg-gold"
+                        className="absolute inset-x-3.5 -bottom-[1.15rem] h-0.5 bg-gold"
                       />
                     ) : null}
                   </Link>
@@ -91,8 +91,8 @@ export function SiteHeader() {
 
             {status === "loading" ? (
               <div className="hidden items-center gap-2 md:flex" aria-hidden="true">
-                <Skeleton className="h-10 w-20 rounded-xl" />
-                <Skeleton className="h-10 w-32 rounded-xl" />
+                <Skeleton className="h-10 w-20 rounded-md" />
+                <Skeleton className="h-10 w-32 rounded-md" />
               </div>
             ) : user ? (
               <div className="hidden md:block">
@@ -115,7 +115,7 @@ export function SiteHeader() {
               aria-label="Open navigation menu"
               aria-haspopup="dialog"
               aria-expanded={mobileOpen}
-              className="inline-flex size-11 items-center justify-center rounded-xl text-forest transition-colors hover:bg-forest/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-md text-forest transition-colors hover:bg-forest/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:hidden"
             >
               <Menu className="size-5.5" aria-hidden="true" />
             </button>

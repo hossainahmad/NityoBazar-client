@@ -19,12 +19,12 @@ export function StoreCard({ store, className }: StoreCardProps) {
     <article
       data-store-card={store.slug}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-soft",
-        "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-forest/20 hover:shadow-lift",
+        "group relative flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper",
+        "transition-colors duration-200 hover:border-forest/45",
         className,
       )}
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-forest-deep">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-forest-deep">
         {store.coverUrl ? (
           <Image
             src={store.coverUrl}
@@ -32,7 +32,7 @@ export function StoreCard({ store, className }: StoreCardProps) {
             fill
             unoptimized
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div aria-hidden="true" className="surface-dots-light absolute inset-0 opacity-70" />
@@ -43,17 +43,17 @@ export function StoreCard({ store, className }: StoreCardProps) {
         />
         <span
           aria-hidden="true"
-          className="absolute left-4 top-4 flex size-11 items-center justify-center rounded-xl bg-gold text-base font-extrabold text-forest-deep shadow-soft ring-2 ring-paper/70"
+          className="absolute left-4 top-4 flex size-11 items-center justify-center rounded-sm border border-gold-deep/40 bg-gold font-display text-lg font-extrabold text-forest-deep"
         >
           {initial}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-2.5 p-5">
-        <h3 className="text-lg font-bold leading-snug tracking-[-0.02em] text-forest">
+        <h3 className="font-display text-xl font-bold leading-snug tracking-[-0.01em] text-forest">
           <Link
             href={getStorePath(store.slug)}
-            className="rounded-sm after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
+            className="rounded-sm after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
           >
             {store.name}
           </Link>
@@ -70,22 +70,28 @@ export function StoreCard({ store, className }: StoreCardProps) {
 
         <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
           <div>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-muted">
+            <dt className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-muted">
               Products
             </dt>
-            <dd className="mt-0.5 text-base font-extrabold text-forest">{store.productCount}</dd>
+            <dd className="mt-1 font-display text-lg font-bold leading-none text-forest">
+              {store.productCount}
+            </dd>
           </div>
           <div>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-muted">
+            <dt className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-muted">
               In stock
             </dt>
-            <dd className="mt-0.5 text-base font-extrabold text-forest">{store.inStockCount}</dd>
+            <dd className="mt-1 font-display text-lg font-bold leading-none text-forest">
+              {store.inStockCount}
+            </dd>
           </div>
           <div>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-muted">
+            <dt className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-muted">
               Aisles
             </dt>
-            <dd className="mt-0.5 text-base font-extrabold text-forest">{store.categoryCount}</dd>
+            <dd className="mt-1 font-display text-lg font-bold leading-none text-forest">
+              {store.categoryCount}
+            </dd>
           </div>
         </dl>
 

@@ -137,25 +137,25 @@ export function PurchasePanel({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-paper p-5 shadow-soft sm:p-6",
+        "rounded-md border border-forest/20 border-t-2 border-t-forest bg-paper p-5 sm:p-6",
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
         <div>
           <label
             htmlFor="purchase-quantity"
-            className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted"
+            className="block text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted"
           >
             Quantity
           </label>
-          <div className="mt-2 inline-flex items-center overflow-hidden rounded-xl border border-line-strong bg-cream/60">
+          <div className="mt-2 inline-flex items-center overflow-hidden rounded-sm border border-forest/30 bg-cream/50">
             <button
               type="button"
               onClick={decrease}
               disabled={controlsDisabled || current <= 1}
               aria-label="Decrease quantity"
-              className="inline-flex size-11 items-center justify-center text-forest transition-colors hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex size-10 items-center justify-center text-forest transition-colors hover:bg-forest hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-forest"
             >
               <Minus className="size-4" aria-hidden="true" />
             </button>
@@ -166,21 +166,21 @@ export function PurchasePanel({
               readOnly
               value={current}
               aria-describedby="purchase-note"
-              className="h-11 w-14 border-x border-line-strong bg-transparent text-center text-base font-bold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-10 w-14 border-x border-forest/30 bg-paper text-center text-base font-bold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
             <button
               type="button"
               onClick={increase}
               disabled={controlsDisabled || current >= maxQuantity}
               aria-label="Increase quantity"
-              className="inline-flex size-11 items-center justify-center text-forest transition-colors hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex size-10 items-center justify-center text-forest transition-colors hover:bg-forest hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-forest"
             >
               <Plus className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <p className="text-xs leading-relaxed text-muted sm:mt-6">
+        <p className="text-xs leading-relaxed text-muted sm:mb-1.5">
           <span className="font-semibold text-forest">Sold as:</span> {unit}
           {inStock ? (
             <>

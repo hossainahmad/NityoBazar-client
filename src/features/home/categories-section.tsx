@@ -60,7 +60,7 @@ function CategoryCard({ category }: { category: CategorySummary }) {
   return (
     <Link
       href={href}
-      className="group relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl border border-forest-deep/20 bg-forest-deep p-4 text-cream shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:p-5"
+      className="group relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-md border border-forest-deep/20 bg-forest-deep p-4 text-cream transition-colors hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:p-5"
     >
       {category.imageUrl ? (
         <Image
@@ -69,7 +69,7 @@ function CategoryCard({ category }: { category: CategorySummary }) {
           fill
           unoptimized
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+          className="object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       ) : (
         <span aria-hidden="true" className="surface-dots-light absolute inset-0 opacity-70" />
@@ -79,12 +79,12 @@ function CategoryCard({ category }: { category: CategorySummary }) {
         className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/50 to-forest-deep/10"
       />
 
-      <span className="relative flex size-10 items-center justify-center rounded-xl bg-gold text-forest-deep shadow-soft">
+      <span className="relative flex size-10 items-center justify-center rounded-sm border border-gold/50 bg-gold text-forest-deep">
         <CategoryGlyph icon={category.icon} />
       </span>
 
       <span className="relative block">
-        <span className="block text-base font-bold leading-snug tracking-[-0.015em] text-cream sm:text-lg">
+        <span className="block font-display text-lg font-bold leading-snug tracking-[-0.01em] text-cream sm:text-xl">
           {category.name}
         </span>
         <span className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-cream/80">

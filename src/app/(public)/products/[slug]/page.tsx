@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import {
   AlertTriangle,
   ArrowRight,
-  ChevronRight,
   CircleCheck,
   CircleX,
   Clock,
@@ -111,17 +110,17 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
   const { product, related } = result;
 
   return (
-    <div className="pb-20 pt-8 sm:pb-24 sm:pt-10">
+    <div className="pb-20 pt-6 sm:pb-24 sm:pt-8">
       <div className="container-page">
         <Breadcrumb product={product} />
 
-        <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="mt-7 grid items-start gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14 xl:gap-16">
           <ProductGallery images={product.images} name={product.name} />
 
-          <div className="min-w-0">
+          <div className="min-w-0 lg:pt-1">
             <Link
               href={buildShopHref({ category: product.category.slug })}
-              className="inline-flex items-center gap-1.5 rounded-full border border-forest/10 bg-forest-soft px-3 py-1.5 text-xs font-semibold text-forest transition-colors hover:border-forest/25 hover:bg-leaf-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-forest/25 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-forest transition-colors hover:bg-forest hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <Store className="size-3.5" aria-hidden="true" />
               {product.category.name}
@@ -133,7 +132,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
               <span>Sold by</span>
               <Link
                 href={getStorePath(product.store.slug)}
-                className="rounded-sm font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="rounded-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 {product.store.name}
               </Link>
@@ -142,7 +141,9 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             <PriceBlock product={product} />
             <Availability product={product} />
 
-            <p className="mt-6 text-base leading-relaxed text-muted">{product.description}</p>
+            <p className="mt-6 border-l-2 border-gold pl-4 text-base leading-relaxed text-muted">
+              {product.description}
+            </p>
 
             <PurchasePanel
               productId={product.id}
@@ -159,7 +160,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
         <StoreAndDetails product={product} />
 
         {related.length > 0 ? (
-          <section aria-labelledby="related-heading" className="mt-16 border-t border-line pt-12">
+          <section aria-labelledby="related-heading" className="mt-16 border-t border-line pt-10 sm:mt-20">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <SectionHeading
                 eyebrow="More from this aisle"
@@ -167,10 +168,13 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
                 title="You might also like"
                 description={`Other products in ${product.category.name} from local stores.`}
               />
-              <Button asChild variant="secondary" className="w-fit shrink-0">
+              <Button asChild variant="secondary" className="group w-fit shrink-0">
                 <Link href={buildShopHref({ category: product.category.slug })}>
                   More in {product.category.name}
-                  <ArrowRight aria-hidden="true" />
+                  <ArrowRight
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </Button>
             </div>
@@ -183,43 +187,40 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
 }
 
 function Breadcrumb({ product }: { product: ProductDetail }) {
+  const crumbClass =
+    "rounded-sm font-semibold uppercase tracking-[0.08em] transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.6875rem] text-muted">
         <li>
-          <Link
-            href="/"
-            className="rounded-sm font-medium transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-          >
+          <Link href="/" className={crumbClass}>
             Home
           </Link>
         </li>
-        <li aria-hidden="true">
-          <ChevronRight className="size-3.5 text-muted/60" />
+        <li aria-hidden="true" className="text-muted/40">
+          /
         </li>
         <li>
-          <Link
-            href="/shop"
-            className="rounded-sm font-medium transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-          >
+          <Link href="/shop" className={crumbClass}>
             Shop
           </Link>
         </li>
-        <li aria-hidden="true">
-          <ChevronRight className="size-3.5 text-muted/60" />
+        <li aria-hidden="true" className="text-muted/40">
+          /
         </li>
         <li>
-          <Link
-            href={buildShopHref({ category: product.category.slug })}
-            className="rounded-sm font-medium transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-          >
+          <Link href={buildShopHref({ category: product.category.slug })} className={crumbClass}>
             {product.category.name}
           </Link>
         </li>
-        <li aria-hidden="true">
-          <ChevronRight className="size-3.5 text-muted/60" />
+        <li aria-hidden="true" className="text-muted/40">
+          /
         </li>
-        <li aria-current="page" className="line-clamp-1 max-w-[16rem] font-semibold text-forest sm:max-w-xs">
+        <li
+          aria-current="page"
+          className="line-clamp-1 max-w-[16rem] font-semibold text-forest sm:max-w-xs"
+        >
           {product.name}
         </li>
       </ol>
@@ -231,26 +232,25 @@ function PriceBlock({ product }: { product: ProductDetail }) {
   const hasDiscount = product.discountPercent > 0 && product.discountedPrice !== null;
 
   return (
-    <div className="mt-6">
-      <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
-        <span className="text-3xl font-extrabold tracking-[-0.03em] text-forest sm:text-4xl">
-          {formatBDT(product.effectivePrice)}
-        </span>
-        {hasDiscount ? (
-          <del className="pb-1 text-base font-medium text-muted">
-            <span className="sr-only">Regular price </span>
-            {formatBDT(product.regularPrice)}
-          </del>
-        ) : null}
-        {hasDiscount ? (
-          <Badge variant="gold" className="mb-1.5">
-            Save {product.discountPercent}%
-          </Badge>
-        ) : null}
+    <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-y border-forest/15 py-5">
+      <div>
+        <p className="text-overline uppercase text-muted">Price</p>
+        <div className="mt-1.5 flex flex-wrap items-end gap-x-3 gap-y-1">
+          <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-forest sm:text-5xl">
+            {formatBDT(product.effectivePrice)}
+          </span>
+          {hasDiscount ? (
+            <del className="pb-0.5 text-base font-medium text-muted">
+              <span className="sr-only">Regular price </span>
+              {formatBDT(product.regularPrice)}
+            </del>
+          ) : null}
+        </div>
+        <p className="mt-2.5 text-sm text-muted">
+          Sold as <span className="font-semibold text-forest">{product.unit}</span>
+        </p>
       </div>
-      <p className="mt-1.5 text-sm text-muted">
-        Sold as <span className="font-semibold text-forest">{product.unit}</span>
-      </p>
+      {hasDiscount ? <Badge variant="gold">Save {product.discountPercent}%</Badge> : null}
     </div>
   );
 }
@@ -305,45 +305,46 @@ function StoreAndDetails({ product }: { product: ProductDetail }) {
   return (
     <section
       aria-labelledby="product-store-heading"
-      className="mt-14 overflow-hidden rounded-3xl border border-line bg-paper shadow-soft"
+      className="mt-16 border-t-2 border-forest pt-10 sm:mt-20"
     >
-      <div className="p-6 sm:p-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-overline uppercase text-gold-deep">Sold by</p>
-            <h2 id="product-store-heading" className="mt-2 text-heading text-forest">
-              {store.name}
-            </h2>
-            {store.description ? (
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                {store.description}
-              </p>
+      <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <div className="max-w-2xl">
+          <p className="flex items-center gap-2.5 text-overline uppercase text-gold-deep">
+            <span aria-hidden="true" className="h-px w-5 bg-gold-deep" />
+            Sold by
+          </p>
+          <h2 id="product-store-heading" className="mt-3 text-heading text-forest">
+            {store.name}
+          </h2>
+          {store.description ? (
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              {store.description}
+            </p>
+          ) : null}
+
+          <ul className="mt-6 grid gap-3 border-t border-line pt-5 text-sm text-muted sm:grid-cols-2">
+            <li className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+              <span>{store.address}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Phone className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+              <a
+                href={telHref}
+                className="rounded-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                {store.phone}
+              </a>
+            </li>
+            {store.openingHours ? (
+              <li className="flex items-start gap-2.5 sm:col-span-2">
+                <Clock className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+                <span>{store.openingHours}</span>
+              </li>
             ) : null}
+          </ul>
 
-            <ul className="mt-5 grid gap-2.5 text-sm text-muted sm:grid-cols-2">
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
-                <span>{store.address}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
-                <a
-                  href={telHref}
-                  className="rounded-sm font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  {store.phone}
-                </a>
-              </li>
-              {store.openingHours ? (
-                <li className="flex items-start gap-2 sm:col-span-2">
-                  <Clock className="mt-0.5 size-4 shrink-0 text-leaf-deep" aria-hidden="true" />
-                  <span>{store.openingHours}</span>
-                </li>
-              ) : null}
-            </ul>
-          </div>
-
-          <Button asChild variant="secondary" className="group w-fit shrink-0">
+          <Button asChild variant="secondary" className="group mt-6 w-fit shrink-0">
             <Link href={getStorePath(store.slug)}>
               Visit store
               <ArrowRight
@@ -353,30 +354,35 @@ function StoreAndDetails({ product }: { product: ProductDetail }) {
             </Link>
           </Button>
         </div>
-      </div>
 
-      <div className="border-t border-line bg-cream/50 px-6 py-6 sm:px-8">
-        <h3 className="sr-only">Product details</h3>
-        <dl className="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Category</dt>
-            <dd className="mt-1 font-semibold text-forest">{product.category.name}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Unit</dt>
-            <dd className="mt-1 font-semibold text-forest">{product.unit}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Store</dt>
-            <dd className="mt-1 font-semibold text-forest">{store.name}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
-              Availability
-            </dt>
-            <dd className="mt-1 font-semibold text-forest">{availabilityText}</dd>
-          </div>
-        </dl>
+        <div>
+          <p className="flex items-center gap-2.5 text-overline uppercase text-gold-deep">
+            <span aria-hidden="true" className="h-px w-5 bg-gold-deep" />
+            Product facts
+          </p>
+          <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                Category
+              </dt>
+              <dd className="text-right font-semibold text-forest">{product.category.name}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Unit</dt>
+              <dd className="text-right font-semibold text-forest">{product.unit}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Store</dt>
+              <dd className="text-right font-semibold text-forest">{store.name}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                Availability
+              </dt>
+              <dd className="text-right font-semibold text-forest">{availabilityText}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
   );

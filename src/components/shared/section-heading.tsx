@@ -35,7 +35,14 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className={cn("text-overline uppercase", isDark ? "text-gold" : "text-gold-deep")}>
+        <p
+          className={cn(
+            "flex items-center gap-2.5 text-overline uppercase",
+            align === "center" && "justify-center",
+            isDark ? "text-gold" : "text-gold-deep",
+          )}
+        >
+          <span aria-hidden="true" className="h-px w-5 bg-current opacity-70" />
           {eyebrow}
         </p>
       ) : null}

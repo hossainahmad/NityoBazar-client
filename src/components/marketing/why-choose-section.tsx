@@ -32,7 +32,7 @@ const benefits: readonly Benefit[] = [
     icon: ShieldCheck,
     title: "Secure payments",
     description:
-      "Pay with cash on delivery or SSLCommerz. Every total is recalculated on our servers before you confirm, so what you see is what you pay.",
+      "Pay with cash on delivery or Stripe. Every total is recalculated on our servers before you confirm, so what you see is what you pay.",
   },
 ];
 
@@ -52,13 +52,13 @@ export function WhyChooseSection() {
             title="A better way to fill your basket."
             description="We pair the warmth of your local bazar with the polish of modern online shopping — so every grocery run feels lighter."
           />
-          <div className="mt-8 inline-flex max-w-sm items-start gap-3 rounded-2xl border border-line bg-cream px-4 py-3.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep">
-              <ShieldCheck className="size-4.5" aria-hidden="true" />
-            </span>
-            <p className="text-sm leading-relaxed text-muted">
-              <span className="font-bold text-forest">Built for Bangladesh.</span> Prices in taka,
-              delivery to your neighbourhood and support in your timezone.
+          <div className="mt-8 max-w-sm border-l-2 border-gold pl-4">
+            <p className="flex items-center gap-2 text-overline uppercase text-gold-deep">
+              <ShieldCheck className="size-4" aria-hidden="true" />
+              Built for Bangladesh
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Prices in taka, delivery to your neighbourhood and support in your timezone.
             </p>
           </div>
         </Reveal>
@@ -66,16 +66,18 @@ export function WhyChooseSection() {
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
           {benefits.map(({ icon: Icon, title, description }, index) => (
             <Reveal key={title} delay={0.06 * index}>
-              <article className="flex h-full flex-col border-t-2 border-forest/10 pt-6">
+              <article className="flex h-full flex-col border-t-2 border-forest/15 pt-6">
                 <div className="flex items-center justify-between">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-leaf-soft text-forest">
+                  <span className="flex size-10 items-center justify-center rounded-sm border border-forest/15 bg-cream text-forest">
                     <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                   </span>
-                  <span className="text-sm font-bold tracking-[0.08em] text-gold-deep">
+                  <span className="font-display text-xl font-bold tracking-[0.02em] text-gold-deep">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold tracking-[-0.02em] text-forest">{title}</h3>
+                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.01em] text-forest">
+                  {title}
+                </h3>
                 <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{description}</p>
               </article>
             </Reveal>
